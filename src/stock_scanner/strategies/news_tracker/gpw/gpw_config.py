@@ -178,8 +178,12 @@ def has_keywords(title: str, keywords: tuple[str, ...]) -> bool:
     return False
 
 
+def has_exeptions(title: str) -> bool:
+    return has_keywords(title, GPWConfig.gpw_exceptions)
+
+
 def skip_entry(title: str) -> bool:
-    has_exceptions = has_keywords(title, GPWConfig.gpw_exceptions)
+    has_exceptions = has_exeptions(title)
     has_substrings = has_keywords(title, GPWConfig.EXCLUDE_KEYWORDS)
 
     return has_substrings and not has_exceptions

@@ -23,7 +23,7 @@ class DaxScraper(QObject):
 
     def start(self) -> None:
         logger.info("Start sesji DAX scraper")
-        self.session.start(self.BASE_URL, headless=False)
+        self.session.start(self.BASE_URL, headless=True)
         self.handle_cookies()
         self.set_filters()
 

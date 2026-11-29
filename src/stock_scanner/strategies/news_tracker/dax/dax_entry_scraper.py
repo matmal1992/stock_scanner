@@ -14,7 +14,7 @@ class DAXEntryScraper:
 
     def start(self) -> None:
         logger.info("Start sesji DAX entry content scraper")
-        self.session.start(self.BASE_URL, headless=False)
+        self.session.start(self.BASE_URL, headless=True)
 
     def close(self) -> None:
         self.session.close()

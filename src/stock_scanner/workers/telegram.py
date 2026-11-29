@@ -10,6 +10,7 @@ from PySide6.QtCore import QThread
 from config.app_config import ConfigKeys
 from src.stock_scanner.core.paths import get_log_file_path
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository, NewsEntry
+from src.stock_scanner.strategies.news_tracker.gpw.gpw_config import has_exeptions
 
 # from src.stock_scanner.workers.worker_manager import ServiceManager
 from src.stock_scanner.workers.worker_status import WorkerStatus
@@ -249,13 +250,15 @@ class TelegramBot:
 
     @classmethod
     def init(cls, entry_repo: EntryRepository) -> None:
+        from src.stock_scanner.workers.worker_manager import ServiceManager
+
         cls.close_telegram()
         cls.telegram_state_worker = TelegramStateWorker(entry_repo)
-        # cls.telegram_state_worker.start()
+        cls.telegram_state_worker.start()
         # cls.command_worker = TelegramCommandWorker()
         # cls.command_worker.start()
 
-        # ServiceManager.register(cls.close_telegram)
+        ServiceManager.register(cls.close_telegram)
 
     @classmethod
     def send_alert(cls, entry: NewsEntry) -> None:
@@ -264,6 +267,11 @@ class TelegramBot:
 
         if entry["source_type"] == "DAX":
             chat_token = Keys.dax_chat_token
+        elif entry["source_type"] == "GPW":
+            chat_token = Keys.gpw_chat_token
+
+        if entry["llm"] in {"Silny wzrost", "Wzrost"} or has_exeptions(entry["title"]):
+            chat_token = Keys.alert_chat_token
 
         if message:
             cls.send_message(message, chat_token)

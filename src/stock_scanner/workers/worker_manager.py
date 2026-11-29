@@ -16,10 +16,10 @@ logger = logging.getLogger(__name__)
 class ServiceManager:
     _services: list[Callable[[], None]] = []
     _gpw_list_worker: GPWListWorker
+    _gpw_entry_worker: GPWEntryWorker
     _dax_list_worker: DAXListWorker
     _dax_entry_worker: DaxEntryWorker
     _llm_worker: LLMWorker
-    _gpw_entry_worker: GPWEntryWorker
 
     @classmethod
     def init_all(cls, entry_repo: EntryRepository) -> None:
@@ -43,9 +43,7 @@ class ServiceManager:
     @classmethod
     def close_all(cls) -> None:
         for stop_func in cls._services:
-            # try:
             stop_func()
-        # except Exception as e:
-        # logger.exception(f"Błąd podczas zamykania serwisu: {e}")
+
         cls._services.clear()
         logger.info("Wszystkie zarejestrowane workery zostały zamknięte.")
