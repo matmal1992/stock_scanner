@@ -29,8 +29,13 @@ class GPWListScraper(QObject):
 
     def click_refresh_btn(self) -> None:
         refresh_button = self.session.page.locator("#refreshHomeId a.refreshButton")
-        refresh_button.wait_for(state="visible", timeout=self.page_load_timeout)
-        refresh_button.click()
+        try:
+            refresh_button.wait_for(state="visible", timeout=self.page_load_timeout)
+            refresh_button.click()
+        except Exception:
+            logger.exception("PAP: Nie udało się znaleźć lub kliknąć przycisku Refresh")
+            self._log_page_diagnostics()
+            raise
 
     def refresh_page(self) -> None:
         self.session.page.goto(
@@ -120,3 +125,49 @@ class GPWListScraper(QObject):
             return match.group(0)
 
         return ""
+
+    def _log_page_diagnostics(self) -> None:
+        page = self.session.page
+
+        logger.error("========== PAGE DIAGNOSTICS ==========")
+        logger.error("URL: %s", page.url)
+
+        try:
+            logger.error("TITLE: %s", page.title())
+        except Exception:
+            logger.exception("Nie udało się pobrać tytułu strony")
+
+        try:
+            html = page.content()
+            logger.error("PAGE HTML:\n%s", html)
+        except Exception:
+            logger.exception("Nie udało się pobrać HTML")
+
+        for index, frame in enumerate(page.frames):
+            logger.error("FRAME [%s]: name=%s, url=%s", index, frame.name, frame.url)
+
+            try:
+                elements = frame.locator(
+                    "input, button, a, select, textarea, " '[role="button"], [role="checkbox"]'
+                ).evaluate_all("""
+                    elements => elements.map(el => ({
+                        tag: el.tagName,
+                        type: el.getAttribute('type'),
+                        role: el.getAttribute('role'),
+                        id: el.id,
+                        name: el.getAttribute('name'),
+                        class: el.className,
+                        ariaLabel: el.getAttribute('aria-label'),
+                        text: (el.innerText || el.value || '').trim().slice(0, 300),
+                        href: el.getAttribute('href'),
+                        disabled: el.disabled,
+                        visible: !!(el.offsetWidth || el.offsetHeight)
+                    }))
+                """)
+
+                logger.error("FRAME [%s] INTERACTIVE ELEMENTS:\n%s", index, elements)
+
+            except Exception:
+                logger.exception("Nie udało się odczytać elementów frame [%s]", index)
+
+        logger.error("========== END PAGE DIAGNOSTICS ==========")

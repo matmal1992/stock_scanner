@@ -12,11 +12,9 @@ class GPWConfig:
         "KGHM",
         "CENTURION",
         "KOMBINAT KONOPNY",
-        "BUMECH",
         "MEDINICE",
         "CD PROJEKT",
         "ORLEN",
-        "SCANWAY",
     )
 
     EXCLUDE_KEYWORDS: tuple[str, ...] = (
@@ -26,13 +24,12 @@ class GPWConfig:
         "ab inter rao",
         "share",
         "hipoteki",
-        "liczby głosów",
         "zgromadzeni",
         "skonsolidowanych przychodach",
         "art.",
         "akcji",
         "statut",
-        "prezesa zarzzarząd",
+        "zarząd",
         "członka rady",
         "księgi popytu",
         "okresowego raportu",
@@ -67,11 +64,13 @@ class GPWConfig:
         "raport kwartalny",
         "raport miesięczny",
         "raport roczny",
+        "raport półroczny",
         "audyt",
         "MOL",
         "raportów okresowych",
         "ryzykiem kursowym",
         "emisji obligacji",
+        "dobrych praktyk",
         "nwz",
         "kwartał",
         "danych finansowych",
@@ -80,6 +79,8 @@ class GPWConfig:
         "kernel holding",
         "po spotkaniu",
         "financial report",
+        "wyniki finansowe",
+        "głosów",
     )
 
     valid_forecasts = {
