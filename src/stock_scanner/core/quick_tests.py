@@ -1,5 +1,6 @@
 import json
 import logging
+import re
 import urllib.parse
 import urllib.request
 
@@ -156,39 +157,76 @@ def test_telegram() -> None:
     TelegramBot.send_message("Telegram alert")
 
 
-# def handle_cookies() -> None:
-#     disagree_button = page.locator("#didomi-notice-disagree-button")
-
-#     try:
-#         disagree_button.wait_for(state="visible", timeout=5_000)
-#         disagree_button.click()
-#         logger.info("DAX: Cookies obsłużony na stronie dax entry")
-#         disagree_button.wait_for(state="hidden", timeout=5_000)
-
-
-def scrape_dax() -> None:
+def extract_report_content() -> str:
+    url = "https://espiebi.pap.pl/node/743335"
     session = PlaywrightSession()
-    url = "https://www.eqs-news.com/news/voting-rights/bank-of-america-corporation-wilmington-de-united-states-of-america-usa/e8bf0177-f4aa-4554-970b-ae78429b88a0_en"
-    session.start(url, headless=False)
-    content: str = "invalid content"
+    session.start(url)
     page = session.page
 
     try:
-        page.goto(url, timeout=15_000, wait_until="domcontentloaded")
-        container = page.locator("div.news-details__content")
-        container.wait_for(state="attached", timeout=5_000)
+        page.get_by_text("Treść raportu:", exact=True).first.wait_for(state="attached", timeout=5_000)
 
-        if container.count() > 0:
-            content = container.inner_text().strip()
+        content = page.locator(".arkusz").evaluate_all("""
+            sections => {
+                const normalize = text =>
+                    text.replace(/\\s+/g, ' ').trim();
 
-    except Exception as exc:
-        logger.exception(f"DAX: błąd pobierania treści artykułu {url}: {exc}")
+                for (const section of sections) {
+                    const rows = Array.from(
+                        section.querySelectorAll('tr')
+                    );
 
-    print(content)
+                    const labelIndex = rows.findIndex(row =>
+                        Array.from(row.cells).some(cell =>
+                            normalize(cell.innerText)
+                                .replace(/:$/, '') === 'Treść raportu'
+                        )
+                    );
+
+                    if (labelIndex === -1) {
+                        continue;
+                    }
+
+                    // Znajdź pierwszy niepusty wiersz
+                    // bezpośrednio pod etykietą.
+                    for (const row of rows.slice(labelIndex + 1)) {
+                        const cells = Array.from(row.cells);
+
+                        const texts = cells
+                            .map(cell => cell.innerText.trim())
+                            .filter(Boolean);
+
+                        if (texts.length > 0) {
+                            return texts.join('\\n');
+                        }
+                    }
+                }
+
+                return null;
+            }
+        """)
+
+        if not content:
+            logger.warning("PAP: Nie znaleziono właściwej treści raportu: %s", page.url)
+            print("not found")
+            return "not found"
+
+        # Zachowaj podział na akapity i usuń nadmiarowe odstępy.
+        content = content.replace("\xa0", " ").strip()
+        content = re.sub(r"[ \t]+", " ", content)
+        content = re.sub(r"\n{3,}", "\n\n", content)
+
+        print(content)
+        return content
+
+    except Exception:
+        logger.exception("PAP: Błąd ekstrakcji treści raportu: %s", page.url)
+        print("exc")
+        return "exc"
 
 
 def main() -> None:
-    scrape_dax()
+    extract_report_content()
 
 
 if __name__ == "__main__":
