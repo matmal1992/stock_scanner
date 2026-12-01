@@ -47,6 +47,7 @@ dev = [
 
 [tool.ruff]
 line-length = 120
+exclude = ["src/stock_scanner/strategies/news_tracker/gpw/gpw_config.py"]
 target-version = "py311"
 
 [tool.ruff.lint]

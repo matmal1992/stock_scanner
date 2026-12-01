@@ -260,10 +260,11 @@ class EntryRepository(QObject):
                 FROM entries
                 WHERE llm = ?
                 AND content IS NOT NULL
+                AND content != ?
                 ORDER BY id ASC
                 LIMIT ?
                 """,
-                ("pending", limit),
+                ("pending", "invalid", limit),
             ).fetchall()
 
         return [self._to_dict(row) for row in rows]

@@ -76,7 +76,7 @@ class GPWEntryScraper:
 
             if not content:
                 logger.warning("PAP: Nie znaleziono właściwej treści raportu: %s", page.url)
-                return "Nagłówek Treść raportu nie znaleziony"
+                return "invalid"
 
             # Podział na akapity i usuń nadmiarowe odstępy.
             content = content.replace("\xa0", " ").strip()
@@ -87,4 +87,4 @@ class GPWEntryScraper:
 
         except Exception:
             logger.exception("PAP: Błąd ekstrakcji treści raportu: %s", page.url)
-            return "Report content scraper exception"
+            return "invalid"

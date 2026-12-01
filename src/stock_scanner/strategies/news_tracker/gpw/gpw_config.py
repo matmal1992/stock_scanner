@@ -18,6 +18,9 @@ class GPWConfig:
     )
 
     EXCLUDE_KEYWORDS: tuple[str, ...] = (
+        "notice",
+        "wieczyst",
+        
         "waln",
         "unicredit",
         "michael/str",
@@ -64,6 +67,7 @@ class GPWConfig:
         "raport kwartalny",
         "raport miesięczny",
         "raport roczny",
+        "raportów rocznych",
         "raport półroczny",
         "audyt",
         "MOL",
@@ -81,6 +85,7 @@ class GPWConfig:
         "financial report",
         "wyniki finansowe",
         "głosów",
+        "nieruchomości",
     )
 
     valid_forecasts = {
@@ -91,16 +96,18 @@ class GPWConfig:
         "Silny wzrost",
     }
 
-    gpw_prompt = """WYKONAJ PONIŻSZE POLECENIE DOSŁOWNIE.
+    gpw_prompt = """
+    Jesteś analitykiem rynku kapitałowego, specjalizującym się w analizie komunikatów spółek notowanych na GPW i NewConnect.
 
-    Przeanalizuj zawartość html, który załączam poniżej.
-
-    Tekst zawarty w html, zawsze będzie dotyczył konkretnej spółki giełdowej,
-    notowanej na GPW lub na New Connect.
+    ZADANIE:
+    Przeanalizuj dostarczony komunikat giełdowy i oceń jego prawdopodobny wpływ na kurs akcji spółki.
+    
+    Przeanalizuj treść raportu, którą załączam poniżej.
+    Tekst w raporcie zawsze będzie dotyczył konkretnej spółki giełdowej, notowanej na GPW lub na New Connect.
 
     KROK 1 — ANALIZA INFORMACJI
 
-    Ustal na podstawie rzeczywistej treści html:
+    Na podstawie wyłącznie informacji zawartych w komunikacie ustal:
 
     Co dokładnie wydarzyło się według komunikatu?
     Czy informacja jest potencjalnie pozytywna, negatywna czy neutralna dla spółki?
@@ -111,10 +118,7 @@ class GPWConfig:
 
     KROK 2 — PROGNOZA
 
-    Oceń prawdopodobny wpływ analizowanej informacji na kurs akcji spółki.
-
-    Prognoza dotyczy reakcji kursu w ciągu jednej sesji giełdowej od momentu publikacji informacji.
-
+    Oceń prawdopodobny kierunek reakcji kursu akcji podczas pierwszej sesji giełdowej po publikacji komunikatu.
     Prognoza może przyjąć wyłącznie jedną z następujących wartości:
 
     - "Silny spadek"
@@ -126,7 +130,6 @@ class GPWConfig:
     KROK 3 — UZASADNIENIE
 
     Napisz dokładnie dwa zdania uzasadnienia wybranej prognozy.
-
     Uzasadnienie powinno wskazywać najważniejsze czynniki wynikające z analizowanej informacji.
 
     KROK 4 — FORMAT ODPOWIEDZI
@@ -142,7 +145,7 @@ class GPWConfig:
 
     Przed zwróceniem odpowiedzi sprawdź:
 
-    - Czy rzeczywiście uzyskałeś i przeanalizowałeś treść wskazanego fragmentu html.
+    - Czy rzeczywiście uzyskałeś i przeanalizowałeś treść raportu.
     - Czy prognoza jest dokładnie jedną z pięciu dozwolonych wartości.
     - Czy uzasadnienie zawiera dokładnie dwa zdania.
     - Czy odpowiedź jest poprawnym JSON-em.
