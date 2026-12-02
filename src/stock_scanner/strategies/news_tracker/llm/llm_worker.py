@@ -24,12 +24,12 @@ class LLMWorker(BaseWorker):
             self._session.start()
 
             while not self._stop_event.wait(self.INTERVAL_SECONDS):
-                total_pending = self.entry_repo.get_pending_number()
+                number_of_pending = self.entry_repo.get_valid_pending_number()
                 WorkerStatus.update("LLM", "Loop")
-                WorkerStatus.update("LLM", "Pending", str(total_pending))
+                WorkerStatus.update("LLM", "Pending", str(number_of_pending))
 
                 try:
-                    pending = self.entry_repo.get_pending_with_content(limit=1)
+                    pending = self.entry_repo.get_valid_pending(limit=1)
 
                     if not pending:
                         continue

@@ -182,15 +182,17 @@ class EntryRepository(QObject):
             )
             return cursor.fetchone() is not None
 
-    def get_pending_number(self) -> int:
+    def get_valid_pending_number(self) -> int:
         with self.db.connect() as conn:
             cursor = conn.execute(
                 """
                 SELECT COUNT(*)
                 FROM entries
                 WHERE llm = ?
+                AND content IS NOT NULL
+                AND content != ?
                 """,
-                ("pending",),
+                ("pending", "invalid"),
             )
             return cursor.fetchone()[0]
 
@@ -243,7 +245,7 @@ class EntryRepository(QObject):
 
         return [self._to_dict(row) for row in rows]
 
-    def get_pending_with_content(self, limit: int = 10) -> list[NewsEntry]:
+    def get_valid_pending(self, limit: int = 10) -> list[NewsEntry]:
         with self.db.connect() as conn:
             rows = conn.execute(
                 """

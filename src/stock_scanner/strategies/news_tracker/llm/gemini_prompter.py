@@ -158,10 +158,10 @@ class GeminiPrompter:
         entry_type = entry["source_type"]
         content = entry["content"]
 
-        if entry_type == "ESPI":
-            full_prompt = f"{GPWConfig.gpw_prompt} \nFragment html do analizy: {content}"
-        else:
-            full_prompt = f"{DAXConfig.dax_prompt} \nTreść komunikatu do analizy: {content}"
+        if entry_type == "GPW":
+            full_prompt = f"{GPWConfig.gpw_prompt} \nKomunikat do analizy: {content}"
+        elif entry_type == "DAX":
+            full_prompt = f"{DAXConfig.dax_prompt} \nKomunikat do analizy: {content}"
 
         self.send_prompt(full_prompt)
 
