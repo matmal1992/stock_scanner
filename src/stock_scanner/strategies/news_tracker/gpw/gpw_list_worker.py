@@ -60,8 +60,12 @@ class GPWListWorker(BaseWorker):
         self._stop_event.set()
 
     def _handle_error(self, message: str, full_log: str) -> None:
-        screenshot = self._session.session.page.screenshot(full_page=True)
-        WorkerStatus.update("GPW", "List scraper - last error")
-        WorkerStatus.update_error_status(message, full_log, screenshot)
-        logger.error(message + "\n" + full_log)
-        self._session.refresh_page()
+        try:
+            screenshot = self._session.session.page.screenshot(full_page=True)
+            WorkerStatus.update("GPW", "List scraper - last error")
+            WorkerStatus.update_error_status(message, full_log, screenshot)
+            logger.error(message + "\n" + full_log)
+            self._session.refresh_page()
+        except Exception as exc:
+            logger.exception("GPW list scraper error handling exception: %s", str(exc))
+            self._session.refresh_page()

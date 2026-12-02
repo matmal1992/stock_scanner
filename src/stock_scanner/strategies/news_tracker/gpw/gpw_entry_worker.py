@@ -45,8 +45,12 @@ class GPWEntryWorker(BaseWorker):
             self._session.close()
 
     def _handle_error(self, message: str, full_log: str) -> None:
-        screenshot = self._session.session.page.screenshot(full_page=True)
-        WorkerStatus.update("GPW", "Entry scraper - last error")
-        WorkerStatus.update_error_status(message, full_log, screenshot)
-        logger.error(message + "\n" + full_log)
-        self._session.refresh()
+        try:
+            screenshot = self._session.session.page.screenshot(full_page=True)
+            WorkerStatus.update("GPW", "Entry scraper - last error")
+            WorkerStatus.update_error_status(message, full_log, screenshot)
+            logger.error(message + "\n" + full_log)
+            self._session.refresh()
+        except Exception as exc:
+            logger.exception("GPW entry scraper error handling exception: %s", str(exc))
+            self._session.refresh()
