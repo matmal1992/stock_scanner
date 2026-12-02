@@ -148,7 +148,7 @@ class GPWListScraper(QObject):
 
             try:
                 elements = frame.locator(
-                    "input, button, a, select, textarea, " '[role="button"], [role="checkbox"]'
+                    'input, button, a, select, textarea, [role="button"], [role="checkbox"]'
                 ).evaluate_all("""
                     elements => elements.map(el => ({
                         tag: el.tagName,

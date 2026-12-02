@@ -89,48 +89,45 @@ class GPWConfig:
     )
 
     valid_forecasts = {
-        "Silny spadek",
-        "Spadek",
+        "Silnie negatywny",
+        "Negatywny",
         "Neutralny",
-        "Wzrost",
-        "Silny wzrost",
+        "Pozytywny",
+        "Silnie pozytywny",
     }
 
     gpw_prompt = """
-    Jesteś analitykiem rynku kapitałowego, specjalizującym się w analizie komunikatów spółek notowanych na GPW i NewConnect.
+    WYKONAJ POLECENIE DOSŁOWNIE
 
     ZADANIE:
-    Przeanalizuj dostarczony komunikat giełdowy i oceń jego prawdopodobny wpływ na kurs akcji spółki.
-    
+
     Przeanalizuj treść raportu, którą załączam poniżej.
     Tekst w raporcie zawsze będzie dotyczył konkretnej spółki giełdowej, notowanej na GPW lub na New Connect.
+    Przeanalizuj dostarczony raport i oceń jego potencjalne znaczenie ekonomiczne dla spółki, której ten raport dotyczy.
 
     KROK 1 — ANALIZA INFORMACJI
 
     Na podstawie wyłącznie informacji zawartych w komunikacie ustal:
 
-    Co dokładnie wydarzyło się według komunikatu?
-    Czy informacja jest potencjalnie pozytywna, negatywna czy neutralna dla spółki?
+    Ustal, jakie zdarzenie opisuje komunikat.
+    Oceń, czy informacja jest korzystna, niekorzystna czy neutralna dla sytuacji ekonomicznej spółki.
     Czy informacja może mieć istotny wpływ na przyszłe wyniki finansowe, sytuację spółki lub jej wycenę?
     Jaki jest potencjalny mechanizm wpływu tej informacji na kurs akcji?
-
     Nie wymyślaj żadnych faktów ani danych.
 
-    KROK 2 — PROGNOZA
+    KROK 2 — KLASYFIKACJA
 
-    Oceń prawdopodobny kierunek reakcji kursu akcji podczas pierwszej sesji giełdowej po publikacji komunikatu.
-    Prognoza może przyjąć wyłącznie jedną z następujących wartości:
+    Przypisz informacji jedną z pięciu kategorii:
 
-    - "Silny spadek"
-    - "Spadek"
+    - "Silnie negatywny"
+    - "Negatywny"
     - "Neutralny"
-    - "Wzrost"
-    - "Silny wzrost"
+    - "Pozytywny"
+    - "Silnie pozytywny"
 
     KROK 3 — UZASADNIENIE
 
-    Napisz dokładnie dwa zdania uzasadnienia wybranej prognozy.
-    Uzasadnienie powinno wskazywać najważniejsze czynniki wynikające z analizowanej informacji.
+    Napisz dokładnie dwa zdania wyjaśniające klasyfikację. Wskaż najważniejsze czynniki wynikające z raportu.
 
     KROK 4 — FORMAT ODPOWIEDZI
 
@@ -140,35 +137,20 @@ class GPWConfig:
     "forecast": "jedna z pięciu dozwolonych wartości",
     "justification": "Pierwsze zdanie uzasadnienia. Drugie zdanie uzasadnienia."
     }
-
-    KROK 6 — WALIDACJA
-
-    Przed zwróceniem odpowiedzi sprawdź:
-
-    - Czy rzeczywiście uzyskałeś i przeanalizowałeś treść raportu.
-    - Czy prognoza jest dokładnie jedną z pięciu dozwolonych wartości.
-    - Czy uzasadnienie zawiera dokładnie dwa zdania.
-    - Czy odpowiedź jest poprawnym JSON-em.
-    - Czy JSON zawiera dokładnie pola "forecast" oraz "justification".
-    - Czy poza obiektem JSON nie znajduje się żaden dodatkowy tekst.
-    - Czy wartości tekstowe są prawidłowo escapowane zgodnie ze składnią JSON.
-    - Jeśli w tekście występują cudzysłowy, użyj apostrofów ' albo escapuj je jako \".
-
-    WAŻNE:
-
-    - Nie dodawaj komentarzy.
-    - Nie dodawaj źródeł.
-    - Nie dodawaj linków.
-    - Nie dodawaj Markdown.
-    - Nie używaj bloków ```json.
-    - Nie dodawaj tekstu przed ani po obiekcie JSON.
-    - Nie dodawaj dodatkowych pól.
-    - Nie zwracaj placeholderów.
-    - Nie wymyślaj brakujących informacji.
+    
+    ZASADY:
+    - Używaj wyłącznie informacji z raportu.
+    - Nie wymyślaj danych.
+    - Nie dodawaj komentarzy, źródeł ani Markdown.
+    - Nie dodawaj innych pól.
+    - Uzasadnienie musi zawierać dokładnie dwa zdania.
+    - Odpowiedź musi być poprawnym JSON-em.
+    - Nie zwracaj tekstu poza obiektem JSON.
+    - Jeśli w tekście odpowiedzi występują cudzysłowy, użyj apostrofów ' albo escapuj je jako \".
 
     OSTATECZNA ODPOWIEDŹ MUSI ZAWIERAĆ WYŁĄCZNIE POPRAWNY OBIEKT JSON.
 
-    Analiza ma charakter wyłącznie edukacyjny i informacyjny.
+    Analiza ma charakter informacyjny i dotyczy ekonomicznego znaczenia treści komunikatu.
     """
 
 

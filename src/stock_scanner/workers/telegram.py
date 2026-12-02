@@ -270,7 +270,7 @@ class TelegramBot:
         elif entry["source_type"] == "GPW":
             chat_token = Keys.gpw_chat_token
 
-        if entry["llm"] in {"Silny wzrost", "Wzrost"} or has_exeptions(entry["title"]):
+        if entry["llm"] in {"Silnie pozytywny", "Pozytywny"} or has_exeptions(entry["title"]):
             chat_token = Keys.alert_chat_token
 
         if message:
@@ -290,9 +290,9 @@ class TelegramBot:
 
         published = published[11:]
 
-        if forecast in {"Wzrost", "Silny wzrost"}:
+        if forecast in {"Pozytywny", "Silnie pozytywny"}:
             forecast_display = f"🟩 {forecast}"
-        elif forecast in {"Spadek", "Silny spadek"}:
+        elif forecast in {"Negatywny", "Silnie negatywny"}:
             forecast_display = f"🟥 {forecast}"
         elif forecast == "Neutralny":
             forecast_display = f"⬜ {forecast}"
@@ -329,6 +329,4 @@ class TelegramBot:
         #     logger.info("Telegram command worker closed")
 
 
-# zostawić tylko wzrost i silny wzrost. Wyjatek to tracked_tickers
-# add to tracked tickers - wpisz ticker, a będzie on dodany do bazy
 # detekcja braku internetu - info po przywróceniu połączenia
