@@ -20,7 +20,7 @@ class GPWConfig:
     EXCLUDE_KEYWORDS: tuple[str, ...] = (
         "notice",
         "wieczyst",
-        
+    
         "waln",
         "unicredit",
         "michael/str",
@@ -89,68 +89,80 @@ class GPWConfig:
     )
 
     valid_forecasts = {
-        "Silnie negatywny",
-        "Negatywny",
+        "Silny spadek",
+        "Spadek",
         "Neutralny",
-        "Pozytywny",
-        "Silnie pozytywny",
+        "Wzrost",
+        "Silny wzrost",
     }
 
     gpw_prompt = """
-    WYKONAJ POLECENIE DOSŁOWNIE
+    Jesteś klasyfikatorem komunikatów giełdowych spółek notowanych na GPW i NewConnect.
 
     ZADANIE:
 
-    Przeanalizuj treść raportu, którą załączam poniżej.
-    Tekst w raporcie zawsze będzie dotyczył konkretnej spółki giełdowej, notowanej na GPW lub na New Connect.
-    Przeanalizuj dostarczony raport i oceń jego potencjalne znaczenie ekonomiczne dla spółki, której ten raport dotyczy.
+    Przyporządkuj dostarczony komunikat giełdowy do jednej z pięciu kategorii, stosując wyłącznie poniższe kryteria.
 
-    KROK 1 — ANALIZA INFORMACJI
+    KATEGORIE:
 
-    Na podstawie wyłącznie informacji zawartych w komunikacie ustal:
+    1. "Silnie pozytywny"
+    - Podpisanie kontraktu o wartości co najmniej 100 mln PLN.
+    - Uzyskanie istotnego zezwolenia umożliwiającego komercjalizację produktu, leku lub technologii.
+    - Rejestracja nowego leku lub dopuszczenie go do obrotu.
+    - Opracowanie przełomowej technologii lub produktu o potwierdzonym potencjale komercyjnym.
+    - Inne jednoznacznie przełomowe zdarzenia wskazane w komunikacie.
 
-    Ustal, jakie zdarzenie opisuje komunikat.
-    Oceń, czy informacja jest korzystna, niekorzystna czy neutralna dla sytuacji ekonomicznej spółki.
-    Czy informacja może mieć istotny wpływ na przyszłe wyniki finansowe, sytuację spółki lub jej wycenę?
-    Jaki jest potencjalny mechanizm wpływu tej informacji na kurs akcji?
-    Nie wymyślaj żadnych faktów ani danych.
+    2. "Pozytywny"
+    - Podpisanie kontraktu o wartości od 10 mln PLN do poniżej 100 mln PLN.
+    - Pozyskanie istotnego klienta lub zamówienia.
+    - Wejście na nowy rynek.
+    - Rozpoczęcie komercjalizacji nowego produktu.
+    - Inne konkretne i istotne zdarzenia korzystne dla działalności spółki.
 
-    KROK 2 — KLASYFIKACJA
+    3. "Neutralny"
+    - Informacje organizacyjne i administracyjne.
+    - Rutynowe komunikaty operacyjne.
+    - Niewielkie kontrakty.
+    - Informacje o niewielkim znaczeniu ekonomicznym.
+    - Zdarzenia, które nie spełniają kryteriów pozostałych kategorii.
 
-    Przypisz informacji jedną z pięciu kategorii:
+    4. "Negatywny"
+    - Utrata istotnego kontraktu lub klienta.
+    - Rozwiązanie ważnej umowy.
+    - Istotne opóźnienie realizacji projektu.
+    - Negatywne rozstrzygnięcie istotnego postępowania.
+    - Utrata ważnego zezwolenia lub licencji.
 
-    - "Silnie negatywny"
-    - "Negatywny"
-    - "Neutralny"
-    - "Pozytywny"
-    - "Silnie pozytywny"
+    5. "Silnie negatywny"
+    - Utrata kluczowego kontraktu o wartości co najmniej 50 mln PLN.
+    - Utrata kluczowego produktu, rynku lub zezwolenia.
+    - Zdarzenia bezpośrednio zagrażające kontynuacji działalności spółki.
+    - Inne jednoznacznie poważne zdarzenia negatywne.
 
-    KROK 3 — UZASADNIENIE
+    ZASADY KLASYFIKACJI:
 
-    Napisz dokładnie dwa zdania wyjaśniające klasyfikację. Wskaż najważniejsze czynniki wynikające z raportu.
+    - Klasyfikuj wyłącznie na podstawie treści komunikatu.
+    - Nie przeprowadzaj analizy finansowej ani prognozowania kursu akcji.
+    - Nie interpretuj szeroko potencjalnych konsekwencji zdarzenia.
+    - Nie dopowiadaj informacji, których nie zawiera komunikat.
+    - Nie traktuj każdej podpisanej umowy jako informacji pozytywnej.
+    - Stosuj wskazane progi wartości kontraktów.
+    - Jeżeli komunikat nie spełnia konkretnych kryteriów pozytywnych lub negatywnych, przypisz kategorię "Neutralny".
+    - Jeżeli komunikat zawiera kilka zdarzeń, klasyfikuj według zdarzenia o największym znaczeniu.
+    - W przypadku braku jednoznacznych informacji wybierz kategorię "Neutralny".
 
-    KROK 4 — FORMAT ODPOWIEDZI
+    FORMAT ODPOWIEDZI:
 
-    Odpowiedź MUSI być poprawnym składniowo obiektem JSON, o strukturze:
+    Zwróć wyłącznie poprawny JSON o strukturze:
 
     {
-    "forecast": "jedna z pięciu dozwolonych wartości",
-    "justification": "Pierwsze zdanie uzasadnienia. Drugie zdanie uzasadnienia."
+    "forecast": "jedna z pięciu dozwolonych kategorii",
+    "justification": "Jedno krótkie zdanie wskazujące konkretne kryterium, które zdecydowało o klasyfikacji."
     }
-    
-    ZASADY:
-    - Używaj wyłącznie informacji z raportu.
-    - Nie wymyślaj danych.
-    - Nie dodawaj komentarzy, źródeł ani Markdown.
-    - Nie dodawaj innych pól.
-    - Uzasadnienie musi zawierać dokładnie dwa zdania.
-    - Odpowiedź musi być poprawnym JSON-em.
-    - Nie zwracaj tekstu poza obiektem JSON.
-    - Jeśli w tekście odpowiedzi występują cudzysłowy, użyj apostrofów ' albo escapuj je jako \".
 
-    OSTATECZNA ODPOWIEDŹ MUSI ZAWIERAĆ WYŁĄCZNIE POPRAWNY OBIEKT JSON.
-
-    Analiza ma charakter informacyjny i dotyczy ekonomicznego znaczenia treści komunikatu.
+    Nie dodawaj żadnego tekstu poza JSON.
+    Nie dodawaj Markdown.
+    Nie dodawaj dodatkowych pól.
     """
 
 
