@@ -270,7 +270,7 @@ class TelegramBot:
         elif entry["source_type"] == "GPW":
             chat_token = Keys.gpw_chat_token
 
-        if entry["llm"] in {"Silnie pozytywny", "Pozytywny"} or has_exeptions(entry["title"]):
+        if entry["llm"] in {"Silny wzrost", "Wzrost"} or has_exeptions(entry["title"]):
             chat_token = Keys.alert_chat_token
 
         if message:
@@ -290,9 +290,9 @@ class TelegramBot:
 
         published = published[11:]
 
-        if forecast in {"Pozytywny", "Silnie pozytywny"}:
+        if forecast in {"Wzrost", "Silny wzrost"}:
             forecast_display = f"🟩 {forecast}"
-        elif forecast in {"Negatywny", "Silnie negatywny"}:
+        elif forecast in {"Spadek", "Silny spadek"}:
             forecast_display = f"🟥 {forecast}"
         elif forecast == "Neutralny":
             forecast_display = f"⬜ {forecast}"

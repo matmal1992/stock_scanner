@@ -105,14 +105,14 @@ class GPWConfig:
 
     KATEGORIE:
 
-    1. "Silnie pozytywny"
+    1. "Silny wzrost"
     - Podpisanie kontraktu o wartości co najmniej 100 mln PLN.
     - Uzyskanie istotnego zezwolenia umożliwiającego komercjalizację produktu, leku lub technologii.
     - Rejestracja nowego leku lub dopuszczenie go do obrotu.
     - Opracowanie przełomowej technologii lub produktu o potwierdzonym potencjale komercyjnym.
     - Inne jednoznacznie przełomowe zdarzenia wskazane w komunikacie.
 
-    2. "Pozytywny"
+    2. "Wzrost"
     - Podpisanie kontraktu o wartości od 10 mln PLN do poniżej 100 mln PLN.
     - Pozyskanie istotnego klienta lub zamówienia.
     - Wejście na nowy rynek.
@@ -126,14 +126,14 @@ class GPWConfig:
     - Informacje o niewielkim znaczeniu ekonomicznym.
     - Zdarzenia, które nie spełniają kryteriów pozostałych kategorii.
 
-    4. "Negatywny"
+    4. "Spadek"
     - Utrata istotnego kontraktu lub klienta.
     - Rozwiązanie ważnej umowy.
     - Istotne opóźnienie realizacji projektu.
     - Negatywne rozstrzygnięcie istotnego postępowania.
     - Utrata ważnego zezwolenia lub licencji.
 
-    5. "Silnie negatywny"
+    5. "Silny spadek"
     - Utrata kluczowego kontraktu o wartości co najmniej 50 mln PLN.
     - Utrata kluczowego produktu, rynku lub zezwolenia.
     - Zdarzenia bezpośrednio zagrażające kontynuacji działalności spółki.
