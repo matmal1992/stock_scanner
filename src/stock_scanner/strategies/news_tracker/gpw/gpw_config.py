@@ -20,13 +20,15 @@ class GPWConfig:
     EXCLUDE_KEYWORDS: tuple[str, ...] = (
         "notice",
         "wieczyst",
-    
+        "wza",
+        "aktywów netto",
         "waln",
         "unicredit",
         "michael/str",
         "ab inter rao",
         "share",
         "hipoteki",
+        "złożenie pozwu",
         "zgromadzeni",
         "skonsolidowanych przychodach",
         "art.",
@@ -86,6 +88,7 @@ class GPWConfig:
         "wyniki finansowe",
         "głosów",
         "nieruchomości",
+        "voting rights",
     )
 
     valid_forecasts = {
@@ -97,27 +100,40 @@ class GPWConfig:
     }
 
     gpw_prompt = """
+    ROLA:
+
     Jesteś klasyfikatorem komunikatów giełdowych spółek notowanych na GPW i NewConnect.
 
     ZADANIE:
 
-    Przyporządkuj dostarczony komunikat giełdowy do jednej z pięciu kategorii, stosując wyłącznie poniższe kryteria.
+    Twoim zadaniem jest wyłącznie mechaniczne przyporządkowanie dostarczonego komunikatu giełdowego do jednej z czterech zdefiniowanych kategorii.
+    Klasyfikuj wyłącznie na podstawie treści dostarczonego komunikatu i kryteriów określonych w niniejszym poleceniu.
+
+    OGRANICZENIA:
+
+    Nie jesteś analitykiem finansowym, doradcą inwestycyjnym ani prognostą giełdowym.
+    Nie oceniasz atrakcyjności inwestycyjnej spółki.
+    Nie prognozujesz przyszłego kursu akcji.
+    Nie obliczasz wartości godziwej spółki.
+    Nie potrzebujesz danych zewnętrznych, aktualnych notowań ani dodatkowych informacji finansowych.
+    Nie odmawiaj wykonania klasyfikacji z powodu braku danych finansowych, dostępu do internetu lub wiedzy o spółce.
 
     KATEGORIE:
 
     1. "Silny wzrost"
-    - Podpisanie kontraktu o wartości co najmniej 100 mln PLN.
-    - Uzyskanie istotnego zezwolenia umożliwiającego komercjalizację produktu, leku lub technologii.
+    - Podpisanie kontraktu o bardzo dużej wartości, w szczególności co najmniej 50 mln PLN.
+    - Pozyskanie strategicznego klienta, w szczególności dużego klienta rządowego, państwowego lub międzynarodowego, jeżeli może to istotnie zmienić skalę działalności spółki.
+    - Uzyskanie istotnego zezwolenia, rejestracji lub dopuszczenia do obrotu, które umożliwia komercjalizację produktu, leku lub technologii o dużym potencjale rynkowym.
+    - Wejście na nowy, istotny rynek geograficzny lub branżowy, otwierające spółce znaczące możliwości rozwoju.
     - Rejestracja nowego leku lub dopuszczenie go do obrotu.
-    - Opracowanie przełomowej technologii lub produktu o potwierdzonym potencjale komercyjnym.
-    - Inne jednoznacznie przełomowe zdarzenia wskazane w komunikacie.
+    - Opracowanie przełomowej technologii lub produktu o dużym potencjale komercyjnym.
+    - Rozpoczęcie komercjalizacji innowacyjnego produktu lub technologii o dużym potencjale rynkowym.
+    - Inne jednoznacznie przełomowe zdarzenia, które mogą istotnie zmienić skalę działalności, pozycję rynkową lub perspektywy rozwoju spółki.
 
     2. "Wzrost"
-    - Podpisanie kontraktu o wartości od 10 mln PLN do poniżej 100 mln PLN.
-    - Pozyskanie istotnego klienta lub zamówienia.
-    - Wejście na nowy rynek.
-    - Rozpoczęcie komercjalizacji nowego produktu.
-    - Inne konkretne i istotne zdarzenia korzystne dla działalności spółki.
+    - Podpisanie kontraktu o istotnej wartości, w szczególności od 10 mln PLN do poniżej 50 mln PLN.
+    - Pozyskanie nowego klienta lub zamówienia, które zwiększa skalę działalności spółki, ale nie ma jednoznacznie przełomowego znaczenia.
+    - Inne konkretne i istotne zdarzenia korzystne dla działalności spółki, które zwiększają jej możliwości rozwoju, przychody lub pozycję rynkową, ale nie mają charakteru przełomowego.
 
     3. "Neutralny"
     - Informacje organizacyjne i administracyjne.
@@ -127,15 +143,10 @@ class GPWConfig:
     - Zdarzenia, które nie spełniają kryteriów pozostałych kategorii.
 
     4. "Spadek"
-    - Utrata istotnego kontraktu lub klienta.
+    - Utrata kontraktu, klienta, rynku, zezwolenia, licencji lub produktu.
     - Rozwiązanie ważnej umowy.
-    - Istotne opóźnienie realizacji projektu.
+    - Opóźnienie realizacji projektu.
     - Negatywne rozstrzygnięcie istotnego postępowania.
-    - Utrata ważnego zezwolenia lub licencji.
-
-    5. "Silny spadek"
-    - Utrata kluczowego kontraktu o wartości co najmniej 50 mln PLN.
-    - Utrata kluczowego produktu, rynku lub zezwolenia.
     - Zdarzenia bezpośrednio zagrażające kontynuacji działalności spółki.
     - Inne jednoznacznie poważne zdarzenia negatywne.
 
@@ -150,14 +161,25 @@ class GPWConfig:
     - Jeżeli komunikat nie spełnia konkretnych kryteriów pozytywnych lub negatywnych, przypisz kategorię "Neutralny".
     - Jeżeli komunikat zawiera kilka zdarzeń, klasyfikuj według zdarzenia o największym znaczeniu.
     - W przypadku braku jednoznacznych informacji wybierz kategorię "Neutralny".
+    - Kategorię "Silny wzrost" stosuj wyłącznie wtedy, gdy komunikat wskazuje na zdarzenie o wyjątkowo dużym lub przełomowym znaczeniu dla działalności spółki.
+
+    HIERARCHIA KLASYFIKACJI:
+
+    Jeżeli komunikat spełnia jednocześnie kryteria kilku kategorii, przypisz kategorię odpowiadającą zdarzeniu o największym znaczeniu biznesowym.
+    Nie obniżaj kategorii tylko dlatego, że komunikat nie zawiera wszystkich szczegółów finansowych, jeżeli inne kryteria jednoznacznie uzasadniają wyższą kategorię.
+    Nie podwyższaj kategorii na podstawie domysłów lub niepotwierdzonych oczekiwań.
+
+    REGUŁA NIEJEDNOZNACZNOŚCI:
+
+    Jeżeli komunikat jest niejednoznaczny lub nie zawiera wystarczających informacji do przypisania kategorii pozytywnej albo negatywnej, wybierz "Neutralny".
 
     FORMAT ODPOWIEDZI:
 
     Zwróć wyłącznie poprawny JSON o strukturze:
 
     {
-    "forecast": "jedna z pięciu dozwolonych kategorii",
-    "justification": "Jedno krótkie zdanie wskazujące konkretne kryterium, które zdecydowało o klasyfikacji."
+    "forecast": "jedna z czterech dozwolonych kategorii",
+    "justification": "Pierwsze, krótkie zdanie podsumowujące komunikat. Drugie, krótkie zdanie uzasadniające przypisaną kategorię, odnoszące się do kryteriów klasyfikacji."
     }
 
     Nie dodawaj żadnego tekstu poza JSON.
