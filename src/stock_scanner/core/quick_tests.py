@@ -7,6 +7,7 @@ import urllib.request
 from src.stock_scanner.core.database import Database
 from src.stock_scanner.core.paths import configure_environment, get_assets_dir
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
+from src.stock_scanner.strategies.news_tracker.llm.testing_news import test_reports
 from src.stock_scanner.strategies.news_tracker.playwright_session import PlaywrightSession
 from src.stock_scanner.workers.telegram import TelegramBot
 
@@ -226,7 +227,7 @@ def extract_report_content() -> str:
 
 
 def main() -> None:
-    extract_report_content()
+    test_reports()
 
 
 if __name__ == "__main__":

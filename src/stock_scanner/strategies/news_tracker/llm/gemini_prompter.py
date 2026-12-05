@@ -30,9 +30,9 @@ class GeminiPrompter:
         self._handle_cookie_banner()
         self._wait_for_prompt_input()
 
-    def start(self) -> None:
+    def start(self, headless: bool = True) -> None:
         logger.info("Start sesji gemini")
-        self.session.start(self.URL, headless=True, context=False)
+        self.session.start(self.URL, headless=headless, context=False)
         self._handle_cookie_banner()
         self._wait_for_prompt_input()
 
@@ -144,7 +144,7 @@ class GeminiPrompter:
         try:
             parsed = json.loads(response)
         except json.JSONDecodeError as exc:
-            raise ValueError("Gemini zwrócił niepoprawny JSON.") from exc
+            raise ValueError(f"Gemini zwrócił niepoprawny JSON\nException: {exc}\nResponse: {response}")
 
         forecast = parsed["forecast"]
         justification = parsed["justification"]
