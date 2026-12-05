@@ -15,9 +15,11 @@ class WorkerStatus:
         "GPW": [
             "List scraper loop",
             "Entry scraper loop",
+            "PAP Press loop",
             "List scraper - last error",
             "Entry scraper - last error",
             "Entry scraper - last scrape",
+            "PAP Press - last error",
         ],
         "DAX": [
             "List scraper loop",

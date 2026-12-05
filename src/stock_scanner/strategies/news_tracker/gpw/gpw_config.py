@@ -89,6 +89,7 @@ class GPWConfig:
         "głosów",
         "nieruchomości",
         "voting rights",
+        "dzień na gpw",
     )
 
     valid_forecasts = {
@@ -186,7 +187,6 @@ class GPWConfig:
     Nie dodawaj Markdown.
     Nie dodawaj dodatkowych pól.
     """
-
 
 def has_keywords(title: str, keywords: tuple[str, ...]) -> bool:
     title_lower = title.casefold()
