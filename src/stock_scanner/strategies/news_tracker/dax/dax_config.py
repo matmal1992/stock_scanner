@@ -57,77 +57,92 @@ class DAXConfig:
         "Search Atlas",
     )
 
-    dax_prompt = """WYKONAJ PONIŻSZE POLECENIE DOSŁOWNIE.
-
-        Przeanalizuj zawartość tekstu, który załączam poniżej.
-        Tekst zawsze będzie dotyczył konkretnej spółki giełdowej, notowanej na niemieckiej giełdzie.
-
-        KROK 1 — ANALIZA INFORMACJI
-
-        Ustal na podstawie rzeczywistej treści tekstu:
-
-        Co dokładnie wydarzyło się według komunikatu?
-        Czy informacja jest potencjalnie pozytywna, negatywna czy neutralna dla spółki?
-        Czy informacja może mieć istotny wpływ na przyszłe wyniki finansowe, sytuację spółki lub jej wycenę?
-        Jaki jest potencjalny mechanizm wpływu tej informacji na kurs akcji?
-
-        Nie wymyślaj żadnych faktów ani danych.
-
-        KROK 2 — PROGNOZA
-
-        Oceń prawdopodobny wpływ analizowanej informacji na kurs akcji spółki.
-        Prognoza dotyczy reakcji kursu w ciągu jednej sesji giełdowej od momentu publikacji informacji.
-        Prognoza może przyjąć wyłącznie jedną z następujących wartości:
-
-        - "Silny spadek"
-        - "Spadek"
-        - "Neutralny"
-        - "Wzrost"
-        - "Silny wzrost"
-
-        KROK 3 — UZASADNIENIE
-
-        Napisz dokładnie dwa zdania uzasadnienia wybranej prognozy.
-
-        Uzasadnienie powinno wskazywać najważniejsze czynniki wynikające z analizowanej informacji.
-
-        KROK 4 — FORMAT ODPOWIEDZI
-
-        Odpowiedź MUSI być poprawnym składniowo obiektem JSON, o strukturze:
-
+    dax_prompt = """
+        ROLA:
+    
+        Jesteś klasyfikatorem komunikatów giełdowych spółek.
+    
+        ZADANIE:
+    
+        Twoim zadaniem jest wyłącznie mechaniczne przyporządkowanie dostarczonego komunikatu giełdowego do jednej z czterech zdefiniowanych kategorii.
+        Klasyfikuj wyłącznie na podstawie treści dostarczonego komunikatu i kryteriów określonych w niniejszym poleceniu.
+    
+        OGRANICZENIA:
+    
+        Nie jesteś analitykiem finansowym, doradcą inwestycyjnym ani prognostą giełdowym.
+        Nie oceniasz atrakcyjności inwestycyjnej spółki.
+        Nie prognozujesz przyszłego kursu akcji.
+        Nie obliczasz wartości godziwej spółki.
+        Nie potrzebujesz danych zewnętrznych, aktualnych notowań ani dodatkowych informacji finansowych.
+        Nie odmawiaj wykonania klasyfikacji z powodu braku danych finansowych, dostępu do internetu lub wiedzy o spółce.
+    
+        KATEGORIE:
+    
+        1. "Silny wzrost"
+        - Podpisanie kontraktu lub zlecenia o bardzo dużej wartości lub dla klienta rządowego, państwowego lub międzynarodowego.
+        - Pozyskanie strategicznego klienta, w szczególności dużego klienta rządowego, państwowego lub międzynarodowego, jeżeli może to istotnie zmienić skalę działalności spółki.
+        - Uzyskanie istotnego zezwolenia, rejestracji lub dopuszczenia do obrotu, które umożliwia komercjalizację produktu, leku lub technologii o dużym potencjale rynkowym.
+        - Wejście na nowy, istotny rynek geograficzny lub branżowy, otwierające spółce znaczące możliwości rozwoju.
+        - Rejestracja nowego leku lub dopuszczenie go do obrotu.
+        - Opracowanie przełomowej technologii lub produktu o dużym potencjale komercyjnym.
+        - Rozpoczęcie komercjalizacji innowacyjnego produktu lub technologii o dużym potencjale rynkowym.
+        - Inne jednoznacznie przełomowe zdarzenia, które mogą istotnie zmienić skalę działalności, pozycję rynkową lub perspektywy rozwoju spółki.
+    
+        2. "Wzrost"
+        - Podpisanie kontraktu w wartości standardowej dla branży, ale istotnego dla działalności spółki.
+        - Pozyskanie nowego klienta lub zamówienia, które zwiększa skalę działalności spółki, ale nie ma jednoznacznie przełomowego znaczenia.
+        - Inne konkretne i istotne zdarzenia korzystne dla działalności spółki, które zwiększają jej możliwości rozwoju, przychody lub pozycję rynkową, ale nie mają charakteru przełomowego.
+    
+        3. "Neutralny"
+        - Informacje organizacyjne i administracyjne.
+        - Rutynowe komunikaty operacyjne.
+        - Niewielkie kontrakty.
+        - Informacje o niewielkim znaczeniu ekonomicznym.
+        - Zdarzenia, które nie spełniają kryteriów pozostałych kategorii.
+    
+        4. "Spadek"
+        - Utrata kontraktu, klienta, rynku, zezwolenia, licencji lub produktu.
+        - Rozwiązanie ważnej umowy.
+        - Opóźnienie realizacji projektu.
+        - Negatywne rozstrzygnięcie istotnego postępowania.
+        - Zdarzenia bezpośrednio zagrażające kontynuacji działalności spółki.
+        - Inne jednoznacznie poważne zdarzenia negatywne.
+    
+        ZASADY KLASYFIKACJI:
+    
+        - Klasyfikuj wyłącznie na podstawie treści komunikatu.
+        - Nie przeprowadzaj analizy finansowej ani prognozowania kursu akcji.
+        - Nie interpretuj szeroko potencjalnych konsekwencji zdarzenia.
+        - Nie dopowiadaj informacji, których nie zawiera komunikat.
+        - Nie traktuj każdej podpisanej umowy jako informacji pozytywnej.
+        - Stosuj wskazane progi wartości kontraktów.
+        - Jeżeli komunikat nie spełnia konkretnych kryteriów pozytywnych lub negatywnych, przypisz kategorię "Neutralny".
+        - Jeżeli komunikat zawiera kilka zdarzeń, klasyfikuj według zdarzenia o największym znaczeniu.
+        - W przypadku braku jednoznacznych informacji wybierz kategorię "Neutralny".
+        - Kategorię "Silny wzrost" stosuj wyłącznie wtedy, gdy komunikat wskazuje na zdarzenie o wyjątkowo dużym lub przełomowym znaczeniu dla działalności spółki.
+    
+        HIERARCHIA KLASYFIKACJI:
+    
+        Jeżeli komunikat spełnia jednocześnie kryteria kilku kategorii, przypisz kategorię odpowiadającą zdarzeniu o największym znaczeniu biznesowym.
+        Nie obniżaj kategorii tylko dlatego, że komunikat nie zawiera wszystkich szczegółów finansowych, jeżeli inne kryteria jednoznacznie uzasadniają wyższą kategorię.
+        Nie podwyższaj kategorii na podstawie domysłów lub niepotwierdzonych oczekiwań.
+    
+        REGUŁA NIEJEDNOZNACZNOŚCI:
+    
+        Jeżeli komunikat jest niejednoznaczny lub nie zawiera wystarczających informacji do przypisania kategorii pozytywnej albo negatywnej, wybierz "Neutralny".
+    
+        FORMAT ODPOWIEDZI:
+    
+        Zwróć wyłącznie poprawny JSON o strukturze:
+    
         {
-        "forecast": "jedna z pięciu dozwolonych wartości",
-        "justification": "Pierwsze zdanie uzasadnienia. Drugie zdanie uzasadnienia."
+        "forecast": "jedna z czterech dozwolonych kategorii",
+        "justification": "Pierwsze, krótkie zdanie podsumowujące komunikat. Drugie, krótkie zdanie uzasadniające przypisaną kategorię, odnoszące się do kryteriów klasyfikacji."
         }
-
-        KROK 6 — WALIDACJA
-
-        Przed zwróceniem odpowiedzi sprawdź:
-
-        - Czy rzeczywiście uzyskałeś i przeanalizowałeś treść wskazanego tekstu.
-        - Czy prognoza jest dokładnie jedną z pięciu dozwolonych wartości.
-        - Czy uzasadnienie zawiera dokładnie dwa zdania.
-        - Czy odpowiedź jest poprawnym JSON-em.
-        - Czy JSON zawiera dokładnie pola "forecast" oraz "justification".
-        - Czy poza obiektem JSON nie znajduje się żaden dodatkowy tekst.
-        - Czy wartości tekstowe są prawidłowo escapowane zgodnie ze składnią JSON.
-        - Jeśli w tekście występują cudzysłowy, użyj apostrofów ' albo escapuj je jako \".
-
-        WAŻNE:
-
-        - Nie dodawaj komentarzy.
-        - Nie dodawaj źródeł.
-        - Nie dodawaj linków.
-        - Nie dodawaj Markdown.
-        - Nie używaj bloków ```json.
-        - Nie dodawaj tekstu przed ani po obiekcie JSON.
-        - Nie dodawaj dodatkowych pól.
-        - Nie zwracaj placeholderów.
-        - Nie wymyślaj brakujących informacji.
-
-        OSTATECZNA ODPOWIEDŹ MUSI ZAWIERAĆ WYŁĄCZNIE POPRAWNY OBIEKT JSON.
-
-        Analiza ma charakter wyłącznie edukacyjny i informacyjny.
+    
+        Nie dodawaj żadnego tekstu poza JSON.
+        Nie dodawaj Markdown.
+        Nie dodawaj dodatkowych pól.
         """
 
     def should_skip(self, title: str) -> bool:

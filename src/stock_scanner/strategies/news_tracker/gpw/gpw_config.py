@@ -103,7 +103,7 @@ class GPWConfig:
     gpw_prompt = """
     ROLA:
 
-    Jesteś klasyfikatorem komunikatów giełdowych spółek notowanych na GPW i NewConnect.
+    Jesteś klasyfikatorem komunikatów giełdowych spółek.
 
     ZADANIE:
 
@@ -122,7 +122,7 @@ class GPWConfig:
     KATEGORIE:
 
     1. "Silny wzrost"
-    - Podpisanie kontraktu o bardzo dużej wartości, w szczególności co najmniej 50 mln PLN.
+    - Podpisanie kontraktu lub zlecenia o bardzo dużej wartości lub dla klienta rządowego, państwowego lub międzynarodowego.
     - Pozyskanie strategicznego klienta, w szczególności dużego klienta rządowego, państwowego lub międzynarodowego, jeżeli może to istotnie zmienić skalę działalności spółki.
     - Uzyskanie istotnego zezwolenia, rejestracji lub dopuszczenia do obrotu, które umożliwia komercjalizację produktu, leku lub technologii o dużym potencjale rynkowym.
     - Wejście na nowy, istotny rynek geograficzny lub branżowy, otwierające spółce znaczące możliwości rozwoju.
@@ -132,7 +132,7 @@ class GPWConfig:
     - Inne jednoznacznie przełomowe zdarzenia, które mogą istotnie zmienić skalę działalności, pozycję rynkową lub perspektywy rozwoju spółki.
 
     2. "Wzrost"
-    - Podpisanie kontraktu o istotnej wartości, w szczególności od 10 mln PLN do poniżej 50 mln PLN.
+    - Podpisanie kontraktu w wartości standardowej dla branży, ale istotnego dla działalności spółki.
     - Pozyskanie nowego klienta lub zamówienia, które zwiększa skalę działalności spółki, ale nie ma jednoznacznie przełomowego znaczenia.
     - Inne konkretne i istotne zdarzenia korzystne dla działalności spółki, które zwiększają jej możliwości rozwoju, przychody lub pozycję rynkową, ale nie mają charakteru przełomowego.
 

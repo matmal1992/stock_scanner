@@ -1,5 +1,4 @@
 import logging
-import re
 from typing import Optional
 from urllib.parse import urljoin
 
@@ -62,12 +61,7 @@ class PAPPressScraper(QObject):
         if not title or skip_entry(title):
             return None
 
-        date_text = item.locator("div.info div.date").first.inner_text().strip()
-        published = self._extract_date(date_text)
-        if not published:
-            logger.warning("PAP: nie udało się odczytać daty publikacji: %s", date_text)
-            return None
-
+        published = item.locator("div.info div.date").first.inner_text().strip()
         abs_url = urljoin(self.BASE_URL, link)
 
         return {
@@ -81,8 +75,3 @@ class PAPPressScraper(QObject):
             "justification": "-",
             "content": None,
         }
-
-    @staticmethod
-    def _extract_date(text: str) -> str:
-        match = re.search(r"\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}", text)
-        return match.group(0) if match else ""

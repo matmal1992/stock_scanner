@@ -20,6 +20,8 @@ class WorkerStatus:
             "Entry scraper - last error",
             "Entry scraper - last scrape",
             "PAP Press - last error",
+            "PAP Entry scraper - last scrape",
+            "PAP Entry scraper - last error",
         ],
         "DAX": [
             "List scraper loop",
