@@ -164,6 +164,8 @@ class GeminiPrompter:
             full_prompt = f"{DAXConfig.dax_prompt} \nKomunikat do analizy: {content}"
         elif entry_type == "PAP Press":
             full_prompt = f"{GPWConfig.gpw_prompt} \nKomunikat do analizy: {content}"
+        # elif entry_type == "TechMeme":
+        #     full_prompt = f"{TechConfig.techmeme_prompt} \nHeadline do analizy: {content}"
 
         self.send_prompt(full_prompt)
 

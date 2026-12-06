@@ -50,7 +50,8 @@ line-length = 120
 exclude = [
     "src/stock_scanner/strategies/news_tracker/gpw/gpw_config.py",
     "src/stock_scanner/strategies/news_tracker/dax/dax_config.py",
-    "src/stock_scanner/strategies/news_tracker/llm/testing_news.py",]
+    "src/stock_scanner/strategies/news_tracker/llm/testing_news.py",
+    "src/stock_scanner/strategies/news_tracker/tech/tech_config.py",]
 target-version = "py311"
 
 [tool.ruff.lint]

@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 class TechMemeScraper(QObject):
     BASE_URL = "https://www.techmeme.com/river"
-    page_load_timeout: float = 15_000
+    page_load_timeout: float = 10_000
     MAX_ENTRIES = 20
 
     def __init__(self) -> None:
@@ -74,5 +74,5 @@ class TechMemeScraper(QObject):
             "ticker": "techmeme",
             "llm": "pending",
             "justification": "-",
-            "content": None,
+            "content": title,
         }
