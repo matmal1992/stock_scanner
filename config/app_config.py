@@ -60,6 +60,7 @@ class ConfigKeys:
     alert_chat_token: str
     state_chat_token: str
     debug_chat_token: str
+    tech_chat_token: str
     dax_chat_token: str
     gpw_chat_token: str
 
@@ -68,6 +69,7 @@ class ConfigKeys:
     debug_chat_id: str
     dax_chat_id: str
     gpw_chat_id: str
+    tech_chat_id: str
 
     state_chat_pinned_message_id: str
     llm_pinned_error_msg_id: str
@@ -85,11 +87,13 @@ class ConfigKeys:
             debug_chat_token=str(config["debug_chat_token"]),
             dax_chat_token=str(config["dax_chat_token"]),
             gpw_chat_token=str(config["gpw_chat_token"]),
+            tech_chat_token=str(config["tech_chat_token"]),
             alert_chat_id=str(config["alert_chat_id"]),
             state_chat_id=str(config["state_chat_id"]),
             debug_chat_id=str(config["debug_chat_id"]),
             dax_chat_id=str(config["dax_chat_id"]),
             gpw_chat_id=str(config["gpw_chat_id"]),
+            tech_chat_id=str(config["tech_chat_id"]),
             state_chat_pinned_message_id=str(config["state_chat_pinned_message_id"]),
             llm_pinned_error_msg_id=str(config["llm_pinned_error_msg_id"]),
             llm_pinned_error_screen_msg_id=str(config["llm_pinned_error_screen_msg_id"]),
