@@ -187,6 +187,44 @@ class GPWConfig:
     Nie dodawaj Markdown.
     Nie dodawaj dodatkowych pól.
     """
+    
+    gpw_prompt_2 = """
+    ZADANIE:
+
+    Twoim jedynym zadaniem jest sporządzenie krótkiego, rzeczowego streszczenia dostarczonego tekstu.
+
+    WAŻNE ZASADY:
+
+    - Streszczenie musi być napisane w języku polskim.
+    - Streszczaj wyłącznie informacje zawarte w dostarczonym tekście.
+    - Nie dokonuj żadnej oceny, interpretacji ani klasyfikacji komunikatu.
+    - Nie oceniaj wpływu informacji na kurs akcji, kondycję spółki ani jej przyszłe perspektywy.
+    - Nie określaj sentymentu komunikatu jako pozytywnego, negatywnego lub neutralnego.
+    - Nie sporządzaj prognoz ani rekomendacji inwestycyjnych.
+    - Twoim jedynym zadaniem jest umieszczenie streszczenia w polu justification.
+    - Pole forecast musi zawsze przyjmować wartość Neutralny, niezależnie od treści dostarczonego tekstu. Nie analizuj tego pola ani nie próbuj samodzielnie ustalać jego wartości.
+
+    FORMAT ODPOWIEDZI:
+
+    Zwróć wyłącznie poprawny JSON o strukturze:
+
+    {
+    "forecast": "Neutralny",
+    "justification": "Pierwsze, krótkie zdanie podsumowujące komunikat. Drugie, krótkie zdanie - rozwinięcie podsumowania."
+    }
+    
+    OGRANICZENIA FORMATU:
+
+    - Nie dodawaj żadnego tekstu poza JSON.
+    - Nie dodawaj Markdown.
+    - Nie dodawaj dodatkowych pól.
+    - Wartość pola forecast musi być zawsze identyczna: Neutralny.
+    - Pole justification musi zawierać wyłącznie streszczenie dostarczonego tekstu.
+
+    Nie dodawaj żadnego tekstu poza JSON.
+    Nie dodawaj Markdown.
+    Nie dodawaj dodatkowych pól.
+    """
 
 def has_keywords(title: str, keywords: tuple[str, ...]) -> bool:
     title_lower = title.casefold()

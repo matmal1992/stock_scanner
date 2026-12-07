@@ -23,7 +23,7 @@ class TechMemeScraper(QObject):
 
     def start(self) -> None:
         logger.info("Start sesji TechMeme scraper")
-        self.session.start(self.BASE_URL, headless=True)
+        self.session.start(self.BASE_URL, headless=False)
 
     def close(self) -> None:
         self.session.close()
@@ -39,6 +39,14 @@ class TechMemeScraper(QObject):
         items = self.session.page.locator("#river_timeline table tr.ritem")
         results: list[NewsEntry] = []
         count = min(items.count(), self.MAX_ENTRIES)
+
+        total_count = items.count()
+        count = min(total_count, self.MAX_ENTRIES)
+
+        logger.info("TechMeme: znaleziono %s wpisów, przetwarzam maksymalnie %s", total_count, count)
+
+        if total_count == 0:
+            logger.warning("TechMeme: selektor nie znalazł żadnych wpisów!")
 
         for i in range(count):
             try:

@@ -166,6 +166,26 @@ class TechConfig:
     Nie dodawaj dodatkowych pól.
     """
 
+
+    tech_prompt_2 = """
+    ZADANIE:
+
+    Twoim zadaniem jest przetłumaczenie dostarczonego tekstu na język polski.
+
+    FORMAT ODPOWIEDZI:
+
+    Zwróć wyłącznie poprawny JSON o strukturze:
+
+    {
+    "forecast": "Neutralny",
+    "justification": "Przetłumaczony na język polski tekst."
+    }
+
+    Nie dodawaj żadnego tekstu poza JSON.
+    Nie dodawaj Markdown.
+    Nie dodawaj dodatkowych pól.
+    """
+
 def has_keywords(title: str, keywords: tuple[str, ...]) -> bool:
     title_lower = title.casefold()
 

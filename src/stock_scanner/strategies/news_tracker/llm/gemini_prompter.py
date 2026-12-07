@@ -2,11 +2,10 @@ import json
 import logging
 import time
 
-from src.stock_scanner.strategies.news_tracker.dax.dax_config import DAXConfig
+# from src.stock_scanner.strategies.news_tracker.dax.dax_config import DAXConfig
 from src.stock_scanner.strategies.news_tracker.entry_repo import LLMResponse, NewsEntry
 from src.stock_scanner.strategies.news_tracker.gpw.gpw_config import GPWConfig
 from src.stock_scanner.strategies.news_tracker.playwright_session import PlaywrightSession
-from src.stock_scanner.strategies.news_tracker.tech.tech_config import TechConfig
 from src.stock_scanner.workers.worker_status import WorkerStatus
 
 logger = logging.getLogger(__name__)
@@ -27,13 +26,13 @@ class GeminiPrompter:
     def restart(self) -> None:
         logger.info("Restartowanie sesji Gemini...")
         self.session.close()
-        self.session.start(self.URL, headless=True, context=False)
+        self.session.start(self.URL, headless=False, context=False)
         self._handle_cookie_banner()
         self._wait_for_prompt_input()
 
     def start(self, headless: bool = True) -> None:
         logger.info("Start sesji gemini")
-        self.session.start(self.URL, headless=headless, context=False)
+        self.session.start(self.URL, headless=False, context=False)
         self._handle_cookie_banner()
         self._wait_for_prompt_input()
 
@@ -158,15 +157,16 @@ class GeminiPrompter:
     def process_entry(self, entry: NewsEntry) -> LLMResponse | None:
         entry_type = entry["source_type"]
         content = entry["content"]
+        full_prompt: str = ""
 
         if entry_type == "GPW":
-            full_prompt = f"{GPWConfig.gpw_prompt} \nKomunikat do analizy: {content}"
+            full_prompt = f"{GPWConfig.gpw_prompt_2} \nKomunikat do analizy: {content}"
         elif entry_type == "DAX":
-            full_prompt = f"{DAXConfig.dax_prompt} \nKomunikat do analizy: {content}"
+            full_prompt = f"{GPWConfig.gpw_prompt_2} \nKomunikat do analizy: {content}"
         elif entry_type == "PAP Press":
-            full_prompt = f"{GPWConfig.gpw_prompt} \nKomunikat do analizy: {content}"
-        elif entry_type == "TechMeme":
-            full_prompt = f"{TechConfig.techmeme_prompt} \nHeadline do analizy: {content}"
+            full_prompt = f"{GPWConfig.gpw_prompt_2} \nKomunikat do analizy: {content}"
+        # elif entry_type == "TechMeme":
+        #     full_prompt = f"{TechConfig.techmeme_prompt} \nHeadline do analizy: {content}"
 
         self.send_prompt(full_prompt)
 
