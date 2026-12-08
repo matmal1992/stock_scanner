@@ -14,8 +14,6 @@ dependencies = [
     "tqdm",
     "pyarrow",
     "matplotlib",
-    "pytest",
-    "pytest-cov",
     "pyinstaller",
     "PySide6",
     "feedparser",
@@ -33,6 +31,7 @@ dependencies = [
     "types-requests",
     "minidump",
     "chromium",
+    "sumy",
 ]
 
 [project.optional-dependencies]
@@ -51,7 +50,9 @@ exclude = [
     "src/stock_scanner/strategies/news_tracker/gpw/gpw_config.py",
     "src/stock_scanner/strategies/news_tracker/dax/dax_config.py",
     "src/stock_scanner/strategies/news_tracker/llm/testing_news.py",
-    "src/stock_scanner/strategies/news_tracker/tech/tech_config.py",]
+    "src/stock_scanner/strategies/news_tracker/tech/tech_config.py",
+    "src/stock_scanner/core/summary_maker.py",
+    ]
 target-version = "py311"
 
 [tool.ruff.lint]

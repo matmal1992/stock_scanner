@@ -4,24 +4,27 @@ $ErrorActionPreference = "Stop"
 
 $timer = [System.Diagnostics.Stopwatch]::StartNew()
 
-$projectRoot = Split-Path -Parent $PSScriptRoot
-Set-Location $projectRoot
-$browserPath = Join-Path $projectRoot "browsers"
-
 Write-Host "=== RELEASE BUILD START ===" -ForegroundColor Green
 
-# Czyszczenie builda
-if (Test-Path build/release) {
-    Write-Host "Cleaning build directory..." -ForegroundColor Yellow
-    Remove-Item -Recurse -Force build/release/* -ErrorAction SilentlyContinue
-}
+# # Czyszczenie builda
+# if (Test-Path build/release) {
+#     Write-Host "Cleaning build directory..." -ForegroundColor Yellow
+#     Remove-Item -Recurse -Force build/release/* -ErrorAction SilentlyContinue
+# }
 
-# Sprawdzenie czy browsers istnieją
-if (-Not (Test-Path "browsers")) {
-    Write-Host "ERROR: 'browsers' directory not found!" -ForegroundColor Red
-    Write-Host "Run Setup Environment first." -ForegroundColor Red
-    exit 1
-}
+# # Sprawdzenie czy browsers istnieją
+# if (-Not (Test-Path "browsers")) {
+#     Write-Host "ERROR: 'browsers' directory not found!" -ForegroundColor Red
+#     Write-Host "Run Setup Environment first." -ForegroundColor Red
+#     exit 1
+# }
+
+# # Sprawdzenie czy resources istnieją
+# if (-Not (Test-Path "resources")) {
+#     Write-Host "ERROR: 'resources' directory not found!" -ForegroundColor Red
+#     Write-Host "Run Setup Environment first." -ForegroundColor Red
+#     exit 1
+# }
 
 Write-Host "Building Stock Scanner..." -ForegroundColor Cyan
 
@@ -30,6 +33,7 @@ python -m uv run pyinstaller `
     --noconsole `
     --name stock_scanner `
     --add-data "$browserPath;browsers" `
+    --add-data "$resourcesPath;resources" `
     --add-data "$projectRoot/assets;assets" `
     --distpath build/release/dist `
     --workpath build/release/work `

@@ -1,14 +1,12 @@
 import json
 import logging
-import re
 import urllib.parse
 import urllib.request
 
 from src.stock_scanner.core.database import Database
 from src.stock_scanner.core.paths import configure_environment, get_assets_dir
+from src.stock_scanner.core.summary_maker import streszczenie, tekst
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
-from src.stock_scanner.strategies.news_tracker.llm.testing_news import test_reports
-from src.stock_scanner.strategies.news_tracker.playwright_session import PlaywrightSession
 from src.stock_scanner.workers.telegram import TelegramBot
 
 logger = logging.getLogger(__name__)
@@ -158,76 +156,8 @@ def test_telegram() -> None:
     TelegramBot.send_message("Telegram alert")
 
 
-def extract_report_content() -> str:
-    url = "https://espiebi.pap.pl/node/743335"
-    session = PlaywrightSession()
-    session.start(url)
-    page = session.page
-
-    try:
-        page.get_by_text("Treść raportu:", exact=True).first.wait_for(state="attached", timeout=5_000)
-
-        content = page.locator(".arkusz").evaluate_all("""
-            sections => {
-                const normalize = text =>
-                    text.replace(/\\s+/g, ' ').trim();
-
-                for (const section of sections) {
-                    const rows = Array.from(
-                        section.querySelectorAll('tr')
-                    );
-
-                    const labelIndex = rows.findIndex(row =>
-                        Array.from(row.cells).some(cell =>
-                            normalize(cell.innerText)
-                                .replace(/:$/, '') === 'Treść raportu'
-                        )
-                    );
-
-                    if (labelIndex === -1) {
-                        continue;
-                    }
-
-                    // Znajdź pierwszy niepusty wiersz
-                    // bezpośrednio pod etykietą.
-                    for (const row of rows.slice(labelIndex + 1)) {
-                        const cells = Array.from(row.cells);
-
-                        const texts = cells
-                            .map(cell => cell.innerText.trim())
-                            .filter(Boolean);
-
-                        if (texts.length > 0) {
-                            return texts.join('\\n');
-                        }
-                    }
-                }
-
-                return null;
-            }
-        """)
-
-        if not content:
-            logger.warning("PAP: Nie znaleziono właściwej treści raportu: %s", page.url)
-            print("not found")
-            return "not found"
-
-        # Zachowaj podział na akapity i usuń nadmiarowe odstępy.
-        content = content.replace("\xa0", " ").strip()
-        content = re.sub(r"[ \t]+", " ", content)
-        content = re.sub(r"\n{3,}", "\n\n", content)
-
-        print(content)
-        return content
-
-    except Exception:
-        logger.exception("PAP: Błąd ekstrakcji treści raportu: %s", page.url)
-        print("exc")
-        return "exc"
-
-
 def main() -> None:
-    test_reports()
+    print(streszczenie(tekst, 2))
 
 
 if __name__ == "__main__":

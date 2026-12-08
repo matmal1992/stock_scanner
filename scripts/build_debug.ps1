@@ -4,10 +4,6 @@ $ErrorActionPreference = "Stop"
 
 $timer = [System.Diagnostics.Stopwatch]::StartNew()
 
-$projectRoot = Split-Path -Parent $PSScriptRoot
-Set-Location $projectRoot
-$browserPath = Join-Path $projectRoot "browsers"
-
 Write-Host "=== DEBUG BUILD START ===" -ForegroundColor Green
 
 # Czyszczenie builda
@@ -23,6 +19,13 @@ if (-Not (Test-Path "browsers")) {
     exit 1
 }
 
+# Sprawdzenie czy resources istnieją
+if (-Not (Test-Path "resources")) {
+    Write-Host "ERROR: 'resources' directory not found!" -ForegroundColor Red
+    Write-Host "Run Setup Environment first." -ForegroundColor Red
+    exit 1
+}
+
 Write-Host "Building Stock Scanner (DEBUG)..." -ForegroundColor Cyan
 
 python -m uv run pyinstaller `
@@ -31,6 +34,7 @@ python -m uv run pyinstaller `
     --debug=all `
     --name stock_scanner_debug `
     --add-data "$browserPath;browsers" `
+    --add-data "$resourcesPath;resources" `
     --add-data "$projectRoot/assets;assets" `
     --distpath build/debug/dist `
     --workpath build/debug/work `
