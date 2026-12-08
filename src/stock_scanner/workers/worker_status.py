@@ -30,6 +30,13 @@ class WorkerStatus:
             "Entry scraper - last error",
             "Entry scraper - last scrape",
         ],
+        "Techmeme": [
+            "List scraper loop",
+            "Entry scraper loop",
+            "List scraper - last error",
+            "Entry scraper - last error",
+            "Entry scraper - last scrape",
+        ],
     }
 
     _statuses: dict[str, dict[str, str]] = {}

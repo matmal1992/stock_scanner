@@ -1,6 +1,7 @@
 import logging
 import re
 from typing import Optional
+from urllib.parse import urljoin
 
 from playwright.sync_api import Locator
 from PySide6.QtCore import QObject
@@ -81,7 +82,7 @@ class GPWListScraper(QObject):
             return None
 
         hour_str = item.locator("div.hour").first.inner_text().strip()
-        abs_url = self._absolute_url(link)
+        abs_url = urljoin(self.BASE_URL, link)
 
         return {
             "id": 0,
@@ -103,19 +104,6 @@ class GPWListScraper(QObject):
         ticker = title.split(" - ", 1)[0].strip()
 
         return ticker or None
-
-    @staticmethod
-    def _absolute_url(link: str) -> str:
-        if link.startswith(("http://", "https://")):
-            return link
-
-        if link.startswith("//"):
-            return "https:" + link
-
-        if link.startswith("/"):
-            return "https://espiebi.pap.pl" + link
-
-        return link
 
     @staticmethod
     def _extract_date(text: str) -> str:

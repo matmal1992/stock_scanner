@@ -3,6 +3,7 @@ import logging
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
 from src.stock_scanner.strategies.news_tracker.gpw.pap_entry_scraper import PAPEntryScraper
 from src.stock_scanner.workers.base_worker import BaseWorker
+from src.stock_scanner.workers.telegram import TelegramBot
 from src.stock_scanner.workers.worker_status import WorkerStatus
 
 logger = logging.getLogger(__name__)
@@ -31,8 +32,9 @@ class PAPEntryWorker(BaseWorker):
                         continue
 
                     entry = entries[0]
-                    content = self._session.scrape_content(entry["link"])
-                    self.entry_repo.update_content(entry["id"], content)
+                    # content = self._session.scrape_content(entry["link"])
+                    self.entry_repo.update_content(entry["id"], "content")
+                    TelegramBot.send_alert(entry)
                     WorkerStatus.update("GPW", "PAP entry scraper - last scrape")
                 except Exception as exc:
                     self._handle_error("PAP entry scraper loop exception", str(exc))

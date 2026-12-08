@@ -271,6 +271,8 @@ class TelegramBot:
             chat_token = Keys.gpw_chat_token
         elif entry["source_type"] == "TechMeme":
             chat_token = Keys.tech_chat_token
+        elif entry["source_type"] == "PAP Press":
+            chat_token = Keys.gpw_chat_token
 
         if entry["llm"] in {"Silny wzrost", "Wzrost"} or has_exeptions(entry["title"]):
             chat_token = Keys.alert_chat_token
