@@ -28,6 +28,7 @@ class DAXListWorker(BaseWorker):
                 try:
                     WorkerStatus.update("DAX", "List scraper loop")
                     self._scrape_and_save()
+                    self._session.refresh_page()
                 except Exception as exc:
                     self._handle_error("DAX scrape_and_save exception", str(exc))
 
