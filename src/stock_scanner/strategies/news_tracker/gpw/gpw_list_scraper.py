@@ -94,6 +94,7 @@ class GPWListScraper(QObject):
             "llm": "pending",
             "justification": "-",
             "content": None,
+            "summary": None,
         }
 
     @staticmethod

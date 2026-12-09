@@ -215,6 +215,22 @@ report_15 = """
 Zarząd spółki Creotech Instruments S.A. z siedzibą w Piasecznie ("Spółka", "Emitent"), w nawiązaniu do raportów bieżących nr 25/2025 z dnia 10 kwietnia 2025 roku, 26/2025 z dnia 11 kwietnia 2025 roku, 44/2025 z dnia 20 lipca 2025 roku, 51/2025 z dnia 3 października 2025 roku, 53/2025 z dnia 26 listopada 2025 roku, 57/2025 z dnia 18 grudnia 2025 roku oraz 13/2026 z dnia 24 lutego 2026 roku, 17/2026 z dnia 10 kwietnia 2026 roku, informuje, że dnia 30 listopada 2026 roku Spółka otrzymała od Europejskiej Agencji Kosmicznej informację o zaakceptowaniu ukończenia realizacji części Kamieni Milowych nr 4 i 4A w projekcie pn. "COUNTRY AWARENESS MISSION IN LAND ANALYSIS - CAMILA" ("CAMILA"), co oznacza, iż Kamienie Milowe zostały zrealizowane w zakresie odpowiadającym 90% wartości. Z tytułu ukończenia realizacji 90% części ww. Kamieni Milowych, Spółce przysługuje wynagrodzenie od Europejskiej Agencji Kosmicznej w łącznej wysokości 4 138 866,00 EUR. Spółka poinformuje odrębnymi raportami bieżącymi o realizacji kolejnych Kamieni Milowych.
 """
 
+report_16 = """
+Zarząd Farm Innovations S.A. (dalej: "Spółka", "Emitent") informuje, że w dniu 8 grudnia 2026 r. pomiędzy Spółką a Colonnade Insurance Société Anonyme (Oddział w Polsce) (dalej: "Colonnade") zawarta została umowa agencyjna, na podstawie której Emitent, na zasadzie wyłączności, będzie dystrybuował produkty ubezpieczeniowe tego ubezpieczyciela w zakresie psów i kotów.
+
+Colonnade jest uznanym międzynarodowym ubezpieczycielem należącym do Fairfax Financial Holdings Limited z siedzibą w Toronto - wielkość grupy określa składka na poziomie 33,3 mld USD w 2025 r.
+
+Jest to kolejny krok w realizacji strategii rozwoju Emitenta polegającej na budowaniu jego silnej pozycji na rynku ubezpieczeń dla zwierząt w Polsce.
+
+Polisy będą sprzedawane poprsocietzez sieć sprzedawców, a także w ramach współpracy z DOGid (raport bieżący nr 5/2026) oraz poprzez serwis internetowy VetPolisa.pl (raport bieżący nr 8/2026).
+
+Drugim filarem strategii rozwoju Spółki jest tworzenie i udostępnianie hodowcom zwierząt systemów identyfikacji i monitoringu opartych na mikrochipach, czujnikach oraz analizie danych, co poprawia zdrowie i dobrostan zwierząt oraz zwiększa efektywność zarządzania stadem. Spółka jest zatwierdzonym przez Agencję Restrukturyzacji i Modernizacji Rolnictwa dostawcą mikrochipów dla zwierząt hodowlanych, a aktualnie skupia się również na mikrochipach dla zwierząt domowych, mając zwłaszcza na uwadze powstający obowiązek wynikający z ustawy o Krajowym Rejestrze Oznakowanych Psów i Kotów, która 2 czerwca 2026 r. została podpisana przez Prezydenta. Zgodnie z ustawą, KROPiK zostanie wdrożony w okresie maksymalnie 2 lat.
+
+Technologia Spółki ogranicza ryzyko ubezpieczeniowe, co jest jednym z czynników umożliwiających Emitentowi współpracę z ubezpieczycielami.
+
+W ocenie Spółki umowa z Colonnade może mieć istotne przełożenie na jej przyszłe wyniki, jednak Emitent nie jest w stanie dokonać precyzyjnych szacunków finansowych. Według najlepszej wiedzy Spółki warunki zawartej umowy są rynkowe.
+"""
+
 gpw_testing_reports: list[str] = [
     report_1,
     report_2,
@@ -230,7 +246,8 @@ gpw_testing_reports: list[str] = [
     report_12,
     report_13,
     report_14,
-    report_15
+    report_15,
+    report_16
 ]
 
 def test_reports() -> None:

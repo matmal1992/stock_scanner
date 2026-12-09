@@ -18,6 +18,7 @@ class NewsEntry(TypedDict):
     llm: str
     justification: str
     content: str | None
+    summary: str | None
 
 
 class LLMResponse(TypedDict):
@@ -38,9 +39,9 @@ class EntryRepository(QObject):
                 cursor = conn.execute(
                     """
                     INSERT OR IGNORE INTO entries (
-                        source_type, ticker, title, link, published, llm, justification, content
+                        source_type, ticker, title, link, published, llm, justification, content, summary
                     )
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         entry["source_type"],
@@ -51,6 +52,7 @@ class EntryRepository(QObject):
                         entry["llm"],
                         entry["justification"],
                         entry["content"],
+                        entry["summary"],
                     ),
                 )
                 if cursor.rowcount > 0:
@@ -69,7 +71,7 @@ class EntryRepository(QObject):
 
             cursor.execute(
                 """
-                SELECT id, title, link, published, source_type, ticker, llm, justification, content
+                SELECT id, title, link, published, source_type, ticker, llm, justification, content, summary
                 FROM entries
                 WHERE id = ?
                 """,
@@ -88,7 +90,7 @@ class EntryRepository(QObject):
             cur = conn.cursor()
             cur.execute(
                 """
-                SELECT id, title, link, published, source_type, ticker, llm, justification, content
+                SELECT id, title, link, published, source_type, ticker, llm, justification, content, summary
                 FROM entries
                 ORDER BY published DESC
                 """
@@ -138,6 +140,7 @@ class EntryRepository(QObject):
             "llm": row[6],
             "justification": row[7],
             "content": row[8],
+            "summary": row[9],
         }
 
     def clear_all(self) -> None:
@@ -153,7 +156,7 @@ class EntryRepository(QObject):
 
             cursor.execute(
                 """
-                SELECT id, title, link, published, source_type, ticker, llm, justification, content
+                SELECT id, title, link, published, source_type, ticker, llm, justification, content, summary
                 FROM entries
                 WHERE llm = ?
                 ORDER BY id ASC
@@ -201,16 +204,17 @@ class EntryRepository(QObject):
             cursor = conn.execute("SELECT COUNT(*) FROM entries")
             return cursor.fetchone()[0]
 
-    def update_content(self, entry_id: int, content: str) -> bool:
+    def update_content(self, entry_id: int, content: str, summary: str = "") -> bool:
         try:
             with self.db.connect() as conn:
                 cur = conn.execute(
                     """
                     UPDATE entries
                     SET content = ?
+                    set summary = ?
                     WHERE id = ?
                     """,
-                    (content, entry_id),
+                    (content, summary, entry_id),
                 )
 
             if cur.rowcount > 0:
@@ -231,7 +235,7 @@ class EntryRepository(QObject):
             rows = conn.execute(
                 """
                 SELECT id, title, link, published, source_type,
-                    ticker, llm, justification, content
+                    ticker, llm, justification, content, summary
                 FROM entries
                 WHERE content IS NULL AND source_type = ?
                 ORDER BY id ASC
@@ -258,7 +262,8 @@ class EntryRepository(QObject):
                     ticker,
                     llm,
                     justification,
-                    content
+                    content,
+                    summary
                 FROM entries
                 WHERE llm = ?
                 AND content IS NOT NULL

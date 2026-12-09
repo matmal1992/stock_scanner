@@ -74,4 +74,5 @@ class PAPPressScraper(QObject):
             "llm": "pending",
             "justification": "-",
             "content": None,
+            "summary": None,
         }

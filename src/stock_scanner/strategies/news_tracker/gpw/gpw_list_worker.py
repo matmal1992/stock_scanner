@@ -3,7 +3,6 @@ import logging
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
 from src.stock_scanner.strategies.news_tracker.gpw.gpw_list_scraper import GPWListScraper
 from src.stock_scanner.workers.base_worker import BaseWorker
-from src.stock_scanner.workers.telegram import TelegramBot
 from src.stock_scanner.workers.worker_status import WorkerStatus
 
 logger = logging.getLogger(__name__)
@@ -42,20 +41,13 @@ class GPWListWorker(BaseWorker):
 
     def _scrape_and_save(self) -> None:
         entries = self._session.scrape_entries()
-        new_entries = 0
 
         for entry in entries:
             try:
-                if self.entry_repo.save(entry):
-                    TelegramBot.send_alert(entry)
-                    new_entries += 1
+                self.entry_repo.save(entry)
 
             except Exception as exc:
                 logger.error(f"GPW: Błąd zapisu: {exc}")
-
-        if new_entries > 0:
-            # logger.info(f"GPW: znaleziono {new_entries} komunikatów")
-            print(f"GPW: znaleziono {new_entries} komunikatów")
 
     def stop(self) -> None:
         self._session.close()

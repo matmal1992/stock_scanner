@@ -5,7 +5,6 @@ import urllib.request
 
 from src.stock_scanner.core.database import Database
 from src.stock_scanner.core.paths import configure_environment, get_assets_dir
-from src.stock_scanner.core.summary_maker import streszczenie, tekst
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
 from src.stock_scanner.workers.telegram import TelegramBot
 
@@ -157,7 +156,8 @@ def test_telegram() -> None:
 
 
 def main() -> None:
-    print(streszczenie(tekst, 2))
+    # print(streszczenie(tekst, 2))
+    print("test")
 
 
 if __name__ == "__main__":

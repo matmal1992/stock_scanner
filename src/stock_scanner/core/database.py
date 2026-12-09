@@ -29,7 +29,8 @@ class Database:
                 published TEXT,
                 llm TEXT DEFAULT 'pending',
                 justification TEXT DEFAULT '-',
-                content TEXT
+                content TEXT,
+                summary TEXT
             )
             """)
 

@@ -93,6 +93,7 @@ class DaxScraper(QObject):
             "llm": "pending",
             "justification": "-",
             "content": None,
+            "summary": None,
         }
 
     def should_skip(self, item: Locator) -> bool:

@@ -83,4 +83,5 @@ class TechMemeScraper(QObject):
             "llm": "pending",
             "justification": "-",
             "content": title,
+            "summary": None,
         }

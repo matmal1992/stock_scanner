@@ -37,8 +37,6 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "ruff",
-    "pytest",
-    "pytest-cov",
     "pyinstaller",
     "pre-commit",
     "pandas-stubs"

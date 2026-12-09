@@ -287,7 +287,8 @@ class TelegramBot:
         published = entry["published"]
         source = entry["source_type"]
         url = entry["link"]
-        justification = entry["justification"]
+        # justification = entry["justification"]
+        summary = entry["summary"]
 
         if published is None:
             return None
@@ -303,7 +304,7 @@ class TelegramBot:
         else:
             forecast_display = forecast
 
-        return f'<a href="{url}">{source}</a> | {published}\n{title}\n{forecast_display} - {justification}'
+        return f'<a href="{url}">{source}</a> | {published}\n{title}\n{forecast_display} - {summary}'
 
     @classmethod
     def send_message(cls, text: str, chat_token: str = Keys.alert_chat_token) -> None:

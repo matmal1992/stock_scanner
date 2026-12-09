@@ -1,8 +1,10 @@
 import logging
 
+from src.stock_scanner.core.summary_maker import create_summary
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
 from src.stock_scanner.strategies.news_tracker.gpw.gpw_entry_scraper import GPWEntryScraper
 from src.stock_scanner.workers.base_worker import BaseWorker
+from src.stock_scanner.workers.telegram import TelegramBot
 from src.stock_scanner.workers.worker_status import WorkerStatus
 
 logger = logging.getLogger(__name__)
@@ -32,7 +34,9 @@ class GPWEntryWorker(BaseWorker):
 
                     entry = entries[0]
                     content = self._session.scrape_content(entry["link"])
-                    self.entry_repo.update_content(entry["id"], content)
+                    summary = create_summary(content, 2)
+                    self.entry_repo.update_content(entry["id"], content, summary)
+                    TelegramBot.send_alert(entry)
                     WorkerStatus.update("GPW", "Entry scraper - last scrape")
                 except Exception as exc:
                     self._handle_error("GPW entry scraper loop exception", str(exc))
