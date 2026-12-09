@@ -17,8 +17,8 @@ class NewsEntry(TypedDict):
     ticker: str | None
     llm: str
     justification: str
-    skipped: int
     content: str | None
+    summary: str | None
 
 
 class LLMResponse(TypedDict):
@@ -39,7 +39,7 @@ class EntryRepository(QObject):
                 cursor = conn.execute(
                     """
                     INSERT OR IGNORE INTO entries (
-                        source_type, ticker, title, link, published, llm, justification, skipped, content
+                        source_type, ticker, title, link, published, llm, justification, content, summary
                     )
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
                     """,
@@ -51,8 +51,8 @@ class EntryRepository(QObject):
                         entry["published"],
                         entry["llm"],
                         entry["justification"],
-                        entry["skipped"],
                         entry["content"],
+                        entry["summary"],
                     ),
                 )
                 if cursor.rowcount > 0:
@@ -71,7 +71,7 @@ class EntryRepository(QObject):
 
             cursor.execute(
                 """
-                SELECT id, title, link, published, source_type, ticker, llm, justification, skipped, content
+                SELECT id, title, link, published, source_type, ticker, llm, justification, content, summary
                 FROM entries
                 WHERE id = ?
                 """,
@@ -90,9 +90,8 @@ class EntryRepository(QObject):
             cur = conn.cursor()
             cur.execute(
                 """
-                SELECT id, title, link, published, source_type, ticker, llm, justification, skipped, content
+                SELECT id, title, link, published, source_type, ticker, llm, justification, content, summary
                 FROM entries
-                WHERE skipped = 0
                 ORDER BY published DESC
                 """
             )
@@ -140,8 +139,8 @@ class EntryRepository(QObject):
             "ticker": row[5],
             "llm": row[6],
             "justification": row[7],
-            "skipped": row[8],
-            "content": row[9],
+            "content": row[8],
+            "summary": row[9],
         }
 
     def clear_all(self) -> None:
@@ -157,7 +156,7 @@ class EntryRepository(QObject):
 
             cursor.execute(
                 """
-                SELECT id, title, link, published, source_type, ticker, llm, justification, skipped, content
+                SELECT id, title, link, published, source_type, ticker, llm, justification, content, summary
                 FROM entries
                 WHERE llm = ?
                 ORDER BY id ASC
@@ -186,15 +185,17 @@ class EntryRepository(QObject):
             )
             return cursor.fetchone() is not None
 
-    def get_pending_number(self) -> int:
+    def get_valid_pending_number(self) -> int:
         with self.db.connect() as conn:
             cursor = conn.execute(
                 """
                 SELECT COUNT(*)
                 FROM entries
                 WHERE llm = ?
+                AND content IS NOT NULL
+                AND content != ?
                 """,
-                ("pending",),
+                ("pending", "invalid"),
             )
             return cursor.fetchone()[0]
 
@@ -203,16 +204,17 @@ class EntryRepository(QObject):
             cursor = conn.execute("SELECT COUNT(*) FROM entries")
             return cursor.fetchone()[0]
 
-    def update_content(self, entry_id: int, content: str) -> bool:
+    def update_content(self, entry_id: int, content: str, summary: str = "") -> bool:
         try:
             with self.db.connect() as conn:
                 cur = conn.execute(
                     """
                     UPDATE entries
                     SET content = ?
+                    set summary = ?
                     WHERE id = ?
                     """,
-                    (content, entry_id),
+                    (content, summary, entry_id),
                 )
 
             if cur.rowcount > 0:
@@ -228,24 +230,26 @@ class EntryRepository(QObject):
             )
             return False
 
-    def get_entries_without_content(self, limit: int = 10) -> list[NewsEntry]:
+    def get_entries_without_content(self, source_type: str, limit: int = 10) -> list[NewsEntry]:
         with self.db.connect() as conn:
             rows = conn.execute(
                 """
                 SELECT id, title, link, published, source_type,
-                    ticker, llm, justification, skipped, content
+                    ticker, llm, justification, content, summary
                 FROM entries
-                WHERE skipped = 0
-                AND content IS NULL
+                WHERE content IS NULL AND source_type = ?
                 ORDER BY id ASC
                 LIMIT ?
                 """,
-                (limit,),
+                (
+                    source_type,
+                    limit,
+                ),
             ).fetchall()
 
         return [self._to_dict(row) for row in rows]
 
-    def get_pending_with_content(self, limit: int = 10) -> list[NewsEntry]:
+    def get_valid_pending(self, limit: int = 10) -> list[NewsEntry]:
         with self.db.connect() as conn:
             rows = conn.execute(
                 """
@@ -258,15 +262,16 @@ class EntryRepository(QObject):
                     ticker,
                     llm,
                     justification,
-                    skipped,
-                    content
+                    content,
+                    summary
                 FROM entries
                 WHERE llm = ?
                 AND content IS NOT NULL
+                AND content != ?
                 ORDER BY id ASC
                 LIMIT ?
                 """,
-                ("pending", limit),
+                ("pending", "invalid", limit),
             ).fetchall()
 
         return [self._to_dict(row) for row in rows]
