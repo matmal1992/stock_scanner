@@ -6,10 +6,6 @@ logger = logging.getLogger(__name__)
 
 @dataclass
 class TechConfig:
-    techmeme_exceptions: tuple[str, ...] = (
-        "XTB",
-    )
-
     EXCLUDE_KEYWORDS: tuple[str, ...] = (
         "dzień na gpw",
     )
@@ -200,8 +196,6 @@ def has_keywords(title: str, keywords: tuple[str, ...]) -> bool:
 #     return has_keywords(title, GPWConfig.gpw_exceptions)
 
 
-# def skip_entry(title: str) -> bool:
-#     has_exceptions = has_exeptions(title)
-#     has_substrings = has_keywords(title, GPWConfig.EXCLUDE_KEYWORDS)
+def skip_entry(title: str) -> bool:
+    return has_keywords(title, TechConfig.EXCLUDE_KEYWORDS)
 
-#     return has_substrings and not has_exceptions

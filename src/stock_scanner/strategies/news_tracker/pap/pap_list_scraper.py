@@ -6,7 +6,7 @@ from playwright.sync_api import Locator
 from PySide6.QtCore import QObject
 
 from src.stock_scanner.strategies.news_tracker.entry_repo import NewsEntry
-from src.stock_scanner.strategies.news_tracker.gpw.gpw_config import skip_entry
+from src.stock_scanner.strategies.news_tracker.pap.pap_config import skip_entry
 from src.stock_scanner.strategies.news_tracker.playwright_session import PlaywrightSession
 
 logger = logging.getLogger(__name__)

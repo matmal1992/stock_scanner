@@ -44,8 +44,8 @@ class ServiceManager:
         # cls._dax_list_worker.start()
         # cls._dax_entry_worker = DaxEntryWorker(entry_repo)
         # cls._dax_entry_worker.start()
-        # cls._techmeme_worker = TechmemeListWorker(entry_repo)
-        # cls._techmeme_worker.start()
+        cls._techmeme_worker = TechmemeListWorker(entry_repo)
+        cls._techmeme_worker.start()
         # cls._llm_worker = LLMWorker(entry_repo)
         # cls._llm_worker.start()
 
