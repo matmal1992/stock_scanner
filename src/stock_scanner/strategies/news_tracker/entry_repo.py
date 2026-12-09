@@ -204,14 +204,14 @@ class EntryRepository(QObject):
             cursor = conn.execute("SELECT COUNT(*) FROM entries")
             return cursor.fetchone()[0]
 
-    def update_content(self, entry_id: int, content: str, summary: str = "") -> bool:
+    def update_content(self, entry_id: int, content: str, summary: str | None) -> bool:
         try:
             with self.db.connect() as conn:
                 cur = conn.execute(
                     """
                     UPDATE entries
-                    SET content = ?
-                    set summary = ?
+                    SET content = ?,
+                        summary = ?
                     WHERE id = ?
                     """,
                     (content, summary, entry_id),
@@ -238,6 +238,25 @@ class EntryRepository(QObject):
                     ticker, llm, justification, content, summary
                 FROM entries
                 WHERE content IS NULL AND source_type = ?
+                ORDER BY id ASC
+                LIMIT ?
+                """,
+                (
+                    source_type,
+                    limit,
+                ),
+            ).fetchall()
+
+        return [self._to_dict(row) for row in rows]
+
+    def get_entries_without_summary(self, source_type: str, limit: int = 10) -> list[NewsEntry]:
+        with self.db.connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT id, title, link, published, source_type,
+                    ticker, llm, justification, content, summary
+                FROM entries
+                WHERE summary IS NULL AND source_type = ?
                 ORDER BY id ASC
                 LIMIT ?
                 """,

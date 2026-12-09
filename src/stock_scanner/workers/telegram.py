@@ -282,7 +282,7 @@ class TelegramBot:
 
     @classmethod
     def _build_alert(cls, entry: NewsEntry) -> str | None:
-        forecast = entry["llm"]
+        # forecast = entry["llm"]
         title = entry["title"]
         published = entry["published"]
         source = entry["source_type"]
@@ -295,16 +295,16 @@ class TelegramBot:
 
         published = published[11:]
 
-        if forecast in {"Wzrost", "Silny wzrost"}:
-            forecast_display = f"🟩 {forecast}"
-        elif forecast in {"Spadek", "Silny spadek"}:
-            forecast_display = f"🟥 {forecast}"
-        elif forecast == "Neutralny":
-            forecast_display = f"⬜ {forecast}"
-        else:
-            forecast_display = forecast
+        # if forecast in {"Wzrost", "Silny wzrost"}:
+        #     forecast_display = f"🟩 {forecast}"
+        # elif forecast in {"Spadek", "Silny spadek"}:
+        #     forecast_display = f"🟥 {forecast}"
+        # elif forecast == "Neutralny":
+        #     forecast_display = f"⬜ {forecast}"
+        # else:
+        #     forecast_display = forecast
 
-        return f'<a href="{url}">{source}</a> | {published}\n{title}\n{forecast_display} - {summary}'
+        return f'<a href="{url}">{source}</a> | {published}\n{title}\n Summary: {summary}'
 
     @classmethod
     def send_message(cls, text: str, chat_token: str = Keys.alert_chat_token) -> None:

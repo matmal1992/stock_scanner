@@ -75,7 +75,7 @@ class GPWEntryScraper:
             """)
 
             if not content:
-                logger.warning("PAP: Nie znaleziono właściwej treści raportu: %s", page.url)
+                logger.warning("GPW: Nie znaleziono właściwej treści raportu: %s", page.url)
                 return "invalid"
 
             # Podział na akapity i usuń nadmiarowe odstępy.
@@ -86,5 +86,5 @@ class GPWEntryScraper:
             return content
 
         except Exception:
-            logger.exception("PAP: Błąd ekstrakcji treści raportu: %s", page.url)
+            logger.exception("GPW: Błąd ekstrakcji treści raportu: %s", page.url)
             return "invalid"
