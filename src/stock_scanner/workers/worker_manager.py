@@ -6,9 +6,9 @@ from src.stock_scanner.strategies.news_tracker.dax.dax_list_worker import DAXLis
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
 from src.stock_scanner.strategies.news_tracker.gpw.gpw_entry_worker import GPWEntryWorker
 from src.stock_scanner.strategies.news_tracker.gpw.gpw_list_worker import GPWListWorker
-from src.stock_scanner.strategies.news_tracker.gpw.pap_entry_worker import PAPEntryWorker
-from src.stock_scanner.strategies.news_tracker.gpw.pap_press_worker import PAPPressWorker
 from src.stock_scanner.strategies.news_tracker.llm.llm_worker import LLMWorker
+from src.stock_scanner.strategies.news_tracker.pap.pap_entry_worker import PAPEntryWorker
+from src.stock_scanner.strategies.news_tracker.pap.pap_list_worker import PAPPressWorker
 from src.stock_scanner.strategies.news_tracker.tech.techmeme_list_worker import TechmemeListWorker
 from src.stock_scanner.workers.telegram import TelegramBot
 from src.stock_scanner.workers.worker_status import WorkerStatus
@@ -35,10 +35,10 @@ class ServiceManager:
         cls._gpw_list_worker.start()
         cls._gpw_entry_worker = GPWEntryWorker(entry_repo)
         cls._gpw_entry_worker.start()
-        # cls._pap_press_worker = PAPPressWorker(entry_repo)
-        # cls._pap_press_worker.start()
-        # cls._pap_entry_worker = PAPEntryWorker(entry_repo)
-        # cls._pap_entry_worker.start()
+        cls._pap_press_worker = PAPPressWorker(entry_repo)
+        cls._pap_press_worker.start()
+        cls._pap_entry_worker = PAPEntryWorker(entry_repo)
+        cls._pap_entry_worker.start()
 
         # cls._dax_list_worker = DAXListWorker(entry_repo)
         # cls._dax_list_worker.start()

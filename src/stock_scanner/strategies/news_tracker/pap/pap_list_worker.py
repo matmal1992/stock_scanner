@@ -1,9 +1,8 @@
 import logging
 
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
-from src.stock_scanner.strategies.news_tracker.gpw.pap_press_scraper import PAPPressScraper
+from src.stock_scanner.strategies.news_tracker.pap.pap_list_scraper import PAPPressScraper
 from src.stock_scanner.workers.base_worker import BaseWorker
-from src.stock_scanner.workers.telegram import TelegramBot
 from src.stock_scanner.workers.worker_status import WorkerStatus
 
 logger = logging.getLogger(__name__)
@@ -42,13 +41,10 @@ class PAPPressWorker(BaseWorker):
 
     def _scrape_and_save(self) -> None:
         entries = self._session.scrape_entries()
-        new_entries = 0
 
         for entry in entries:
             try:
-                if self.entry_repo.save(entry):
-                    TelegramBot.send_alert(entry)
-                    new_entries += 1
+                self.entry_repo.save(entry)
 
             except Exception as exc:
                 logger.error(f"PAP Press: Błąd zapisu: {exc}")
