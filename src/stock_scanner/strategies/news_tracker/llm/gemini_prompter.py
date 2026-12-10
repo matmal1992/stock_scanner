@@ -4,7 +4,7 @@ import time
 
 # from src.stock_scanner.strategies.news_tracker.dax.dax_config import DAXConfig
 from src.stock_scanner.strategies.news_tracker.entry_repo import LLMResponse, NewsEntry
-from src.stock_scanner.strategies.news_tracker.gpw.gpw_config import GPWConfig
+from src.stock_scanner.strategies.news_tracker.espi.espi_config import EspiConfig
 from src.stock_scanner.strategies.news_tracker.playwright_session import PlaywrightSession
 from src.stock_scanner.workers.worker_status import WorkerStatus
 
@@ -132,7 +132,7 @@ class GeminiPrompter:
         if set(parsed) != {"forecast", "justification"}:
             return False
 
-        if parsed["forecast"] not in GPWConfig.valid_forecasts:
+        if parsed["forecast"] not in EspiConfig.valid_forecasts:
             return False
 
         if not isinstance(parsed["justification"], str):
@@ -160,11 +160,11 @@ class GeminiPrompter:
         full_prompt: str = ""
 
         if entry_type == "GPW":
-            full_prompt = f"{GPWConfig.gpw_prompt_2} \nKomunikat do analizy: {content}"
+            full_prompt = f"{EspiConfig.gpw_prompt_2} \nKomunikat do analizy: {content}"
         elif entry_type == "DAX":
-            full_prompt = f"{GPWConfig.gpw_prompt_2} \nKomunikat do analizy: {content}"
+            full_prompt = f"{EspiConfig.gpw_prompt_2} \nKomunikat do analizy: {content}"
         elif entry_type == "PAP Press":
-            full_prompt = f"{GPWConfig.gpw_prompt_2} \nKomunikat do analizy: {content}"
+            full_prompt = f"{EspiConfig.gpw_prompt_2} \nKomunikat do analizy: {content}"
         # elif entry_type == "TechMeme":
         #     full_prompt = f"{TechConfig.techmeme_prompt} \nHeadline do analizy: {content}"
 

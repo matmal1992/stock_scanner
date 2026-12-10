@@ -1,5 +1,5 @@
 from src.stock_scanner.strategies.news_tracker.llm.gemini_prompter import GeminiPrompter
-from src.stock_scanner.strategies.news_tracker.gpw.gpw_config import GPWConfig
+from src.stock_scanner.strategies.news_tracker.espi.espi_config import EspiConfig
 
 report_1 = """
 Zarząd ENERGY S.A. z siedzibą w Warszawie ("Spółka", "Emitent") informuje, że w dniu 4 grudnia 2026 roku Spółka zawarła z Powiatem Myśliborskim ("Zamawiający") umowę ("Umowa"), której przedmiotem jest dobór, dostawa, montaż, konfiguracja i uruchomienie układu aktywnej kompensacji mocy biernej w budynku Starostwa Powiatowego w Myśliborzu. Zawarcie Umowy nastąpiło w wyniku wyboru oferty Spółki w postępowaniu prowadzonym w trybie zapytania ofertowego.
@@ -256,7 +256,7 @@ def test_reports() -> None:
     report_no = 1
     
     for report in gpw_testing_reports:
-        full_prompt = f"{GPWConfig.gpw_prompt} \nKomunikat do analizy: {report}"
+        full_prompt = f"{EspiConfig.gpw_prompt} \nKomunikat do analizy: {report}"
         
         prompter.send_prompt(full_prompt)
         

@@ -6,7 +6,7 @@ from src.stock_scanner.strategies.news_tracker.playwright_session import Playwri
 logger = logging.getLogger(__name__)
 
 
-class GPWEntryScraper:
+class EspiEntryScraper:
     BASE_URL = "https://espiebi.pap.pl/"
     page_load_timeout: float = 15_000
 

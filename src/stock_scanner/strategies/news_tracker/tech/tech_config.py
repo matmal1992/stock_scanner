@@ -193,7 +193,7 @@ def has_keywords(title: str, keywords: tuple[str, ...]) -> bool:
 
 
 # def has_exeptions(title: str) -> bool:
-#     return has_keywords(title, GPWConfig.gpw_exceptions)
+#     return has_keywords(title, EspiConfig.gpw_exceptions)
 
 
 def skip_entry(title: str) -> bool:

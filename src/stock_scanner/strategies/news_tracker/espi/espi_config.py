@@ -5,7 +5,7 @@ logger = logging.getLogger(__name__)
 
 
 @dataclass
-class GPWConfig:
+class EspiConfig:
     gpw_exceptions: tuple[str, ...] = (
         "XTB",
         "CREOTECH",
@@ -241,11 +241,11 @@ def has_keywords(title: str, keywords: tuple[str, ...]) -> bool:
 
 
 def has_exeptions(title: str) -> bool:
-    return has_keywords(title, GPWConfig.gpw_exceptions)
+    return has_keywords(title, EspiConfig.gpw_exceptions)
 
 
 def skip_entry(title: str) -> bool:
     has_exceptions = has_exeptions(title)
-    has_substrings = has_keywords(title, GPWConfig.EXCLUDE_KEYWORDS)
+    has_substrings = has_keywords(title, EspiConfig.EXCLUDE_KEYWORDS)
 
     return has_substrings and not has_exceptions

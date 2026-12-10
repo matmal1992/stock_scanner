@@ -5,7 +5,7 @@ logger = logging.getLogger(__name__)
 
 
 @dataclass
-class GPWConfig:
+class EspiConfig:
     EXCLUDE_KEYWORDS: tuple[str, ...] = (
         "Skrót wiadomości",
         "giełda",
@@ -159,4 +159,4 @@ def has_keywords(title: str, keywords: tuple[str, ...]) -> bool:
     return False
 
 def skip_entry(title: str) -> bool:
-    return has_keywords(title, GPWConfig.EXCLUDE_KEYWORDS)
+    return has_keywords(title, EspiConfig.EXCLUDE_KEYWORDS)

@@ -1,18 +1,18 @@
 import logging
 
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
-from src.stock_scanner.strategies.news_tracker.gpw.gpw_list_scraper import GPWListScraper
+from src.stock_scanner.strategies.news_tracker.espi.espi_list_scraper import EspiListScraper
 from src.stock_scanner.workers.base_worker import BaseWorker
 from src.stock_scanner.workers.worker_status import WorkerStatus
 
 logger = logging.getLogger(__name__)
 
 
-class GPWListWorker(BaseWorker):
+class EspiListWorker(BaseWorker):
     INTERVAL_SECONDS = 5
 
     def __init__(self, entry_repo: EntryRepository) -> None:
-        self._session = GPWListScraper()
+        self._session = EspiListScraper()
         self.entry_repo = entry_repo
         super().__init__(self._session, "GPW")
 

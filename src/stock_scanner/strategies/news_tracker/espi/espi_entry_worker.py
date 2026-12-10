@@ -2,7 +2,7 @@ import logging
 
 from src.stock_scanner.core.summary_maker import create_summary
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
-from src.stock_scanner.strategies.news_tracker.gpw.gpw_entry_scraper import GPWEntryScraper
+from src.stock_scanner.strategies.news_tracker.espi.espi_entry_scraper import EspiEntryScraper
 from src.stock_scanner.workers.base_worker import BaseWorker
 from src.stock_scanner.workers.telegram import TelegramBot
 from src.stock_scanner.workers.worker_status import WorkerStatus
@@ -10,11 +10,11 @@ from src.stock_scanner.workers.worker_status import WorkerStatus
 logger = logging.getLogger(__name__)
 
 
-class GPWEntryWorker(BaseWorker):
+class EspiEntryWorker(BaseWorker):
     INTERVAL_SECONDS = 1
 
     def __init__(self, entry_repo: EntryRepository) -> None:
-        self._session = GPWEntryScraper()
+        self._session = EspiEntryScraper()
         self.entry_repo = entry_repo
         super().__init__(self._session, "GPW entry scraper")
 

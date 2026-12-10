@@ -10,7 +10,7 @@ from PySide6.QtCore import QThread
 from config.app_config import ConfigKeys
 from src.stock_scanner.core.paths import get_log_file_path
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository, NewsEntry
-from src.stock_scanner.strategies.news_tracker.gpw.gpw_config import has_exeptions
+from src.stock_scanner.strategies.news_tracker.espi.espi_config import has_exeptions
 
 # from src.stock_scanner.workers.worker_manager import ServiceManager
 from src.stock_scanner.workers.worker_status import WorkerStatus
@@ -81,7 +81,7 @@ class TelegramCommandWorker(QThread):
             (
                 f"--{boundary}\r\n"
                 f'Content-Disposition: form-data; name="chat_id"\r\n\r\n'
-                f"{Keys.debug_chat_id}\r\n"
+                f"{Keys.chat_id}\r\n"
                 f"--{boundary}\r\n"
                 f'Content-Disposition: form-data; name="caption"\r\n\r\n'
                 f"\r\n"
@@ -117,7 +117,7 @@ class TelegramCommandWorker(QThread):
                 message = update.get("message", {})
                 chat = message.get("chat", {})
 
-                if str(chat.get("id")) != Keys.debug_chat_id:
+                if str(chat.get("id")) != Keys.chat_id:
                     continue
 
                 text = message.get("text", "")
@@ -151,7 +151,7 @@ class TelegramStateBot:
             return
 
         self.last_text = text
-        payload = build_payload(text, Keys.state_chat_id, Keys.state_chat_pinned_message_id)
+        payload = build_payload(text, Keys.chat_id, Keys.state_chat_pinned_message_id)
         self._request("editMessageText", payload, Keys.state_chat_token)
 
     def update_llm_error_status(self, error_status_text: str) -> None:
@@ -159,7 +159,7 @@ class TelegramStateBot:
             return
 
         self.last_error_text = error_status_text
-        payload = build_payload(error_status_text, Keys.debug_chat_id)
+        payload = build_payload(error_status_text, Keys.chat_id)
         self._request("sendMessage", payload, Keys.debug_chat_token)
 
     def update_llm_status_screen(self, image: bytes) -> None:
@@ -176,7 +176,7 @@ class TelegramStateBot:
             (
                 f"--{boundary}\r\n"
                 f'Content-Disposition: form-data; name="chat_id"\r\n\r\n'
-                f"{Keys.debug_chat_id}\r\n"
+                f"{Keys.chat_id}\r\n"
                 f"--{boundary}\r\n"
                 f'Content-Disposition: form-data; name="photo"; filename="llm.png"\r\n'
                 f"Content-Type: image/png\r\n\r\n"
@@ -203,7 +203,7 @@ class TelegramStateBot:
             (
                 f"--{boundary}\r\n"
                 f'Content-Disposition: form-data; name="chat_id"\r\n\r\n'
-                f"{Keys.debug_chat_id}\r\n"
+                f"{Keys.chat_id}\r\n"
                 f"--{boundary}\r\n"
                 f'Content-Disposition: form-data; name="document"; filename="error_log.txt"\r\n'
                 f"Content-Type: text/plain\r\n\r\n"
@@ -268,11 +268,11 @@ class TelegramBot:
         if entry["source_type"] == "DAX":
             chat_token = Keys.dax_chat_token
         elif entry["source_type"] == "GPW":
-            chat_token = Keys.gpw_chat_token
+            chat_token = Keys.espi_chat_token
         elif entry["source_type"] == "TechMeme":
             chat_token = Keys.tech_chat_token
         elif entry["source_type"] == "PAP Press":
-            chat_token = Keys.gpw_chat_token
+            chat_token = Keys.pap_chat_token
 
         if entry["llm"] in {"Silny wzrost", "Wzrost"} or has_exeptions(entry["title"]):
             chat_token = Keys.alert_chat_token
@@ -309,7 +309,7 @@ class TelegramBot:
     @classmethod
     def send_message(cls, text: str, chat_token: str = Keys.alert_chat_token) -> None:
         url = f"https://api.telegram.org/bot{chat_token}/sendMessage"
-        payload = build_payload(text, Keys.alert_chat_id)
+        payload = build_payload(text, Keys.chat_id)
         data = urllib.parse.urlencode(payload).encode("utf-8")
 
         request = urllib.request.Request(url, data=data, method="POST")
