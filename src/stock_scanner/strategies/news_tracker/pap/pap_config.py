@@ -9,10 +9,21 @@ class PapConfig:
     EXCLUDE_KEYWORDS: tuple[str, ...] = (
         "Skrót wiadomości",
         "giełda",
-        "DZIEŃ NA RYNKACH",
+        "DZIEŃ NA",
         "wywiad",
         "WIG",
         "fed",
+        "gpw benchmark",
+        "bgk",
+        "polityk",
+        "bank",
+        "top picks",
+        "dla ON",
+        "minister",
+        "erste",
+        "pzu",
+        "mkiś",
+        "IZFiA",
     )
 
     valid_forecasts = {

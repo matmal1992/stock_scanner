@@ -86,7 +86,6 @@ class EspiConfig:
         "głosów",
         "nieruchomości",
         "voting rights",
-        "dzień na gpw",
         "notification",
         "sanacyjn",
         "przymusowego wykupu",
@@ -94,6 +93,9 @@ class EspiConfig:
         "przewaga nastrojów",
         "obligacj",
         "koniuktury",
+        "opcji strategicznych",
+        "sprzedaży udziałów",
+        "Autoryzowanego Doradcy"
     )
 
     valid_forecasts = {
