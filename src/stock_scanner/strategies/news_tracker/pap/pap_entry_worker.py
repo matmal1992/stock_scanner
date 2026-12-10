@@ -2,7 +2,7 @@ import logging
 
 from src.stock_scanner.core.summary_maker import create_summary
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
-from src.stock_scanner.strategies.news_tracker.pap.pap_entry_scraper import PAPEntryScraper
+from src.stock_scanner.strategies.news_tracker.pap.pap_entry_scraper import PapEntryScraper
 from src.stock_scanner.workers.base_worker import BaseWorker
 from src.stock_scanner.workers.telegram import TelegramBot
 from src.stock_scanner.workers.worker_status import WorkerStatus
@@ -10,11 +10,11 @@ from src.stock_scanner.workers.worker_status import WorkerStatus
 logger = logging.getLogger(__name__)
 
 
-class PAPEntryWorker(BaseWorker):
+class PapEntryWorker(BaseWorker):
     INTERVAL_SECONDS = 1
 
     def __init__(self, entry_repo: EntryRepository) -> None:
-        self._session = PAPEntryScraper()
+        self._session = PapEntryScraper()
         self.entry_repo = entry_repo
         super().__init__(self._session, "PAP entry scraper")
 
@@ -26,8 +26,8 @@ class PAPEntryWorker(BaseWorker):
 
             while not self._stop_event.wait(self.INTERVAL_SECONDS):
                 try:
-                    WorkerStatus.update("GPW", "PAP entry scraper loop")
-                    entries = self.entry_repo.get_entries_without_content("PAP Press", limit=1)
+                    WorkerStatus.update("PAP", "Entry scraper loop")
+                    entries = self.entry_repo.get_entries_without_content("PAP", limit=1)
 
                     if not entries:
                         continue
@@ -38,7 +38,7 @@ class PAPEntryWorker(BaseWorker):
                     entry["summary"] = summary
 
                     self.entry_repo.update_content(entry["id"], content, summary)
-                    WorkerStatus.update("GPW", "PAP entry scraper - last scrape")
+                    WorkerStatus.update("PAP", "Entry scraper - last scrape")
                     TelegramBot.send_alert(entry)
                 except Exception as exc:
                     self._handle_error("PAP entry scraper loop exception", str(exc))
@@ -53,7 +53,7 @@ class PAPEntryWorker(BaseWorker):
     def _handle_error(self, message: str, full_log: str) -> None:
         try:
             screenshot = self._session.session.page.screenshot(full_page=True)
-            WorkerStatus.update("GPW", "PAP entry scraper - last error")
+            WorkerStatus.update("PAP", "Entry scraper - last error")
             WorkerStatus.update_error_status(message, full_log, screenshot)
             logger.error(message + "\n" + full_log)
             self._session.refresh()

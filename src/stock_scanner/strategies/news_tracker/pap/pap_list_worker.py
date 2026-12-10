@@ -1,23 +1,23 @@
 import logging
 
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
-from src.stock_scanner.strategies.news_tracker.pap.pap_list_scraper import PAPPressScraper
+from src.stock_scanner.strategies.news_tracker.pap.pap_list_scraper import PapListScraper
 from src.stock_scanner.workers.base_worker import BaseWorker
 from src.stock_scanner.workers.worker_status import WorkerStatus
 
 logger = logging.getLogger(__name__)
 
 
-class PAPPressWorker(BaseWorker):
+class PapListWorker(BaseWorker):
     INTERVAL_SECONDS = 10
 
     def __init__(self, entry_repo: EntryRepository) -> None:
-        self._session = PAPPressScraper()
+        self._session = PapListScraper()
         self.entry_repo = entry_repo
-        super().__init__(self._session, "PAP Press")
+        super().__init__(self._session, "PAP")
 
     def run(self) -> None:
-        logger.info("PAP Press worker started")
+        logger.info("PAP worker started")
 
         try:
             self._session.start()
@@ -25,18 +25,18 @@ class PAPPressWorker(BaseWorker):
 
             while not self._stop_event.wait(self.INTERVAL_SECONDS):
                 try:
-                    WorkerStatus.update("GPW", "PAP Press loop")
+                    WorkerStatus.update("PAP", "List scraper loop")
                     self._scrape_and_save()
                     self._session.refresh_page()
                 except Exception as exc:
-                    self._handle_error("PAP Press while loop exception", str(exc))
+                    self._handle_error("PAP list while loop exception", str(exc))
                     continue
 
         except Exception as exc:
-            self._handle_error("PAP Press main exception", str(exc))
+            self._handle_error("PAP main exception", str(exc))
 
         finally:
-            logger.info("Closing PAP Press session...")
+            logger.info("Closing PAP session...")
             self._session.close()
 
     def _scrape_and_save(self) -> None:
@@ -47,7 +47,7 @@ class PAPPressWorker(BaseWorker):
                 self.entry_repo.save(entry)
 
             except Exception as exc:
-                logger.error(f"PAP Press: Błąd zapisu: {exc}")
+                logger.error(f"PAP: Błąd zapisu: {exc}")
 
     def stop(self) -> None:
         self._session.close()
@@ -56,10 +56,10 @@ class PAPPressWorker(BaseWorker):
     def _handle_error(self, message: str, full_log: str) -> None:
         try:
             screenshot = self._session.session.page.screenshot(full_page=True)
-            WorkerStatus.update("GPW", "PAP Press - last error")
+            WorkerStatus.update("PAP", "List scraper - last error")
             WorkerStatus.update_error_status(message, full_log, screenshot)
             logger.error(message + "\n" + full_log)
             self._session.refresh_page()
         except Exception as exc:
-            logger.exception("PAP Press list scraper error handling exception: %s", str(exc))
+            logger.exception("PAP list scraper error handling exception: %s", str(exc))
             self._session.refresh_page()

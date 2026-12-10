@@ -6,7 +6,7 @@ logger = logging.getLogger(__name__)
 
 @dataclass
 class EspiConfig:
-    gpw_exceptions: tuple[str, ...] = (
+    espi_exceptions: tuple[str, ...] = (
         "XTB",
         "CREOTECH",
         "KGHM",
@@ -104,7 +104,7 @@ class EspiConfig:
         "Silny wzrost",
     }
 
-    gpw_prompt = """
+    espi_prompt = """
     ROLA:
 
     Jesteś klasyfikatorem komunikatów giełdowych spółek.
@@ -192,7 +192,7 @@ class EspiConfig:
     Nie dodawaj dodatkowych pól.
     """
     
-    gpw_prompt_2 = """
+    espi_prompt_2 = """
     ZADANIE:
 
     Twoim jedynym zadaniem jest sporządzenie krótkiego, rzeczowego streszczenia dostarczonego tekstu.
@@ -241,7 +241,7 @@ def has_keywords(title: str, keywords: tuple[str, ...]) -> bool:
 
 
 def has_exeptions(title: str) -> bool:
-    return has_keywords(title, EspiConfig.gpw_exceptions)
+    return has_keywords(title, EspiConfig.espi_exceptions)
 
 
 def skip_entry(title: str) -> bool:

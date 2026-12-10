@@ -6,7 +6,7 @@ from src.stock_scanner.strategies.news_tracker.playwright_session import Playwri
 logger = logging.getLogger(__name__)
 
 
-class PAPEntryScraper:
+class PapEntryScraper:
     BASE_URL = "https://biznes.pap.pl/kategoria/firmy"
     page_load_timeout: float = 15_000
 

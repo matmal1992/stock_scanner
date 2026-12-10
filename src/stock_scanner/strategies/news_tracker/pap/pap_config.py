@@ -5,7 +5,7 @@ logger = logging.getLogger(__name__)
 
 
 @dataclass
-class EspiConfig:
+class PapConfig:
     EXCLUDE_KEYWORDS: tuple[str, ...] = (
         "Skrót wiadomości",
         "giełda",
@@ -23,7 +23,7 @@ class EspiConfig:
         "Silny wzrost",
     }
 
-    gpw_prompt = """
+    pap_prompt = """
     ROLA:
 
     Jesteś klasyfikatorem komunikatów giełdowych spółek.
@@ -111,7 +111,7 @@ class EspiConfig:
     Nie dodawaj dodatkowych pól.
     """
     
-    gpw_prompt_2 = """
+    pap_prompt_2 = """
     ZADANIE:
 
     Twoim jedynym zadaniem jest sporządzenie krótkiego, rzeczowego streszczenia dostarczonego tekstu.
@@ -159,4 +159,4 @@ def has_keywords(title: str, keywords: tuple[str, ...]) -> bool:
     return False
 
 def skip_entry(title: str) -> bool:
-    return has_keywords(title, EspiConfig.EXCLUDE_KEYWORDS)
+    return has_keywords(title, PapConfig.EXCLUDE_KEYWORDS)

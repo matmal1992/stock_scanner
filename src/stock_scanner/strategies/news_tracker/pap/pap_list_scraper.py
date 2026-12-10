@@ -12,7 +12,7 @@ from src.stock_scanner.strategies.news_tracker.playwright_session import Playwri
 logger = logging.getLogger(__name__)
 
 
-class PAPPressScraper(QObject):
+class PapListScraper(QObject):
     BASE_URL = "https://biznes.pap.pl/kategoria/firmy"
     page_load_timeout: float = 15_000
 
@@ -21,7 +21,7 @@ class PAPPressScraper(QObject):
         self.session = PlaywrightSession()
 
     def start(self) -> None:
-        logger.info("Start sesji PAP press scraper")
+        logger.info("Start sesji PAP scraper")
         self.session.start(self.BASE_URL, headless=True)
 
     def close(self) -> None:
@@ -69,8 +69,8 @@ class PAPPressScraper(QObject):
             "title": title,
             "link": abs_url,
             "published": published,
-            "source_type": "PAP Press",
-            "ticker": "pap press",
+            "source_type": "PAP",
+            "ticker": "pap",
             "llm": "pending",
             "justification": "-",
             "content": None,

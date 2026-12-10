@@ -75,7 +75,7 @@ class EspiEntryScraper:
             """)
 
             if not content:
-                logger.warning("GPW: Nie znaleziono właściwej treści raportu: %s", page.url)
+                logger.warning("ESPI: Nie znaleziono właściwej treści raportu: %s", page.url)
                 return "invalid"
 
             # Podział na akapity i usuń nadmiarowe odstępy.
@@ -86,5 +86,5 @@ class EspiEntryScraper:
             return content
 
         except Exception:
-            logger.exception("GPW: Błąd ekstrakcji treści raportu: %s", page.url)
+            logger.exception("ESPI: Błąd ekstrakcji treści raportu: %s", page.url)
             return "invalid"

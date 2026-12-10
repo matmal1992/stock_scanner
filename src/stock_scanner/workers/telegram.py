@@ -267,11 +267,11 @@ class TelegramBot:
 
         if entry["source_type"] == "DAX":
             chat_token = Keys.dax_chat_token
-        elif entry["source_type"] == "GPW":
+        elif entry["source_type"] == "ESPI":
             chat_token = Keys.espi_chat_token
         elif entry["source_type"] == "TechMeme":
             chat_token = Keys.tech_chat_token
-        elif entry["source_type"] == "PAP Press":
+        elif entry["source_type"] == "PAP":
             chat_token = Keys.pap_chat_token
 
         if entry["llm"] in {"Silny wzrost", "Wzrost"} or has_exeptions(entry["title"]):

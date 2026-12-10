@@ -16,18 +16,18 @@ class EspiEntryWorker(BaseWorker):
     def __init__(self, entry_repo: EntryRepository) -> None:
         self._session = EspiEntryScraper()
         self.entry_repo = entry_repo
-        super().__init__(self._session, "GPW entry scraper")
+        super().__init__(self._session, "ESPI entry scraper")
 
     def run(self) -> None:
-        logger.info("GPW entry scraper worker started")
+        logger.info("ESPI entry scraper worker started")
 
         try:
             self._session.start()
 
             while not self._stop_event.wait(self.INTERVAL_SECONDS):
                 try:
-                    WorkerStatus.update("GPW", "Entry scraper loop")
-                    entries = self.entry_repo.get_entries_without_content("GPW", limit=1)
+                    WorkerStatus.update("ESPI", "Entry scraper loop")
+                    entries = self.entry_repo.get_entries_without_content("ESPI", limit=1)
 
                     if not entries:
                         continue
@@ -38,26 +38,26 @@ class EspiEntryWorker(BaseWorker):
                     entry["summary"] = summary
 
                     self.entry_repo.update_content(entry["id"], content, summary)
-                    WorkerStatus.update("GPW", "Entry scraper - last scrape")
+                    WorkerStatus.update("ESPI", "Entry scraper - last scrape")
                     TelegramBot.send_alert(entry)
 
                 except Exception as exc:
-                    self._handle_error("GPW entry scraper loop exception", str(exc))
+                    self._handle_error("ESPI entry scraper loop exception", str(exc))
 
         except Exception as exc:
-            self._handle_error("GPW entry scraper exception", str(exc))
+            self._handle_error("ESPI entry scraper exception", str(exc))
 
         finally:
-            logger.info("Closing GPW entry scraper session...")
+            logger.info("Closing ESPI entry scraper session...")
             self._session.close()
 
     def _handle_error(self, message: str, full_log: str) -> None:
         try:
             screenshot = self._session.session.page.screenshot(full_page=True)
-            WorkerStatus.update("GPW", "Entry scraper - last error")
+            WorkerStatus.update("ESPI", "Entry scraper - last error")
             WorkerStatus.update_error_status(message, full_log, screenshot)
             logger.error(message + "\n" + full_log)
             self._session.refresh()
         except Exception as exc:
-            logger.exception("GPW entry scraper error handling exception: %s", str(exc))
+            logger.exception("ESPI entry scraper error handling exception: %s", str(exc))
             self._session.refresh()

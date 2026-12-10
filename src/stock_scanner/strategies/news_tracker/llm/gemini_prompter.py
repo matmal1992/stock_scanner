@@ -159,12 +159,12 @@ class GeminiPrompter:
         content = entry["content"]
         full_prompt: str = ""
 
-        if entry_type == "GPW":
-            full_prompt = f"{EspiConfig.gpw_prompt_2} \nKomunikat do analizy: {content}"
+        if entry_type == "ESPI":
+            full_prompt = f"{EspiConfig.espi_prompt_2} \nKomunikat do analizy: {content}"
         elif entry_type == "DAX":
-            full_prompt = f"{EspiConfig.gpw_prompt_2} \nKomunikat do analizy: {content}"
-        elif entry_type == "PAP Press":
-            full_prompt = f"{EspiConfig.gpw_prompt_2} \nKomunikat do analizy: {content}"
+            full_prompt = f"{EspiConfig.espi_prompt_2} \nKomunikat do analizy: {content}"
+        elif entry_type == "PAP":
+            full_prompt = f"{EspiConfig.espi_prompt_2} \nKomunikat do analizy: {content}"
         # elif entry_type == "TechMeme":
         #     full_prompt = f"{TechConfig.techmeme_prompt} \nHeadline do analizy: {content}"
 

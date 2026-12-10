@@ -12,16 +12,19 @@ class WorkerStatus:
             "Last processed",
             "Last error",
         ],
-        "GPW": [
+        "ESPI": [
             "List scraper loop",
             "Entry scraper loop",
-            "PAP Press loop",
             "List scraper - last error",
             "Entry scraper - last error",
             "Entry scraper - last scrape",
-            "PAP Press - last error",
-            "PAP Entry scraper - last scrape",
-            "PAP Entry scraper - last error",
+        ],
+        "PAP": [
+            "List scraper loop",
+            "Entry scraper loop",
+            "List scraper - last error",
+            "Entry scraper - last error",
+            "Entry scraper - last scrape",
         ],
         "DAX": [
             "List scraper loop",

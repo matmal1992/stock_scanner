@@ -231,7 +231,7 @@ Technologia Spółki ogranicza ryzyko ubezpieczeniowe, co jest jednym z czynnik�
 W ocenie Spółki umowa z Colonnade może mieć istotne przełożenie na jej przyszłe wyniki, jednak Emitent nie jest w stanie dokonać precyzyjnych szacunków finansowych. Według najlepszej wiedzy Spółki warunki zawartej umowy są rynkowe.
 """
 
-gpw_testing_reports: list[str] = [
+espi_testing_reports: list[str] = [
     report_1,
     report_2,
     report_3,
@@ -255,8 +255,8 @@ def test_reports() -> None:
     prompter.start(headless=False)
     report_no = 1
     
-    for report in gpw_testing_reports:
-        full_prompt = f"{EspiConfig.gpw_prompt} \nKomunikat do analizy: {report}"
+    for report in espi_testing_reports:
+        full_prompt = f"{EspiConfig.espi_prompt} \nKomunikat do analizy: {report}"
         
         prompter.send_prompt(full_prompt)
         

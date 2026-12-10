@@ -22,7 +22,7 @@ class EspiListScraper(QObject):
         self.session = PlaywrightSession()
 
     def start(self) -> None:
-        logger.info("Start sesji GPW ESPI scraper")
+        logger.info("Start sesji ESPI scraper")
         self.session.start(self.BASE_URL, headless=True)
 
     def close(self) -> None:
@@ -89,7 +89,7 @@ class EspiListScraper(QObject):
             "title": title,
             "link": abs_url,
             "published": f"{date_str} {hour_str}",
-            "source_type": "GPW",
+            "source_type": "ESPI",
             "ticker": self._extract_ticker(title),
             "llm": "pending",
             "justification": "-",

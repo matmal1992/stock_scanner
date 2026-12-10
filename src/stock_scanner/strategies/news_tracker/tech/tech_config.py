@@ -192,10 +192,6 @@ def has_keywords(title: str, keywords: tuple[str, ...]) -> bool:
     return False
 
 
-# def has_exeptions(title: str) -> bool:
-#     return has_keywords(title, EspiConfig.gpw_exceptions)
-
-
 def skip_entry(title: str) -> bool:
     return has_keywords(title, TechConfig.EXCLUDE_KEYWORDS)
 
