@@ -24,6 +24,8 @@ class PapConfig:
         "pzu",
         "mkiś",
         "IZFiA",
+        "kalendarium",
+        "wydarzenia gospodarcze",
     )
 
     valid_forecasts = {

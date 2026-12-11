@@ -95,7 +95,9 @@ class EspiConfig:
         "koniuktury",
         "opcji strategicznych",
         "sprzedaży udziałów",
-        "Autoryzowanego Doradcy"
+        "Autoryzowanego Doradcy",
+        "spółki zależnej",
+        "spółki stowarzyszonej",
     )
 
     valid_forecasts = {
