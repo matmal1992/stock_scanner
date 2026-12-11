@@ -8,12 +8,12 @@ logger = logging.getLogger(__name__)
 class PapConfig:
     EXCLUDE_KEYWORDS: tuple[str, ...] = (
         "Skrót wiadomości",
-        "giełda",
+        "giełd",
         "DZIEŃ NA",
         "wywiad",
         "WIG",
         "fed",
-        "gpw benchmark",
+        "gpw",
         "bgk",
         "polityk",
         "bank",
@@ -26,6 +26,21 @@ class PapConfig:
         "IZFiA",
         "kalendarium",
         "wydarzenia gospodarcze",
+        "dywidend",
+        "nabycia akcji",
+        "(tabela)",
+        "ceny",
+        "dm bdm",
+        "vat",
+        "cit",
+        "MF",
+        "cen paliw",
+        "cbos",
+        "MRiT",
+        "prezydent",
+        "SGH",
+        "sesji",
+        "EBC",
     )
 
     valid_forecasts = {
