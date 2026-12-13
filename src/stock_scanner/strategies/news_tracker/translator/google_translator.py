@@ -53,8 +53,6 @@ class GoogleTranslator:
                 self._handle_error("Translator: Tłumaczenie jest puste.", "")
                 return "invalid"
 
-            logger.info("Translator: Pobrano tłumaczenie (%d znaków).", len(tr_text))
-
             return tr_text
 
         except Exception as exc:
@@ -73,11 +71,8 @@ class GoogleTranslator:
 
         try:
             reject_button = page.get_by_role("button", name="Odrzuć wszystko", exact=True).first
-
             reject_button.wait_for(state="visible", timeout=10000)
             reject_button.click(timeout=10000)
-
-            logger.info("Kliknięto Odrzuć wszystko w banerze cookies")
 
         except Exception as exc:
             self._handle_error("Google Translator: Błąd obsługi cookie", str(exc))

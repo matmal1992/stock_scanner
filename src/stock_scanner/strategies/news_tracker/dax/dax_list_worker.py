@@ -3,7 +3,6 @@ import logging
 from src.stock_scanner.strategies.news_tracker.dax.dax_list_scraper import DaxScraper
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
 from src.stock_scanner.workers.base_worker import BaseWorker
-from src.stock_scanner.workers.telegram import TelegramBot
 from src.stock_scanner.workers.worker_status import WorkerStatus
 
 logger = logging.getLogger(__name__)
@@ -43,8 +42,7 @@ class DAXListWorker(BaseWorker):
         entries = self._session.scrape_entries()
 
         for entry in entries:
-            if self.entry_repo.save(entry):
-                TelegramBot.send_alert(entry)
+            self.entry_repo.save(entry)
 
     def stop(self) -> None:
         self._session.close()

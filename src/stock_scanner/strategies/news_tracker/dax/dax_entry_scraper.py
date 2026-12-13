@@ -7,34 +7,29 @@ logger = logging.getLogger(__name__)
 
 class DAXEntryScraper:
     BASE_URL = "https://www.eqs-news.com/"
-    page_load_timeout: float = 15_000
 
     def __init__(self) -> None:
         self.session = PlaywrightSession()
 
     def start(self) -> None:
         logger.info("Start sesji DAX entry content scraper")
-        self.session.start(self.BASE_URL, headless=True)
+        self.session.start(self.BASE_URL, headless=False)
 
     def close(self) -> None:
         self.session.close()
 
     def refresh(self) -> None:
-        self.session.page.goto(
-            self.BASE_URL,
-            timeout=self.page_load_timeout,
-            wait_until="domcontentloaded",
-        )
+        self.session.page.goto(self.BASE_URL, timeout=15_000, wait_until="domcontentloaded")
 
     def scrape_content(self, url: str) -> str:
         content: str = "invalid content"
         page = self.session.page
 
         try:
-            page.goto(url, timeout=self.page_load_timeout, wait_until="domcontentloaded")
+            page.goto(url, timeout=15_000, wait_until="domcontentloaded")
             # self.handle_cookies()
             container = page.locator("div.news-details__content")
-            container.wait_for(state="attached", timeout=self.page_load_timeout)
+            container.wait_for(state="attached", timeout=15_000)
 
             if container.count() > 0:
                 content = container.inner_text().strip()

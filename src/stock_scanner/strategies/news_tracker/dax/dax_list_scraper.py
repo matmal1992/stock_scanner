@@ -15,7 +15,7 @@ class DaxScraper(QObject):
     BASE_URL = "https://www.eqs-news.com/"
     page_load_timeout: float = 15_000
 
-    ALLOWED_CATEGORIES = {"ADHOC", "ANNOUNCEMENT", "INTERNATIONAL"}
+    ALLOWED_CATEGORIES = {"Ad-hoc", "Corporate", "Media"}
 
     def __init__(self) -> None:
         super().__init__()
@@ -23,7 +23,7 @@ class DaxScraper(QObject):
 
     def start(self) -> None:
         logger.info("Start sesji DAX scraper")
-        self.session.start(self.BASE_URL, headless=True)
+        self.session.start(self.BASE_URL, headless=False)
         self.handle_cookies()
 
     def close(self) -> None:
@@ -100,7 +100,7 @@ class DaxScraper(QObject):
 
     def should_skip(self, item: Locator) -> bool:
         category = item.get_attribute("data-news-category") or ""
-        return category.upper() not in self.ALLOWED_CATEGORIES
+        return category not in self.ALLOWED_CATEGORIES
 
     def handle_cookies(self) -> None:
         page = self.session.page

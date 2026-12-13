@@ -32,12 +32,15 @@ class ContentTranslatorWorker(BaseWorker):
                     continue
 
                 entry = pending[0]
-                if entry["content"]:
-                    translation = self._session.translate(entry["content"])
-                    self.entry_repo.update_content_pl(entry["id"], translation)
-                    entry["content_pl"] = translation
-                    TelegramBot.send_alert(entry)
-                    self._session.refresh_page()
+
+                if not entry["content"]:
+                    continue
+
+                content_tr = self._session.translate(entry["content"])
+                self.entry_repo.update_content_pl(entry["id"], content_tr)
+                entry["content_pl"] = content_tr
+                TelegramBot.send_alert(entry)
+                self._session.refresh_page()
 
         except Exception as exc:
             self._handle_error("Title translator worker exception:", str(exc))

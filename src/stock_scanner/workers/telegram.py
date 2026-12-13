@@ -306,7 +306,7 @@ class TelegramBot:
             return None
 
         published = published[11:]
-        if entry["source_type"] in {"TechMeme"}:
+        if entry["source_type"] in {"TechMeme", "DAX"}:
             if title_pl is None:
                 return None
 

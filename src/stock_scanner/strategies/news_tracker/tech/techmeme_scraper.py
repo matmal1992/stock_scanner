@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 
 class TechMemeScraper(QObject):
     BASE_URL = "https://www.techmeme.com/river"
-    MAX_ENTRIES = 20
+    MAX_ENTRIES = 10
 
     def __init__(self) -> None:
         super().__init__()
@@ -37,11 +37,6 @@ class TechMemeScraper(QObject):
 
         total_count = items.count()
         count = min(total_count, self.MAX_ENTRIES)
-
-        logger.info("TechMeme: znaleziono %s wpisów, przetwarzam maksymalnie %s", total_count, count)
-
-        if total_count == 0:
-            logger.warning("TechMeme: selektor nie znalazł żadnych wpisów!")
 
         for i in range(count):
             try:

@@ -26,16 +26,20 @@ class TitleTranslatorWorker(BaseWorker):
             while not self._stop_event.wait(self.INTERVAL_SECONDS):
                 WorkerStatus.update("Translator", "Title loop")
 
-                pending = self.entry_repo.get_tech_to_translate(limit=1)
+                pending = self.entry_repo.get_titles_to_translate(limit=1)
 
                 if not pending:
                     continue
 
                 entry = pending[0]
-                translation = self._session.translate(entry["title"])
-                self.entry_repo.update_title_pl(entry["id"], translation)
-                entry["title_pl"] = translation
-                TelegramBot.send_alert(entry)
+                title_tr = self._session.translate(entry["title"])
+
+                self.entry_repo.update_title_pl(entry["id"], title_tr)
+                entry["title_pl"] = title_tr
+
+                if entry["source_type"] == "TechMeme":
+                    TelegramBot.send_alert(entry)
+
                 self._session.refresh_page()
 
         except Exception as exc:

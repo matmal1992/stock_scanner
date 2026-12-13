@@ -240,14 +240,14 @@ class EntryRepository(QObject):
 
         return [self._to_dict(row) for row in rows]
 
-    def get_tech_to_translate(self, limit: int) -> list[NewsEntry]:
+    def get_titles_to_translate(self, limit: int) -> list[NewsEntry]:
         with self.db.connect() as conn:
             rows = conn.execute(
                 """
                 SELECT id, title, link, published, source_type,
                     ticker, llm, justification, content, summary, title_pl, content_pl
                 FROM entries
-                WHERE title_pl IS NULL AND source_type = "TechMeme"
+                WHERE title_pl IS NULL
                 ORDER BY id ASC
                 LIMIT ?
                 """,
@@ -263,7 +263,7 @@ class EntryRepository(QObject):
                 SELECT id, title, link, published, source_type,
                     ticker, llm, justification, content, summary, title_pl, content_pl
                 FROM entries
-                WHERE content_pl IS NULL AND source_type = "DAX"
+                WHERE content_pl IS NULL AND source_type = "DAX" AND content IS NOT NULL
                 ORDER BY id ASC
                 LIMIT ?
                 """,

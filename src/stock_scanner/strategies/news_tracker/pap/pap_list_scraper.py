@@ -75,6 +75,6 @@ class PapListScraper(QObject):
             "justification": "-",
             "content": None,
             "summary": None,
-            "title_pl": None,
+            "title_pl": title,
             "content_pl": None,
         }
