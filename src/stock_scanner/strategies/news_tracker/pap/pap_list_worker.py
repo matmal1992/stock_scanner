@@ -1,5 +1,6 @@
 import logging
 
+from src.stock_scanner.core.times_and_dates import gpw_hours
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
 from src.stock_scanner.strategies.news_tracker.pap.pap_list_scraper import PapListScraper
 from src.stock_scanner.workers.base_worker import BaseWorker
@@ -9,12 +10,16 @@ logger = logging.getLogger(__name__)
 
 
 class PapListWorker(BaseWorker):
-    INTERVAL_SECONDS = 10
+    MARKET_INTERVAL_SECONDS = 10
+    OFF_MARKET_INTERVAL_SECONDS = 60
 
     def __init__(self, entry_repo: EntryRepository) -> None:
         self._session = PapListScraper()
         self.entry_repo = entry_repo
         super().__init__(self._session, "PAP")
+
+    def _get_interval(self) -> int:
+        return self.MARKET_INTERVAL_SECONDS if gpw_hours() else self.OFF_MARKET_INTERVAL_SECONDS
 
     def run(self) -> None:
         logger.info("PAP worker started")
@@ -23,14 +28,13 @@ class PapListWorker(BaseWorker):
             self._session.start()
             self._scrape_and_save()
 
-            while not self._stop_event.wait(self.INTERVAL_SECONDS):
+            while not self._stop_event.wait(self._get_interval()):
                 try:
                     WorkerStatus.update("PAP", "List scraper loop")
                     self._scrape_and_save()
                     self._session.refresh_page()
                 except Exception as exc:
                     self._handle_error("PAP list while loop exception", str(exc))
-                    continue
 
         except Exception as exc:
             self._handle_error("PAP main exception", str(exc))
