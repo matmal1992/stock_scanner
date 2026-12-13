@@ -94,6 +94,8 @@ class DaxScraper(QObject):
             "justification": "-",
             "content": None,
             "summary": None,
+            "title_pl": None,
+            "content_pl": None,
         }
 
     def should_skip(self, item: Locator) -> bool:

@@ -95,6 +95,8 @@ class EspiListScraper(QObject):
             "justification": "-",
             "content": None,
             "summary": None,
+            "title_pl": None,
+            "content_pl": None,
         }
 
     @staticmethod

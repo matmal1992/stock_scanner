@@ -13,16 +13,10 @@ class GoogleTranslator:
     def __init__(self) -> None:
         self.session = PlaywrightSession()
 
-    def restart(self) -> None:
-        logger.info("Restartowanie sesji Google Translator...")
-        self.session.close()
-        self.session.start(self.URL, headless=False, context=True)
-        self.refresh()
-
     def start(self, headless: bool = True) -> None:
         logger.info("Start sesji gemini")
-        self.session.start(self.URL, headless=False, context=True)
-        self.refresh()
+        self.session.start(self.URL, headless=False, context=False)
+        self._handle_cookie_banner()
 
     def send_text_to_translate(self, text: str) -> None:
         try:
@@ -32,11 +26,17 @@ class GoogleTranslator:
         except Exception as exc:
             self._handle_error("Translator: Nie udało się wkleić tekstu do tłumaczenia", str(exc))
 
-    def refresh(self) -> None:
+    def refresh_page(self) -> None:
         self.session.page.goto(self.URL, timeout=15_000, wait_until="domcontentloaded")
 
     def close(self) -> None:
         self.session.close()
+
+    def translate(self, text: str) -> str:
+        self.send_text_to_translate(text)
+        translated_text = self.get_translation()
+        self.refresh_page()
+        return translated_text
 
     def get_translation(self) -> str:
         page = self.session.page
@@ -66,4 +66,18 @@ class GoogleTranslator:
         WorkerStatus.update("TR", "Last error")
         WorkerStatus.update_error_status(message, full_log, screenshot)
         logger.error(message + "\n" + full_log)
-        self.refresh()
+        self.refresh_page()
+
+    def _handle_cookie_banner(self) -> None:
+        page = self.session.page
+
+        try:
+            reject_button = page.get_by_role("button", name="Odrzuć wszystko", exact=True).first
+
+            reject_button.wait_for(state="visible", timeout=10000)
+            reject_button.click(timeout=10000)
+
+            logger.info("Kliknięto Odrzuć wszystko w banerze cookies")
+
+        except Exception as exc:
+            self._handle_error("Google Translator: Błąd obsługi cookie", str(exc))

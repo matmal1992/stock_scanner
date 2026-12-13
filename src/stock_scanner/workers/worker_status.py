@@ -40,6 +40,10 @@ class WorkerStatus:
             "Entry scraper - last error",
             "Entry scraper - last scrape",
         ],
+        "Translator": [
+            "Title loop",
+            "Content Loop",
+        ],
     }
 
     _statuses: dict[str, dict[str, str]] = {}

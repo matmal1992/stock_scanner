@@ -14,7 +14,6 @@ logger = logging.getLogger(__name__)
 
 class TechMemeScraper(QObject):
     BASE_URL = "https://www.techmeme.com/river"
-    page_load_timeout: float = 10_000
     MAX_ENTRIES = 20
 
     def __init__(self) -> None:
@@ -29,11 +28,7 @@ class TechMemeScraper(QObject):
         self.session.close()
 
     def refresh_page(self) -> None:
-        self.session.page.goto(
-            self.BASE_URL,
-            timeout=self.page_load_timeout,
-            wait_until="domcontentloaded",
-        )
+        self.session.page.goto(self.BASE_URL, timeout=10_000, wait_until="domcontentloaded")
 
     def scrape_entries(self) -> list[NewsEntry]:
         items = self.session.page.locator("#river_timeline table tr.ritem")
@@ -82,6 +77,8 @@ class TechMemeScraper(QObject):
             "ticker": "techmeme",
             "llm": "pending",
             "justification": "-",
-            "content": title,
+            "content": "TechMeme",
             "summary": None,
+            "title_pl": None,
+            "content_pl": None,
         }

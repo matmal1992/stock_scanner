@@ -292,7 +292,10 @@ class TelegramBot:
     @classmethod
     def _build_alert(cls, entry: NewsEntry) -> str | None:
         # forecast = entry["llm"]
+        # title: str
+
         title = entry["title"]
+        title_pl = entry["title_pl"]
         published = entry["published"]
         source = entry["source_type"]
         url = entry["link"]
@@ -303,6 +306,11 @@ class TelegramBot:
             return None
 
         published = published[11:]
+        if entry["source_type"] in {"TechMeme"}:
+            if title_pl is None:
+                return None
+
+            title = title_pl
 
         # if forecast in {"Wzrost", "Silny wzrost"}:
         #     forecast_display = f"🟩 {forecast}"

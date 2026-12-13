@@ -30,7 +30,9 @@ class Database:
                 llm TEXT DEFAULT 'pending',
                 justification TEXT DEFAULT '-',
                 content TEXT,
-                summary TEXT
+                summary TEXT,
+                title_pl TEXT,
+                content_pl TEXT
             )
             """)
 

@@ -10,6 +10,8 @@ from src.stock_scanner.strategies.news_tracker.llm.llm_worker import LLMWorker
 from src.stock_scanner.strategies.news_tracker.pap.pap_entry_worker import PapEntryWorker
 from src.stock_scanner.strategies.news_tracker.pap.pap_list_worker import PapListWorker
 from src.stock_scanner.strategies.news_tracker.tech.techmeme_list_worker import TechmemeListWorker
+from src.stock_scanner.strategies.news_tracker.translator.content_translator_worker import ContentTranslatorWorker
+from src.stock_scanner.strategies.news_tracker.translator.title_translator_worker import TitleTranslatorWorker
 from src.stock_scanner.workers.telegram import TelegramBot
 from src.stock_scanner.workers.worker_status import WorkerStatus
 
@@ -26,19 +28,25 @@ class ServiceManager:
     _pap_press_worker: PapListWorker
     _pap_entry_worker: PapEntryWorker
     _techmeme_worker: TechmemeListWorker
+    _content_translator: ContentTranslatorWorker
+    _title_translator: TitleTranslatorWorker
 
     @classmethod
     def init_all(cls, entry_repo: EntryRepository) -> None:
         WorkerStatus.init()
         TelegramBot.init(entry_repo)
-        cls._espi_list_worker = EspiListWorker(entry_repo)
-        cls._espi_list_worker.start()
-        cls._espi_entry_worker = EspiEntryWorker(entry_repo)
-        cls._espi_entry_worker.start()
-        cls._pap_press_worker = PapListWorker(entry_repo)
-        cls._pap_press_worker.start()
-        cls._pap_entry_worker = PapEntryWorker(entry_repo)
-        cls._pap_entry_worker.start()
+        # cls._espi_list_worker = EspiListWorker(entry_repo)
+        # cls._espi_list_worker.start()
+        # cls._espi_entry_worker = EspiEntryWorker(entry_repo)
+        # cls._espi_entry_worker.start()
+        # cls._pap_press_worker = PapListWorker(entry_repo)
+        # cls._pap_press_worker.start()
+        # cls._pap_entry_worker = PapEntryWorker(entry_repo)
+        # cls._pap_entry_worker.start()
+        cls._content_translator = ContentTranslatorWorker(entry_repo)
+        cls._content_translator.start()
+        cls._title_translator = TitleTranslatorWorker(entry_repo)
+        cls._title_translator.start()
 
         # cls._dax_list_worker = DAXListWorker(entry_repo)
         # cls._dax_list_worker.start()

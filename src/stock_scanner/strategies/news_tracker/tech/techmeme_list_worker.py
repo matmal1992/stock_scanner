@@ -41,13 +41,13 @@ class TechmemeListWorker(BaseWorker):
 
     def _scrape_and_save(self) -> None:
         entries = self._session.scrape_entries()
-        print(entries)
 
         for entry in entries:
             if self.entry_repo.save(entry):
                 TelegramBot.send_alert(entry)
 
     def stop(self) -> None:
+        logger.debug("Stop has been called for Tech list worker")
         self._session.close()
         self._stop_event.set()
 

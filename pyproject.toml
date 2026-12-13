@@ -51,6 +51,7 @@ exclude = [
     "src/stock_scanner/strategies/news_tracker/tech/tech_config.py",
     "src/stock_scanner/strategies/news_tracker/pap/pap_config.py",
     "src/stock_scanner/core/summary_maker.py",
+    "src/stock_scanner/core/quick_tests.py",
     ]
 target-version = "py311"
 
