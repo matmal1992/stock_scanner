@@ -15,7 +15,7 @@ class GoogleTranslator:
 
     def start(self, headless: bool = True) -> None:
         logger.info("Start sesji gemini")
-        self.session.start(self.URL, headless=False, context=False)
+        self.session.start(self.URL, headless=True, context=False)
         self._handle_cookie_banner()
 
     def send_text_to_translate(self, text: str) -> None:
