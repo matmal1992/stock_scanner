@@ -98,6 +98,14 @@ class EspiConfig:
         "Autoryzowanego Doradcy",
         "spółki zależnej",
         "spółki stowarzyszonej",
+        "pozwu",
+        "monthly report",
+        "w głosach",
+        "banco",
+        "restrukturyzacj",
+        "zmiana w składzie",
+        "board of directors",
+        
     )
 
     valid_forecasts = {
