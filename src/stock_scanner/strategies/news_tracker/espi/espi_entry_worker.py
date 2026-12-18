@@ -4,7 +4,6 @@ from src.stock_scanner.core.summary_maker import create_summary
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
 from src.stock_scanner.strategies.news_tracker.espi.espi_entry_scraper import EspiEntryScraper
 from src.stock_scanner.workers.base_worker import BaseWorker
-from src.stock_scanner.workers.telegram import TelegramBot
 from src.stock_scanner.workers.worker_status import WorkerStatus
 
 logger = logging.getLogger(__name__)
@@ -39,7 +38,7 @@ class EspiEntryWorker(BaseWorker):
 
                     self.entry_repo.update_content(entry["id"], content, summary)
                     WorkerStatus.update("ESPI", "Entry scraper - last scrape")
-                    TelegramBot.send_alert(entry)
+                    # TelegramBot.send_alert(entry)
 
                 except Exception as exc:
                     self._handle_error("ESPI entry scraper loop exception", str(exc))

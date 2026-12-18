@@ -291,7 +291,7 @@ class TelegramBot:
 
     @classmethod
     def _build_alert(cls, entry: NewsEntry) -> str | None:
-        # forecast = entry["llm"]
+        forecast = entry["llm"]
         # title: str
 
         title = entry["title"]
@@ -299,7 +299,7 @@ class TelegramBot:
         published = entry["published"]
         source = entry["source_type"]
         url = entry["link"]
-        # justification = entry["justification"]
+        justification = entry["justification"]
         summary = entry["summary"]
 
         if published is None:
@@ -312,16 +312,23 @@ class TelegramBot:
 
             title = title_pl
 
-        # if forecast in {"Wzrost", "Silny wzrost"}:
-        #     forecast_display = f"🟩 {forecast}"
-        # elif forecast in {"Spadek", "Silny spadek"}:
-        #     forecast_display = f"🟥 {forecast}"
-        # elif forecast == "Neutralny":
-        #     forecast_display = f"⬜ {forecast}"
-        # else:
-        #     forecast_display = forecast
+        if forecast in {"Wzrost", "Silny wzrost"}:
+            forecast_display = f"🟩 {forecast}"
+        elif forecast in {"Spadek", "Silny spadek"}:
+            forecast_display = f"🟥 {forecast}"
+        elif forecast == "Neutralny":
+            forecast_display = f"⬜ {forecast}"
+        else:
+            forecast_display = forecast
 
-        return f'<a href="{url}">{source}</a> | {published}\n{title}\n Summary: {summary}'
+        second_part: str
+
+        if entry["source_type"] in {"ESPI", "PAP"}:
+            second_part = f"{forecast_display}{forecast}: {justification}"
+        else:
+            second_part = f"Summary: {summary}"
+
+        return f'<a href="{url}">{source}</a> | {published}\n{title}\n {second_part}'
 
     @classmethod
     def send_message(cls, text: str, chat_token: str = Keys.alert_chat_token) -> None:

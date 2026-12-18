@@ -1,7 +1,9 @@
 import logging
 
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
-from src.stock_scanner.strategies.news_tracker.llm.gemini_prompter import GeminiPrompter
+
+# from src.stock_scanner.strategies.news_tracker.llm.gemini_prompter import GeminiPrompter
+from src.stock_scanner.strategies.news_tracker.llm.bielik_prompter import BielikPrompter
 from src.stock_scanner.workers.base_worker import BaseWorker
 from src.stock_scanner.workers.telegram import TelegramBot
 from src.stock_scanner.workers.worker_status import WorkerStatus
@@ -13,7 +15,7 @@ class LLMWorker(BaseWorker):
     INTERVAL_SECONDS = 1
 
     def __init__(self, entry_repo: EntryRepository) -> None:
-        self._session = GeminiPrompter()
+        self._session = BielikPrompter()
         self.entry_repo = entry_repo
         super().__init__(self._session, "LLM")
 

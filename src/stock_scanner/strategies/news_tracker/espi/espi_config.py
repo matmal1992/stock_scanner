@@ -196,7 +196,7 @@ class EspiConfig:
 
     {
     "forecast": "jedna z czterech dozwolonych kategorii",
-    "justification": "Pierwsze, krótkie zdanie podsumowujące komunikat. Drugie, krótkie zdanie uzasadniające przypisaną kategorię, odnoszące się do kryteriów klasyfikacji."
+    "justification": "Pierwsze, krótkie zdanie podsumowujące komunikat. Drugie, krótkie zdanie uzasadniające przypisaną kategorię."
     }
 
     Nie dodawaj żadnego tekstu poza JSON.

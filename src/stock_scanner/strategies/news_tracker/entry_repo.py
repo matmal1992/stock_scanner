@@ -312,6 +312,7 @@ class EntryRepository(QObject):
                 WHERE llm = ?
                 AND content IS NOT NULL
                 AND content != ?
+                AND source_type IS "ESPI"
                 ORDER BY id ASC
                 LIMIT ?
                 """,
