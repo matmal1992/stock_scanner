@@ -32,6 +32,8 @@ dependencies = [
     "minidump",
     "chromium",
     "sumy",
+    "openai",
+    "python-dotenv",
 ]
 
 [project.optional-dependencies]
