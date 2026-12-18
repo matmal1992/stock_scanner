@@ -1,7 +1,7 @@
 import logging
 
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
-from src.stock_scanner.strategies.news_tracker.gemini_prompter import GeminiPrompter
+from src.stock_scanner.strategies.news_tracker.llm.gemini_prompter import GeminiPrompter
 from src.stock_scanner.workers.base_worker import BaseWorker
 from src.stock_scanner.workers.telegram import TelegramBot
 from src.stock_scanner.workers.worker_status import WorkerStatus
@@ -24,12 +24,12 @@ class LLMWorker(BaseWorker):
             self._session.start()
 
             while not self._stop_event.wait(self.INTERVAL_SECONDS):
-                total_pending = self.entry_repo.get_pending_number()
+                number_of_pending = self.entry_repo.get_valid_pending_number()
                 WorkerStatus.update("LLM", "Loop")
-                WorkerStatus.update("LLM", "Pending", str(total_pending))
+                WorkerStatus.update("LLM", "Pending", str(number_of_pending))
 
                 try:
-                    pending = self.entry_repo.get_pending_with_content(limit=1)
+                    pending = self.entry_repo.get_valid_pending(limit=1)
 
                     if not pending:
                         continue
@@ -59,6 +59,7 @@ class LLMWorker(BaseWorker):
 
         except Exception as exc:
             logger.exception("LLM worker exception: %s", exc)
+            self._session.refresh()
 
         finally:
             logger.info("Closing LLM session...")

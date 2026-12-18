@@ -4,6 +4,8 @@ import os
 import sys
 from pathlib import Path
 
+import nltk
+
 logger = logging.getLogger(__name__)
 
 
@@ -48,9 +50,24 @@ def internal_dir() -> Path:
 
 def configure_environment() -> None:
     browsers_path = internal_dir() / "browsers"
+    nltk_data_dir = internal_dir() / "resources" / "nltk_data"
 
+    # Playwright
     os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(browsers_path)
+
+    # NLTK
+    os.environ["NLTK_DATA"] = str(nltk_data_dir)
+
+    if str(nltk_data_dir) not in nltk.data.path:
+        nltk.data.path.insert(0, str(nltk_data_dir))
+
+    try:
+        nltk.data.find("tokenizers/punkt_tab/polish/")
+    except LookupError as exc:
+        raise RuntimeError(f"Missing NLTK resource: punkt_tab. Expected in: {nltk_data_dir}") from exc
+
     logging.info(f"Playwright configured. Path: {browsers_path}")
+    logger.info("NLTK configured. Path: %s", nltk_data_dir)
 
     print_paths()
 

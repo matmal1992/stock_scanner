@@ -33,6 +33,7 @@ ENV/
 .ruff_cache/
 coverage.xml
 browsers/*
+resources/*
 
 #build
 build/*

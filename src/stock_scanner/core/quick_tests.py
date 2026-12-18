@@ -1,162 +1,31 @@
-import json
 import logging
-import urllib.parse
-import urllib.request
 
-from src.stock_scanner.core.database import Database
-from src.stock_scanner.core.paths import configure_environment, get_assets_dir
-from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
-from src.stock_scanner.workers.telegram import TelegramBot
+from src.stock_scanner.core.paths import configure_environment
+from src.stock_scanner.strategies.news_tracker.translator.google_translator import GoogleTranslator
 
 logger = logging.getLogger(__name__)
 
-PAP_URL = "https://espiebi.pap.pl/node/739060"
+to_translate = """
+Sprott cites a 15- to 20-year timeline for uranium projects to move through the process of identification, permitting and development. Recent uranium production growth has included restarting old mines, but future growth of supplies will increasingly depend on new mining projects. Sprott says Europe’s maximum uranium supply coverage falls from 100% in 2030 to 36% in 2034. In the U.S., coverage is approximately 98% in 2026 and will fall to just 9% in 2033. Utilities will need to contract supply more adequately well ahead of when the uranium is required because new mines cannot be developed rapidly. Higher long-term uranium prices can improve future project economics and encourage investment, but don't imply higher prices guarantee new supply. 
 
+Indeed, record long-term uranium prices, declining future utility coverage and expanding nuclear energy activity are all increasing the urgency regarding utilities securing future uranium supply – and there are opportunities for investors to gain exposure to physical uranium, producers, developers and juniors thanks to Sprott. 
 
-def send_text_message(token: str, chat_id: int | str, text: str) -> int | None:
-    """Wysyła wiadomość tekstową i zwraca jej message_id."""
-    url = f"https://api.telegram.org/bot{token}/sendMessage"
-    payload = {"chat_id": chat_id, "text": text}
-    data = urllib.parse.urlencode(payload).encode("utf-8")
-    request = urllib.request.Request(url, data=data, method="POST")
+Featured image from Shutterstock.
 
-    try:
-        with urllib.request.urlopen(request, timeout=10) as response:
-            result = json.loads(response.read().decode("utf-8"))
-            if result.get("ok"):
-                return result["result"]["message_id"]
-    except Exception as e:
-        print(f"Błąd wysyłania tekstu: {e}")
-    return None
+This content was originally published on Benzinga. Read further disclosures here.
 
+This post contains sponsored content and was created in collaboration with a third-party partner. Benzinga is a publisher and does not provide personalized investment advice or act as a broker or dealer. This content is for informational purposes only and is not intended to be investing advice or an offer or solicitation to buy or sell any security.
 
-def send_photo_bytes(token: str, chat_id: int | str) -> int | None:
-    """Wysyła zdjęcie z surowych bajtów (bytes) i zwraca jego message_id."""
-    url = f"https://api.telegram.org/bot{token}/sendPhoto"
-    boundary = "----TelegramBoundaryBytes"
-
-    image_path = get_assets_dir() / "input_icon.png"
-
-    try:
-        with open(image_path, "rb") as f:
-            image_bytes = f.read()
-    except Exception as e:
-        print(f"Błąd odczytu pliku z dysku: {e}")
-        return None
-
-    body = (
-        (
-            f"--{boundary}\r\n"
-            f'Content-Disposition: form-data; name="chat_id"\r\n\r\n'
-            f"{chat_id}\r\n"
-            f"--{boundary}\r\n"
-            f'Content-Disposition: form-data; name="photo"; filename="some_name"\r\n'
-            f"Content-Type: image/png\r\n\r\n"
-        ).encode("utf-8")
-        + image_bytes
-        + f"\r\n--{boundary}--\r\n".encode("utf-8")
-    )
-
-    request = urllib.request.Request(
-        url,
-        data=body,
-        headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
-        method="POST",
-    )
-
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            result = json.loads(response.read().decode("utf-8"))
-            if result.get("ok"):
-                return result["result"]["message_id"]
-    except Exception as e:
-        print(f"Błąd wysyłania zdjęcia: {e}")
-    return None
-
-
-def send_both_messages(token: str, chat_id: int | str) -> None:
-    text_id = send_text_message(token, chat_id, "text message")
-    print(f"Wysłano wiadomość tekstową, ID: {text_id}")
-
-    photo_id = send_photo_bytes(token, chat_id)
-    print(f"Wysłano zdjęcie z bajtów, ID: {photo_id}")
-
-    print(text_id)
-    print(photo_id)
-
-
-def get_latest_message_info(token: str) -> None:
-    url = f"https://api.telegram.org/bot{token}/getUpdates"
-    try:
-        with urllib.request.urlopen(url, timeout=10) as response:
-            data = json.loads(response.read().decode("utf-8"))
-            for update in data.get("result", []):
-                # Sprawdzamy wiadomości zwykłe lub edytowane
-                msg = update.get("message") or update.get("edited_message")
-                if msg:
-                    chat = msg["chat"]
-                    print(f"Chat ID: {chat['id']} (typ: {chat['type']})")
-                    print(f"Message ID: {msg['message_id']}")
-                    print(f"Treść: {msg.get('text')}")
-                    print("-" * 30)
-    except Exception as e:
-        print("Błąd pobierania update'ów:", e)
-
-
-def send_initial_log_file(token: str, chat_id: int | str, log_content: str) -> int | None:
-    url = f"https://api.telegram.org/bot{token}/sendDocument"
-    boundary = "----TelegramBoundaryLog"
-
-    file_bytes = log_content.encode("utf-8")
-
-    body = (
-        (
-            f"--{boundary}\r\n"
-            f'Content-Disposition: form-data; name="chat_id"\r\n\r\n'
-            f"{chat_id}\r\n"
-            f"--{boundary}\r\n"
-            f'Content-Disposition: form-data; name="caption"\r\n\r\n'
-            f"\r\n"
-            f"--{boundary}\r\n"
-            f'Content-Disposition: form-data; name="document"; filename="error_log.txt"\r\n'
-            f"Content-Type: text/plain\r\n\r\n"
-        ).encode("utf-8")
-        + file_bytes
-        + f"\r\n--{boundary}--\r\n".encode("utf-8")
-    )
-
-    request = urllib.request.Request(
-        url,
-        data=body,
-        headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
-        method="POST",
-    )
-
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            result = json.loads(response.read().decode("utf-8"))
-        if result.get("ok"):
-            print(result["result"]["message_id"])
-            return result["result"]["message_id"]
-        else:
-            print(f"Telegram API error: {result}")
-    except Exception as e:
-        print(f"Błąd wysyłania pliku logu: {e}")
-
-    return None
-
-
-def test_telegram() -> None:
-    db = Database()
-    db.init_db()
-
-    entry_repo = EntryRepository(db)
-    TelegramBot.init(entry_repo)
-    TelegramBot.send_message("Telegram alert")
+An investor should consider the investment objectives, risks, charges and expenses of each fund carefully before investing. To obtain a fund’s Prospectus, which contains this and other information, contact your financial professional, call 1.888.622.1813 or visit SprottETFs.com. Read the Prospectus carefully before investing.
+"""
 
 
 def main() -> None:
-    pass
+    session = GoogleTranslator()
+    session.start(headless=False)
+    print(session.translate(to_translate))
+    input("Naciśnij ENTER, aby zakończyć działanie programu...")
+    session.session.close()
 
 
 if __name__ == "__main__":
