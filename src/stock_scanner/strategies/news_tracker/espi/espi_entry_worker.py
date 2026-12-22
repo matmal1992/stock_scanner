@@ -13,7 +13,7 @@ class EspiEntryWorker(BaseWorker):
     INTERVAL_SECONDS = 1
 
     def __init__(self, entry_repo: EntryRepository) -> None:
-        self._session = EspiEntryScraper()
+        self._session: EspiEntryScraper = EspiEntryScraper()
         self.entry_repo = entry_repo
         super().__init__(self._session, "ESPI entry scraper")
 

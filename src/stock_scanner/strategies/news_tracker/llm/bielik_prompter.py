@@ -1,9 +1,11 @@
 import json
 import logging
 
+from src.stock_scanner.core.types import valid_forecasts_set
+
 # from src.stock_scanner.strategies.news_tracker.dax.dax_config import DAXConfig
 from src.stock_scanner.strategies.news_tracker.entry_repo import LLMResponse, NewsEntry
-from src.stock_scanner.strategies.news_tracker.espi.espi_config import EspiConfig
+from src.stock_scanner.strategies.news_tracker.llm.prompts import stock_classify_prompt
 from src.stock_scanner.strategies.news_tracker.playwright_session import PlaywrightSession
 from src.stock_scanner.workers.worker_status import WorkerStatus
 
@@ -87,7 +89,7 @@ class BielikPrompter:
         if set(parsed) != {"forecast", "justification"}:
             return False
 
-        if parsed["forecast"] not in EspiConfig.valid_forecasts:
+        if parsed["forecast"] not in valid_forecasts_set:
             return False
 
         if not isinstance(parsed["justification"], str):
@@ -115,7 +117,7 @@ class BielikPrompter:
         full_prompt: str = ""
 
         if entry_type == "ESPI":
-            full_prompt = f"{EspiConfig.espi_prompt_2} \nKomunikat do analizy: {content}"
+            full_prompt = f"{stock_classify_prompt} \nKomunikat do analizy: {content}"
         # elif entry_type == "DAX":
         #     full_prompt = f"{EspiConfig.espi_prompt_2} \nKomunikat do analizy: {content}"
         # elif entry_type == "PAP":

@@ -1,31 +1,12 @@
 import logging
-from typing import Any, TypedDict
+from typing import Any
 
 from PySide6.QtCore import QObject, Signal
 
 from src.stock_scanner.core.database import Database
+from src.stock_scanner.core.types import LLMResponse, NewsEntry
 
 logger = logging.getLogger(__name__)
-
-
-class NewsEntry(TypedDict):
-    id: int
-    title: str
-    link: str
-    published: str | None
-    source_type: str
-    ticker: str | None
-    llm: str
-    justification: str
-    content: str | None
-    summary: str | None
-    title_pl: str | None
-    content_pl: str | None
-
-
-class LLMResponse(TypedDict):
-    forecast: str
-    justification: str
 
 
 class EntryRepository(QObject):
@@ -86,9 +67,6 @@ class EntryRepository(QObject):
         return [self._to_dict(r) for r in rows]
 
     def update_llm(self, entry_id: int, response: LLMResponse) -> bool:
-        forecast = response["forecast"]
-        justification = response["justification"]
-
         try:
             with self.db.connect() as conn:
                 cur = conn.execute(
@@ -100,8 +78,8 @@ class EntryRepository(QObject):
                     WHERE id = ?
                     """,
                     (
-                        forecast,
-                        justification,
+                        response["forecast"],
+                        response["justification"],
                         entry_id,
                     ),
                 )

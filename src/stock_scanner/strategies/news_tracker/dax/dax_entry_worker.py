@@ -12,7 +12,7 @@ class DaxEntryWorker(BaseWorker):
     INTERVAL_SECONDS = 1
 
     def __init__(self, entry_repo: EntryRepository) -> None:
-        self._session = DAXEntryScraper()
+        self._session: DAXEntryScraper = DAXEntryScraper()
         self.entry_repo = entry_repo
         super().__init__(self._session, "DAX entry scraper")
 

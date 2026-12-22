@@ -72,33 +72,53 @@ def configure_environment() -> None:
     print_paths()
 
 
-def get_log_file_path() -> Path:
+def get_log_file_dir() -> Path:
     if getattr(sys, "frozen", False):
         base_dir = Path(sys.executable).parent
     else:
         base_dir = Path(sys.argv[0]).resolve().parent
-    return base_dir / "stock_scanner.log"
+    return base_dir
 
 
 def configure_logging() -> None:
-    log_file = get_log_file_path()
+    log_file = get_log_file_dir() / "stock_scanner.log"
+    llm_log_file = get_log_file_dir() / "llm_api_logs.log"
     log_file.parent.mkdir(parents=True, exist_ok=True)
+
+    log_format = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+    formatter = logging.Formatter(log_format)
+
     logging.basicConfig(
         level=logging.INFO,
-        format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+        format=log_format,
         handlers=[
             logging.FileHandler(log_file, encoding="utf-8"),
             logging.StreamHandler(sys.stdout),
         ],
     )
+
+    llm_handler = logging.FileHandler(llm_log_file, encoding="utf-8")
+    llm_handler.setLevel(logging.INFO)
+    llm_handler.setFormatter(formatter)
+
+    for logger_name in ("httpx2", "httpx"):
+        llm_logger = logging.getLogger(logger_name)
+        llm_logger.handlers.clear()
+        llm_logger.setLevel(logging.INFO)
+        llm_logger.addHandler(llm_handler)
+        llm_logger.propagate = False
+
+    logging.getLogger("httpcore").setLevel(logging.WARNING)
+
     logging.info(f"Logging initialized. Log file: {log_file}")
+    logging.info(f"LLM API log file: {llm_log_file}")
 
 
 def print_paths() -> None:
     print(f"get_root_dir: {get_root_dir()}")
     print(f"get_assets_dir: {get_assets_dir()}")
     print(f"application_dir: {application_dir()}")
-    print(f"get_log_file_path: {get_log_file_path()}")
+    print(f"get_log_file_path: {get_log_file_dir()}")
     print(f"internal_dir: {internal_dir()}")
     print(f"get_data_dir: {get_data_dir()}")
     print(f"get_browser_dir: {get_browser_dir()}")
@@ -107,7 +127,7 @@ def print_paths() -> None:
     logger.info(f"get_root_dir: {get_root_dir()}")
     logger.info(f"get_assets_dir: {get_assets_dir()}")
     logger.info(f"application_dir: {application_dir()}")
-    logger.info(f"get_log_file_path: {get_log_file_path()}")
+    logger.info(f"get_log_file_path: {get_log_file_dir()}")
     logger.info(f"internal_dir: {internal_dir()}")
     logger.info(f"get_data_dir: {get_data_dir()}")
     logger.info(f"get_browser_dir: {get_browser_dir()}")

@@ -21,7 +21,7 @@ class LSEWorker(BaseWorker):
     INTERVAL_SECONDS = 5
 
     def __init__(self, entry_repo: EntryRepository) -> None:
-        # self._session = PapEspiScraper()
+        self._session = None
         self.entry_repo = entry_repo
         super().__init__(self._session, "LSE")
 
@@ -29,7 +29,7 @@ class LSEWorker(BaseWorker):
         logger.info("LSE worker started")
 
         try:
-            self._session.start()
+            # self._session.start()
             # self._scrape_and_save()
 
             while not self._stop_event.wait(self.INTERVAL_SECONDS):

@@ -33,7 +33,6 @@ dependencies = [
     "chromium",
     "sumy",
     "openai",
-    "python-dotenv",
 ]
 
 [project.optional-dependencies]
@@ -54,6 +53,7 @@ exclude = [
     "src/stock_scanner/strategies/news_tracker/pap/pap_config.py",
     "src/stock_scanner/core/summary_maker.py",
     "src/stock_scanner/core/quick_tests.py",
+    "src/stock_scanner/strategies/news_tracker/llm/prompts.py",
     ]
 target-version = "py311"
 

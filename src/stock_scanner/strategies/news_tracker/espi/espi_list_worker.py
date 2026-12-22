@@ -14,7 +14,7 @@ class EspiListWorker(BaseWorker):
     OFF_MARKET_INTERVAL_SECONDS = 60
 
     def __init__(self, entry_repo: EntryRepository) -> None:
-        self._session = EspiListScraper()
+        self._session: EspiListScraper = EspiListScraper()
         self.entry_repo = entry_repo
         super().__init__(self._session, "ESPI")
 

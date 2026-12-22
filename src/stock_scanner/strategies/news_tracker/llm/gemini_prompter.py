@@ -5,6 +5,7 @@ import time
 # from src.stock_scanner.strategies.news_tracker.dax.dax_config import DAXConfig
 from src.stock_scanner.strategies.news_tracker.entry_repo import LLMResponse, NewsEntry
 from src.stock_scanner.strategies.news_tracker.espi.espi_config import EspiConfig
+from src.stock_scanner.strategies.news_tracker.llm.prompts import stock_analysing_prompt
 from src.stock_scanner.strategies.news_tracker.playwright_session import PlaywrightSession
 from src.stock_scanner.workers.worker_status import WorkerStatus
 
@@ -160,11 +161,11 @@ class GeminiPrompter:
         full_prompt: str = ""
 
         if entry_type == "ESPI":
-            full_prompt = f"{EspiConfig.espi_prompt_2} \nKomunikat do analizy: {content}"
+            full_prompt = f"{stock_analysing_prompt} \nKomunikat do analizy: {content}"
         elif entry_type == "DAX":
-            full_prompt = f"{EspiConfig.espi_prompt_2} \nKomunikat do analizy: {content}"
+            full_prompt = f"{stock_analysing_prompt} \nKomunikat do analizy: {content}"
         elif entry_type == "PAP":
-            full_prompt = f"{EspiConfig.espi_prompt_2} \nKomunikat do analizy: {content}"
+            full_prompt = f"{stock_analysing_prompt} \nKomunikat do analizy: {content}"
         # elif entry_type == "TechMeme":
         #     full_prompt = f"{TechConfig.techmeme_prompt} \nHeadline do analizy: {content}"
 

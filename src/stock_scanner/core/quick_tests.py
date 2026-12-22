@@ -1,24 +1,14 @@
 import logging
+import time
 
 from src.stock_scanner.core.paths import configure_environment
-from src.stock_scanner.strategies.news_tracker.llm.bielik_prompter import BielikPrompter
-from src.stock_scanner.core.database import Database
+from src.stock_scanner.strategies.news_tracker.llm.deepseek_api import send_stock_prompt
+from src.stock_scanner.strategies.news_tracker.llm.testing_news import report_7
 
 logger = logging.getLogger(__name__)
 
-
 def main() -> None:
-    db = Database()
-    db.init_db()
-    
-    prompter = BielikPrompter()
-    prompter.start()
-    prompter.send_prompt("Test prompt")
-    prompter._wait_for_stable_response
-    response = prompter.session.page.locator("message-content .markdown").last.inner_text().strip()
-    print(response)
-    
-
+    print("test")
 
 if __name__ == "__main__":
     configure_environment()

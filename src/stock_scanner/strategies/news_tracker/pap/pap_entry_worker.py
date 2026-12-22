@@ -14,7 +14,7 @@ class PapEntryWorker(BaseWorker):
     INTERVAL_SECONDS = 1
 
     def __init__(self, entry_repo: EntryRepository) -> None:
-        self._session = PapEntryScraper()
+        self._session: PapEntryScraper = PapEntryScraper()
         self.entry_repo = entry_repo
         super().__init__(self._session, "PAP entry scraper")
 

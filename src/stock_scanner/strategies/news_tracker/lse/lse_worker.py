@@ -20,7 +20,7 @@ class LSEWorker(BaseWorker):
         logger.info("LSE worker started")
 
         try:
-            self._session.start()
+            # self._session.start()
             # self._scrape_and_save()
 
             while not self._stop_event.wait(self.INTERVAL_SECONDS):
