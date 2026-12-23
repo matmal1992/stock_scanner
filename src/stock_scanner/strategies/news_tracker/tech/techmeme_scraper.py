@@ -65,12 +65,13 @@ class TechMemeScraper(QObject):
 
         return {
             "id": 0,
+            "source_type": "Tech",
+            "ticker": "techmeme",
             "title": title,
             "link": abs_url,
             "published": time_text,
-            "source_type": "TechMeme",
-            "ticker": "techmeme",
-            "llm": "pending",
+            "company_forecast": "pending",
+            "sector_forecast": "pending",
             "justification": "-",
             "content": "TechMeme",
             "summary": None,

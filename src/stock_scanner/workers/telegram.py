@@ -9,10 +9,9 @@ from PySide6.QtCore import QThread
 
 from config.app_config import ConfigKeys
 from src.stock_scanner.core.paths import get_log_file_dir
+from src.stock_scanner.core.types import FORECAST_ICONS
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository, NewsEntry
 from src.stock_scanner.strategies.news_tracker.espi.espi_config import has_exeptions
-
-# from src.stock_scanner.workers.worker_manager import ServiceManager
 from src.stock_scanner.workers.worker_status import WorkerStatus
 
 logger = logging.getLogger(__name__)
@@ -251,11 +250,15 @@ class TelegramStateWorker(QThread):
 
 
 # MARK: Telegram bot
-
-
 class TelegramBot:
     telegram_state_worker: TelegramStateWorker | None
     command_worker: TelegramCommandWorker | None
+
+    _CHAT_TOKENS: dict[str, str] = {
+        "DAX": Keys.dax_chat_token,
+        "ESPI": Keys.espi_chat_token,
+        "Tech": Keys.tech_chat_token,
+    }
 
     @classmethod
     def init(cls, entry_repo: EntryRepository) -> None:
@@ -271,64 +274,77 @@ class TelegramBot:
 
     @classmethod
     def send_alert(cls, entry: NewsEntry) -> None:
-        message = cls._build_alert(entry)
-        chat_token = ""
+        source_type = entry["source_type"]
 
-        if entry["source_type"] == "DAX":
-            chat_token = Keys.dax_chat_token
-        elif entry["source_type"] == "ESPI":
-            chat_token = Keys.espi_chat_token
-        elif entry["source_type"] == "TechMeme":
-            chat_token = Keys.tech_chat_token
-        elif entry["source_type"] == "PAP":
-            chat_token = Keys.pap_chat_token
+        if source_type in {"ESPI", "DAX"}:
+            message = cls._build_stock_alert(entry)
+        elif source_type in {"Tech"}:
+            message = cls._build_tech_alert(entry)
+        else:
+            logger.error(f"Telegram: alert got invalid source type: {source_type}")
+            return None
 
-        if entry["llm"] in {"Silny wzrost", "Wzrost"} or has_exeptions(entry["title"]):
-            chat_token = Keys.alert_chat_token
+        if not message:
+            return
 
-        if message:
-            cls.send_message(message, chat_token)
+        is_alert = (
+            entry["company_forecast"] in {"Silny wzrost", "Wzrost"}
+            or entry["sector_forecast"] in {"Silny wzrost", "Silny spadek"}
+            or has_exeptions(entry["title"])
+        )
+
+        chat_token = Keys.alert_chat_token if is_alert else cls._CHAT_TOKENS[source_type]
+        cls.send_message(message, chat_token)
 
     @classmethod
-    def _build_alert(cls, entry: NewsEntry) -> str | None:
-        forecast = entry["llm"]
-        # title: str
-
+    def _build_stock_alert(cls, entry: NewsEntry) -> str | None:
+        company_forecast = entry["company_forecast"]
         title = entry["title"]
-        title_pl = entry["title_pl"]
         published = entry["published"]
-        source = entry["source_type"]
         url = entry["link"]
         justification = entry["justification"]
-        summary = entry["summary"]
+        source_type = entry["source_type"]
 
         if published is None:
             return None
 
         published = published[11:]
-        if entry["source_type"] in {"TechMeme", "DAX"}:
-            if title_pl is None:
-                return None
-
-            title = title_pl
-
-        if forecast in {"Wzrost", "Silny wzrost"}:
-            forecast_display = f"🟩 {forecast}"
-        elif forecast in {"Spadek", "Silny spadek"}:
-            forecast_display = f"🟥 {forecast}"
-        elif forecast == "Neutralny":
-            forecast_display = f"⬜ {forecast}"
-        else:
-            forecast_display = forecast
-
+        forecast_icon = FORECAST_ICONS.get(company_forecast)
         second_part: str
 
-        if entry["source_type"] in {"ESPI", "PAP"}:
-            second_part = f"{forecast_display}: {justification}"
+        if source_type in {"ESPI", "DAX"}:
+            second_part = f"{forecast_icon} {company_forecast}: {justification}"
         else:
-            second_part = f"Summary: {summary}"
+            second_part = f"Invalid source type: {source_type}"
 
-        return f'<a href="{url}">{source}</a> | {published}\n{title}\n {second_part}'
+        return f'<a href="{url}">{source_type}</a> | {published}\n{title}\n{second_part}'
+
+    @classmethod
+    def _build_tech_alert(cls, entry: NewsEntry) -> str | None:
+        company_forecast = entry["company_forecast"]
+        sector_forecast = entry["sector_forecast"]
+        title = entry["title"]
+        published = entry["published"]
+        justification = entry["justification"]
+        source_type = entry["source_type"]
+
+        if published is None:
+            return None
+
+        company_forecast_icon = FORECAST_ICONS.get(company_forecast)
+        sector_forecast_icon = FORECAST_ICONS.get(sector_forecast)
+        second_part: str
+
+        if source_type in {"Tech"}:
+            second_part = (
+                f"Company: {company_forecast_icon} {company_forecast}\n"
+                f"Sector:  {sector_forecast_icon} {sector_forecast}\n"
+                f"{justification}"
+            )
+        else:
+            second_part = f"Invalid source type: {source_type}"
+
+        return f"{source_type} | {published}\n{title}\n{second_part}"
 
     @classmethod
     def send_message(cls, text: str, chat_token: str = Keys.alert_chat_token) -> None:

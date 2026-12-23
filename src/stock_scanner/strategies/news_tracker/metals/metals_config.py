@@ -92,7 +92,7 @@ KROK 5 - FORMAT ODPOWIEDZI
 Zwróć wyłącznie poprawny składniowo obiekt JSON o następującej strukturze:
 
 {
-  "forecast": "jedna z pięciu dozwolonych wartości",
+  "company_forecast": "jedna z pięciu dozwolonych wartości",
   "justification": "Pierwsze zdanie uzasadnienia. Drugie zdanie uzasadnienia."
 }
 
@@ -191,7 +191,7 @@ Uwzględnij w nim:
 Zwróć wyłącznie poprawny składniowo obiekt JSON o następującej strukturze:
 
 {
-  "forecast": "jedna z pięciu dozwolonych wartości",
+  "company_forecast": "jedna z pięciu dozwolonych wartości",
   "justification": "Pierwsze zdanie uzasadnienia. Drugie zdanie uzasadnienia."
 }
 
@@ -310,7 +310,7 @@ KROK 5 - FORMAT ODPOWIEDZI
 Zwróć wyłącznie poprawny składniowo obiekt JSON o następującej strukturze:
 
 {
-  "forecast": "jedna z pięciu dozwolonych wartości",
+  "company_forecast": "jedna z pięciu dozwolonych wartości",
   "justification": "Pierwsze zdanie uzasadnienia. Drugie zdanie uzasadnienia."
 }
 
@@ -393,7 +393,7 @@ KROK 4 - FORMAT ODPOWIEDZI
 Zwróć wyłącznie poprawny składniowo obiekt JSON o następującej strukturze:
 
 {
-  "forecast": "jedna z pięciu dozwolonych wartości",
+  "company_forecast": "jedna z pięciu dozwolonych wartości",
   "justification": "Pierwsze zdanie uzasadnienia. Drugie zdanie uzasadnienia."
 }
 
@@ -483,7 +483,7 @@ KROK 4 - FORMAT ODPOWIEDZI
 Zwróć wyłącznie poprawny składniowo obiekt JSON o następującej strukturze:
 
 {
-  "forecast": "jedna z pięciu dozwolonych wartości",
+  "company_forecast": "jedna z pięciu dozwolonych wartości",
   "justification": "Pierwsze zdanie uzasadnienia. Drugie zdanie uzasadnienia."
 }
 

@@ -130,10 +130,10 @@ class GeminiPrompter:
         if not isinstance(parsed, dict):
             return False
 
-        if set(parsed) != {"forecast", "justification"}:
+        if set(parsed) != {"company_forecast", "justification"}:
             return False
 
-        if parsed["forecast"] not in EspiConfig.valid_forecasts:
+        if parsed["company_forecast"] not in EspiConfig.valid_forecasts:
             return False
 
         if not isinstance(parsed["justification"], str):
@@ -147,11 +147,12 @@ class GeminiPrompter:
         except json.JSONDecodeError as exc:
             raise ValueError(f"Gemini zwrócił niepoprawny JSON\nException: {exc}\nResponse: {response}")
 
-        forecast = parsed["forecast"]
+        company_forecast = parsed["company_forecast"]
         justification = parsed["justification"]
 
         return {
-            "forecast": forecast,
+            "company_forecast": company_forecast,
+            "sector_forecast": "Neutralny",
             "justification": justification,
         }
 

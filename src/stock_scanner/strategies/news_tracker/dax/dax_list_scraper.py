@@ -85,12 +85,13 @@ class DaxScraper(QObject):
 
         return {
             "id": 0,
+            "source_type": "DAX",
+            "ticker": ticker,
             "title": title,
             "link": abs_url,
             "published": published,
-            "source_type": "DAX",
-            "ticker": ticker,
-            "llm": "pending",
+            "company_forecast": "pending",
+            "sector_forecast": "pending",
             "justification": "-",
             "content": None,
             "summary": None,

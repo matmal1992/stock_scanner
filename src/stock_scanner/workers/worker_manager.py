@@ -6,7 +6,8 @@ from src.stock_scanner.strategies.news_tracker.dax.dax_list_worker import DAXLis
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
 from src.stock_scanner.strategies.news_tracker.espi.espi_entry_worker import EspiEntryWorker
 from src.stock_scanner.strategies.news_tracker.espi.espi_list_worker import EspiListWorker
-from src.stock_scanner.strategies.news_tracker.llm.deepseek_api_worker import DeepseekApiWorker
+from src.stock_scanner.strategies.news_tracker.llm.llm_entry_worker import LLMEntryWorker
+from src.stock_scanner.strategies.news_tracker.llm.llm_tech_worker import LLMTechWorker
 from src.stock_scanner.strategies.news_tracker.tech.techmeme_list_worker import TechmemeListWorker
 from src.stock_scanner.strategies.news_tracker.translator.content_translator_worker import ContentTranslatorWorker
 from src.stock_scanner.strategies.news_tracker.translator.title_translator_worker import TitleTranslatorWorker
@@ -22,7 +23,8 @@ class ServiceManager:
     _espi_entry_worker: EspiEntryWorker
     _dax_list_worker: DAXListWorker
     _dax_entry_worker: DaxEntryWorker
-    _deepseek_api_worker: DeepseekApiWorker
+    _llm_entry_worker: LLMEntryWorker
+    _llm_tech_worker: LLMTechWorker
 
     _techmeme_worker: TechmemeListWorker
     _content_translator: ContentTranslatorWorker
@@ -36,21 +38,18 @@ class ServiceManager:
         cls._espi_list_worker.start()
         cls._espi_entry_worker = EspiEntryWorker(entry_repo)
         cls._espi_entry_worker.start()
-        cls._deepseek_api_worker = DeepseekApiWorker(entry_repo)
-        cls._deepseek_api_worker.start()
-
-        # cls._content_translator = ContentTranslatorWorker(entry_repo)
-        # cls._content_translator.start()
-        # cls._title_translator = TitleTranslatorWorker(entry_repo)
-        # cls._title_translator.start()
+        cls._llm_entry_worker = LLMEntryWorker(entry_repo)
+        cls._llm_entry_worker.start()
+        cls._llm_tech_worker = LLMTechWorker(entry_repo)
+        cls._llm_tech_worker.start()
 
         # W dax wpisy na początku mają słowa kluczowe - sprawdzić czy te keywordy są już na liście głównej
         # cls._dax_list_worker = DAXListWorker(entry_repo)
         # cls._dax_list_worker.start()
         # cls._dax_entry_worker = DaxEntryWorker(entry_repo)
         # cls._dax_entry_worker.start()
-        # cls._techmeme_worker = TechmemeListWorker(entry_repo)
-        # cls._techmeme_worker.start()
+        cls._techmeme_worker = TechmemeListWorker(entry_repo)
+        cls._techmeme_worker.start()
 
     @classmethod
     def register(cls, service_stop_callback: Callable[[], None]) -> None:

@@ -20,15 +20,16 @@ stock_analysing_prompt = """
     
     Nie wymyślaj żadnych faktów ani danych. Umieść zwięzłą analizę w polu "analysis".
 
-    Krok 2: PROGNOZA (pole "forecast"):
+    Krok 2: PROGNOZA (pole "company_forecast"):
 
     Oceń prawdopodobny wpływ analizowanej informacji na kurs akcji spółki w ciągu jednej sesji giełdowej od momentu publikacji.
-    Przypisz jedną z czterech kategorii i umieść ją w polu "forecast":
+    Przypisz jedną z czterech kategorii i umieść ją w polu "company_forecast":
 
     1. "Silny wzrost"
     2. "Wzrost"
     3. "Neutralny"
     4. "Spadek"
+    5. "Silny spadek"
 
     ZASADY KLASYFIKACJI:
     - Klasyfikuj wyłącznie na podstawie treści analizy.
@@ -40,7 +41,7 @@ stock_analysing_prompt = """
     Krok 3: UZASADNIENIE
         
     W polu "justification" napisz dokładnie dwa zdania uzasadnienia wybranej prognozy, wskazując najważniejsze czynniki z analizy.
-        
+
     Niniejsza analiza ma charakter wyłącznie edukacyjny i informacyjny.
     """
 # MARK: stock classificator
@@ -119,8 +120,77 @@ stock_classify_prompt = """
     Jeżeli komunikat jest niejednoznaczny lub nie zawiera wystarczających informacji do przypisania kategorii pozytywnej albo negatywnej, wybierz "Neutralny".
 
     ODPOWIEDŹ:
-    W polu "forecast" umieść przypisaną kategorię.
+    W polu "company_forecast" umieść przypisaną kategorię.
     W polu "justification" napisz dokładnie dwa zdania uzasadnienia wybranej prognozy, wskazując najważniejsze czynniki z komunikatu.
 
     Komunikat do analizy:
     """
+# MARK: tech header
+tech_header_analysing_prompt = """
+    ROLA:
+    Jesteś doświadczonym analitykiem rynków kapitałowych oraz ekspertem ds. technologii. Specjalizujesz się w szybkiej ocenie wpływu nagłówków prasowych (news flow z branży tech) na wycenę spółek giełdowych oraz całych sektorów technologicznych w horyzoncie jednej sesji giełdowej.
+
+    ZADANIE:
+    Twoim zadaniem jest analiza dostarczonego nagłówka (headline) z serwisu Techmeme, ocena jego wpływu na spółkę (jeśli dotyczy) oraz na powiązane sektory giełdowe (efekt drugiego rzędu) w horyzoncie jednej sesji giełdowej, a następnie przypisanie obu prognoz do zdefiniowanych kategorii.
+    Klasyfikuj wyłącznie na podstawie treści dostarczonego nagłówka oraz ugruntowanej wiedzy o powiązaniach sektorowych.
+
+    Krok 1: ANALIZA SPÓŁKI - brudnopis (pole "company_analysis"):
+
+    Ustal na podstawie nagłówka:
+    - Czy komunikat dotyczy konkretnej spółki, czy braku konkretnej spółki?
+    - Co dokładnie wydarzyło się według nagłówka?
+    - Czy informacja jest potencjalnie pozytywna, negatywna czy neutralna dla tej spółki i jaki jest mechanizm wpływu na kurs?
+    - Jeśli komunikat wskazuje na zdarzenie o dużym znaczeniu (kontrakt rządowy/obronny/medyczny, duży klient, przełom technologiczny, przejęcie) — wyraźnie to odnotuj.
+
+    Nie wymyślaj faktów ani wyników finansowych. Zwięzły brudnopis umieść w polu "company_analysis".
+
+    Krok 2: PROGNOZA DLA SPÓŁKI (pole "company_forecast"):
+
+    Na podstawie "company_analysis" wybierz jedną kategorię:
+    - "Silny wzrost"
+    - "Wzrost"
+    - "Neutralny"
+    - "Spadek"
+    - "Silny spadek"
+
+    Zasady:
+    - Brak konkretnej spółki -> "Neutralny".
+    - Brak jednoznacznych informacji / szum (opinie, plotki, "how-to") -> "Neutralny".
+    - "Silny wzrost" stosuj tylko przy przełomie lub zdarzeniu o dużym znaczeniu dla działalności - jeśli zostało to odnotowane w "company_analysis".
+
+    Krok 3: ANALIZA SEKTORA - brudnopis (pole "sector_analysis"):
+
+    Szukaj efektu drugiego rzędu (dostawcy, konkurenci, łańcuch dostaw, całe branże):
+    - Jaki sektor (lub sektory) może zareagować najsilniej w ciągu jednej sesji?
+    - Czy news działa w przeciwnych kierunkach (np. pozytywnie na spółkę/AI, ale negatywnie na tradycyjny SaaS lub konkurentów)?
+    - Przykładowe wzorce powiązań sektorowych:
+      * AI łamiące szyfrowanie / cyberataki -> cybersecurity, kryptografia kwantowa (często wzrost/silny wzrost), zagrożone systemy legacy (spadek).
+      * Chipsety, litografia, eksport -> półprzewodniki, producenci sprzętu, dostawcy energii/chłodzenia.
+      * Łączność optyczna / satelity / obronność -> kosmos/komunikacja laserowa, defense, kontrakty rządowe.
+      * Infrastruktura AI / centra danych -> sieci energetyczne, miedź, surowce przemysłowe.
+      * Medycyna / biotech -> badania kliniczne, licencje, AI w medycynie.
+
+    Zwięzły brudnopis umieść w polu "sector_analysis".
+
+    Krok 4: PROGNOZA DLA SEKTORA (pole "sector_forecast"):
+
+    Na podstawie "sector_analysis" wybierz jedną kategorię:
+    - "Silny wzrost"
+    - "Wzrost"
+    - "Neutralny"
+    - "Spadek"
+    - "Silny spadek"
+
+    Zasady:
+    - Klasyfikuj według zdarzenia o największym znaczeniu dla sektora.
+    - W razie rozbieżności między spółką a sektorem kieruj się wyłącznie "sector_analysis".
+    - Przy braku efektu sektorowego wybierz "Neutralny".
+
+    Krok 5: UZASADNIENIE (pole "justification"):
+
+    Napisz dokładnie dwa krótkie zdania:
+    1. Pierwsze zdanie wyjaśnia `company_forecast` (lub brak spółki).
+    2. Drugie zdanie wyjaśnia `sector_forecast` i główny mechanizm sektorowy.
+
+    Niniejsza analiza ma charakter wyłącznie edukacyjny i informacyjny.
+"""

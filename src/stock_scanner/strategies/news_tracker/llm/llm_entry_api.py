@@ -1,34 +1,33 @@
 import json
 import logging
+import time
 from typing import Any, cast
 
 from openai import OpenAI
 
 from config.app_config import ConfigKeys
 from src.stock_scanner.core.types import Forecast, LLMResponse, valid_forecasts_set
-from src.stock_scanner.strategies.news_tracker.llm.prompts import stock_analysing_prompt
 
 logger = logging.getLogger(__name__)
+llm_logger = logging.getLogger("llm.api")
+
 Keys = ConfigKeys.from_json()
-client = OpenAI(api_key=Keys.deepseek_api_key, base_url="https://api.deepseek.com", timeout=15)
+client = OpenAI(api_key=Keys.deepseek_entry_api_key, base_url="https://api.deepseek.com", timeout=15)
 
 
-stock_schema: dict[str, Any] = {
+response_schema: dict[str, Any] = {
     "type": "object",
     "properties": {
         "analysis": {"type": "string"},
-        "forecast": {
-            "type": "string",
-            "enum": ["Silny wzrost", "Wzrost", "Neutralny", "Spadek"],
-        },
+        "company_forecast": {"type": "string", "enum": list(valid_forecasts_set)},
         "justification": {"type": "string"},
     },
-    "required": ["analysis", "forecast", "justification"],
+    "required": ["analysis", "company_forecast", "justification"],
     "additionalProperties": False,
 }
 
 
-def _parse_stock_response(raw_text: str | None) -> LLMResponse | None:
+def _parse_llm_response(raw_text: str | None) -> LLMResponse | None:
     if not raw_text:
         return None
 
@@ -41,10 +40,10 @@ def _parse_stock_response(raw_text: str | None) -> LLMResponse | None:
     if not isinstance(data, dict):
         return None
 
-    forecast = data.get("forecast")
+    company_forecast = data.get("company_forecast")
     justification = data.get("justification")
 
-    if forecast not in valid_forecasts_set:
+    if company_forecast not in valid_forecasts_set:
         logger.warning("LLM zwrócił niepoprawny forecast")
         return None
 
@@ -52,26 +51,32 @@ def _parse_stock_response(raw_text: str | None) -> LLMResponse | None:
         return None
 
     return {
-        "forecast": cast(Forecast, forecast),
+        "company_forecast": cast(Forecast, company_forecast),
+        "sector_forecast": "Neutralny",
         "justification": justification.strip(),
     }
 
 
-def send_stock_prompt(entry_content: str) -> LLMResponse | None:
+def send_prompt(entry_content: str, system_prompt: str) -> LLMResponse | None:
+    started_at = time.perf_counter()
+
     response = client.responses.create(
         model="deepseek-flash",
-        instructions=stock_analysing_prompt,
+        instructions=system_prompt,
         reasoning={"effort": "none"},
         input=[{"role": "user", "content": entry_content}],
         text={
             "format": {
                 "type": "json_schema",
                 "name": "stock_classification",
-                "schema": stock_schema,
+                "schema": response_schema,
                 "strict": True,
             }
         },
     )
 
     raw_text = getattr(response, "output_text", None)
-    return _parse_stock_response(raw_text)
+    elapsed_ms = (time.perf_counter() - started_at) * 1000
+    llm_logger.info(f"Stock prompt processing time: {elapsed_ms}")
+
+    return _parse_llm_response(raw_text)

@@ -26,12 +26,12 @@ class LLMWorker(BaseWorker):
             self._session.start()
 
             while not self._stop_event.wait(self.INTERVAL_SECONDS):
-                number_of_pending = self.entry_repo.get_valid_pending_number()
+                number_of_pending = self.entry_repo.get_stock_pending_number()
                 WorkerStatus.update("LLM", "Loop")
                 WorkerStatus.update("LLM", "Pending", str(number_of_pending))
 
                 try:
-                    pending = self.entry_repo.get_valid_pending(limit=1)
+                    pending = self.entry_repo.get_stock_entry_pending(limit=1)
 
                     if not pending:
                         continue
@@ -42,9 +42,9 @@ class LLMWorker(BaseWorker):
                         self._session.refresh()
                         continue
 
-                    self.entry_repo.update_llm(entry["id"], response)
+                    self.entry_repo.update_company_forecast(entry["id"], response)
 
-                    entry["llm"] = response["forecast"]
+                    entry["company_forecast"] = response["company_forecast"]
                     entry["justification"] = response["justification"]
 
                     TelegramBot.send_alert(entry)

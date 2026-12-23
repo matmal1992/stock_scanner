@@ -57,7 +57,8 @@ def validate_json(value: Any, path: str = "") -> None:
 class ConfigKeys:
     """Klasa przechowująca konfigurację aplikacji (niemutowalna)."""
 
-    deepseek_api_key: str
+    deepseek_entry_api_key: str
+    deepseek_tech_api_key: str
 
     alert_chat_token: str
     state_chat_token: str
@@ -80,7 +81,8 @@ class ConfigKeys:
         config = load_config()
 
         return cls(
-            deepseek_api_key=str(config["deepseek_api_key"]),
+            deepseek_entry_api_key=str(config["deepseek_entry_api_key"]),
+            deepseek_tech_api_key=str(config["deepseek_tech_api_key"]),
             alert_chat_token=str(config["alert_chat_token"]),
             state_chat_token=str(config["state_chat_token"]),
             debug_chat_token=str(config["debug_chat_token"]),

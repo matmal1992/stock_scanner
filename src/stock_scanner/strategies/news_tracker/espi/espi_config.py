@@ -105,7 +105,8 @@ class EspiConfig:
         "restrukturyzacj",
         "zmiana w składzie",
         "board of directors",
-        
+        "gmina",
+        "miasto",
     )
 
     valid_forecasts = {

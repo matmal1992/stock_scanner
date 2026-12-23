@@ -6,43 +6,26 @@ from src.stock_scanner.core.paths import get_assets_dir
 
 class WorkerStatus:
     FIELD_ORDER = {
-        "LLM": [
+        "LLM entry": [
             "Pending",
             "Loop",
             "Last processed",
-            "Last error",
         ],
         "ESPI": [
             "List scraper loop",
             "Entry scraper loop",
-            "List scraper - last error",
-            "Entry scraper - last error",
-            "Entry scraper - last scrape",
-        ],
-        "PAP": [
-            "List scraper loop",
-            "Entry scraper loop",
-            "List scraper - last error",
-            "Entry scraper - last error",
             "Entry scraper - last scrape",
         ],
         "DAX": [
             "List scraper loop",
             "Entry scraper loop",
-            "List scraper - last error",
-            "Entry scraper - last error",
             "Entry scraper - last scrape",
         ],
-        "Techmeme": [
+        "Tech": [
+            "LLM Loop",
             "List scraper loop",
-            "Entry scraper loop",
-            "List scraper - last error",
-            "Entry scraper - last error",
-            "Entry scraper - last scrape",
-        ],
-        "Translator": [
-            "Title loop",
-            "Content Loop",
+            "Pending",
+            "LLM last processed",
         ],
     }
 

@@ -1,6 +1,5 @@
 import logging
 
-from src.stock_scanner.core.summary_maker import create_summary
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
 from src.stock_scanner.strategies.news_tracker.pap.pap_entry_scraper import PapEntryScraper
 from src.stock_scanner.workers.base_worker import BaseWorker
@@ -34,10 +33,8 @@ class PapEntryWorker(BaseWorker):
 
                     entry = entries[0]
                     content = self._session.scrape_content(entry["link"])
-                    summary = create_summary(content, 2)
-                    entry["summary"] = summary
 
-                    self.entry_repo.update_content(entry["id"], content, summary)
+                    self.entry_repo.update_content(entry["id"], content, None)
                     WorkerStatus.update("PAP", "Entry scraper - last scrape")
                     TelegramBot.send_alert(entry)
                 except Exception as exc:

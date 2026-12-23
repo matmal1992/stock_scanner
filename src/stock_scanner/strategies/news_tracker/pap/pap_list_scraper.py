@@ -66,12 +66,13 @@ class PapListScraper(QObject):
 
         return {
             "id": 0,
+            "source_type": "PAP",
+            "ticker": "pap",
             "title": title,
             "link": abs_url,
             "published": published,
-            "source_type": "PAP",
-            "ticker": "pap",
-            "llm": "pending",
+            "company_forecast": "pending",
+            "sector_forecast": "pending",
             "justification": "-",
             "content": None,
             "summary": None,

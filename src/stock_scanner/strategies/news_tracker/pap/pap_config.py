@@ -149,7 +149,7 @@ class PapConfig:
     Zwróć wyłącznie poprawny JSON o strukturze:
 
     {
-    "forecast": "jedna z czterech dozwolonych kategorii",
+    "company_forecast": "jedna z czterech dozwolonych kategorii",
     "justification": "Pierwsze, krótkie zdanie podsumowujące komunikat. Drugie, krótkie zdanie uzasadniające przypisaną kategorię, odnoszące się do kryteriów klasyfikacji."
     }
 
@@ -179,7 +179,7 @@ class PapConfig:
     Zwróć wyłącznie poprawny JSON o strukturze:
 
     {
-    "forecast": "Neutralny",
+    "company_forecast": "Neutralny",
     "justification": "Pierwsze, krótkie zdanie podsumowujące komunikat. Drugie, krótkie zdanie - rozwinięcie podsumowania."
     }
     
