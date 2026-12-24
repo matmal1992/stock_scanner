@@ -23,17 +23,16 @@ class Database:
             CREATE TABLE IF NOT EXISTS entries (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 source_type TEXT,
-                ticker TEXT,
+                company TEXT,
+                sector TEXT,
                 title TEXT,
+                title_pl TEXT,
+                content TEXT,
                 link TEXT UNIQUE,
                 published TEXT,
                 company_forecast TEXT DEFAULT 'pending',
                 sector_forecast TEXT DEFAULT 'pending',
-                justification TEXT DEFAULT '-',
-                content TEXT,
-                summary TEXT,
-                title_pl TEXT,
-                content_pl TEXT
+                justification TEXT DEFAULT '-'
             )
             """)
 

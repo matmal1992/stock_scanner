@@ -42,7 +42,6 @@ def build_payload(text: str, chat_id: str, message_id: str | None = None) -> dic
     payload = {
         "chat_id": chat_id,
         "text": text,
-        "parse_mode": "HTML",
         "link_preview_options": json.dumps({"is_disabled": True}),
     }
 
@@ -301,7 +300,6 @@ class TelegramBot:
         company_forecast = entry["company_forecast"]
         title = entry["title"]
         published = entry["published"]
-        url = entry["link"]
         justification = entry["justification"]
         source_type = entry["source_type"]
 
@@ -317,34 +315,35 @@ class TelegramBot:
         else:
             second_part = f"Invalid source type: {source_type}"
 
-        return f'<a href="{url}">{source_type}</a> | {published}\n{title}\n{second_part}'
+        return f"{source_type} | {published}\n{title}\n{second_part}"
 
     @classmethod
     def _build_tech_alert(cls, entry: NewsEntry) -> str | None:
+        company = entry["company"]
+        sector = entry["sector"]
         company_forecast = entry["company_forecast"]
         sector_forecast = entry["sector_forecast"]
-        title = entry["title"]
+        title_pl = entry["title_pl"]
         published = entry["published"]
-        justification = entry["justification"]
         source_type = entry["source_type"]
 
-        if published is None:
-            return None
+        if source_type != "Tech":
+            return f"{entry['title_pl']}\nInvalid source type: {source_type}"
+
+        company_justification, _, sector_justification = entry["justification"].strip().partition(". ")
+        if company_justification:
+            company_justification += "."
 
         company_forecast_icon = FORECAST_ICONS.get(company_forecast)
         sector_forecast_icon = FORECAST_ICONS.get(sector_forecast)
-        second_part: str
 
-        if source_type in {"Tech"}:
-            second_part = (
-                f"Company: {company_forecast_icon} {company_forecast}\n"
-                f"Sector:  {sector_forecast_icon} {sector_forecast}\n"
-                f"{justification}"
-            )
-        else:
-            second_part = f"Invalid source type: {source_type}"
-
-        return f"{source_type} | {published}\n{title}\n{second_part}"
+        return (
+            f"{source_type} | {published}\n{title_pl}\n"
+            f"Company: {company} {company_forecast_icon} {company_forecast}\n"
+            f"{company_justification}"
+            f"Sector: {sector} {sector_forecast_icon} {sector_forecast}\n"
+            f"{sector_justification}"
+        )
 
     @classmethod
     def send_message(cls, text: str, chat_token: str = Keys.alert_chat_token) -> None:

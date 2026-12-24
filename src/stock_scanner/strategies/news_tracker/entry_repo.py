@@ -10,17 +10,16 @@ logger = logging.getLogger(__name__)
 
 COLUMNS = (
     "source_type",
-    "ticker",
+    "company",
+    "sector",
     "title",
+    "title_pl",
+    "content",
     "link",
     "published",
     "company_forecast",
     "sector_forecast",
     "justification",
-    "content",
-    "summary",
-    "title_pl",
-    "content_pl",
 )
 
 column_list: str = ", ".join(COLUMNS)
@@ -44,17 +43,16 @@ class EntryRepository(QObject):
                     """,
                     (
                         entry["source_type"],
-                        entry["ticker"],
+                        entry["company"],
+                        entry["sector"],
                         entry["title"],
+                        entry["title_pl"],
+                        entry["content"],
                         entry["link"],
                         entry["published"],
                         entry["company_forecast"],
                         entry["sector_forecast"],
                         entry["justification"],
-                        entry["content"],
-                        entry["summary"],
-                        entry["title_pl"],
-                        entry["content_pl"],
                     ),
                 )
                 if cursor.rowcount > 0:
@@ -108,19 +106,23 @@ class EntryRepository(QObject):
             logger.exception("DB ERROR podczas aktualizacji company_forecast dla entry %s", entry_id)
             return False
 
-    def update_tech_forecast(self, entry_id: int, response: LLMResponse) -> bool:
+    def update_tech(self, entry_id: int, response: LLMResponse) -> bool:
         try:
             with self.db.connect() as conn:
                 cur = conn.execute(
                     """
                     UPDATE entries
                     SET 
+                        company = ?,
+                        sector = ?,
                         company_forecast = ?,
                         sector_forecast = ?,
                         justification = ?
                     WHERE id = ?
                     """,
                     (
+                        response["company"],
+                        response["sector"],
                         response["company_forecast"],
                         response["sector_forecast"],
                         response["justification"],
@@ -141,17 +143,16 @@ class EntryRepository(QObject):
         return {
             "id": row[0],
             "source_type": row[1],
-            "ticker": row[2],
-            "title": row[3],
-            "link": row[4],
-            "published": row[5],
-            "company_forecast": row[6],
-            "sector_forecast": row[7],
-            "justification": row[8],
-            "content": row[9],
-            "summary": row[10],
-            "title_pl": row[11],
-            "content_pl": row[12],
+            "company": row[2],
+            "sector": row[3],
+            "title": row[4],
+            "title_pl": row[5],
+            "content": row[6],
+            "link": row[7],
+            "published": row[8],
+            "company_forecast": row[9],
+            "sector_forecast": row[10],
+            "justification": row[11],
         }
 
     def get_stock_pending_number(self) -> int:
@@ -181,17 +182,16 @@ class EntryRepository(QObject):
             )
             return cursor.fetchone()[0]
 
-    def update_content(self, entry_id: int, content: str, summary: str | None) -> bool:
+    def update_content(self, entry_id: int, content: str) -> bool:
         try:
             with self.db.connect() as conn:
                 cur = conn.execute(
                     """
                     UPDATE entries
-                    SET content = ?,
-                        summary = ?
+                    SET content = ?
                     WHERE id = ?
                     """,
-                    (content, summary, entry_id),
+                    (content, entry_id),
                 )
 
             if cur.rowcount > 0:
@@ -232,31 +232,6 @@ class EntryRepository(QObject):
             )
             return False
 
-    def update_content_pl(self, entry_id: int, content_pl: str) -> bool:
-        try:
-            with self.db.connect() as conn:
-                cur = conn.execute(
-                    """
-                    UPDATE entries
-                    SET content_pl = ?
-                    WHERE id = ?
-                    """,
-                    (content_pl, entry_id),
-                )
-
-            if cur.rowcount > 0:
-                self.changed.emit()
-                return True
-
-            return False
-
-        except Exception:
-            logger.exception(
-                "DB ERROR podczas aktualizacji content dla entry %s",
-                entry_id,
-            )
-            return False
-
     def get_entries_without_content(self, source_type: str, limit: int = 10) -> list[NewsEntry]:
         with self.db.connect() as conn:
             rows = conn.execute(
@@ -282,6 +257,7 @@ class EntryRepository(QObject):
                 SELECT id, {column_list}
                 FROM entries
                 WHERE title_pl IS NULL
+                AND source_type IS "Tech"
                 ORDER BY id ASC
                 LIMIT ?
                 """,
@@ -349,6 +325,7 @@ class EntryRepository(QObject):
                 FROM entries
                 WHERE company_forecast = ?
                 AND source_type = ?
+                AND title_pl IS NOT NULL
                 ORDER BY id ASC
                 LIMIT ?
                 """,

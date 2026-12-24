@@ -137,7 +137,8 @@ tech_header_analysing_prompt = """
     Krok 1: ANALIZA SPÓŁKI - brudnopis (pole "company_analysis"):
 
     Ustal na podstawie nagłówka:
-    - Czy komunikat dotyczy konkretnej spółki, czy braku konkretnej spółki?
+    - Czy komunikat dotyczy konkretnej spółki, czy braku konkretnej spółki? Nie weryfikuj, czy spółka jest notowana na giełdzie. Zawsze zakładaj, że spółka jest notowana na giełdzie.
+    - Jeśli udało się ustalić nazwę spółki, wpisz nazwę w pole "company". Jeśli się nie udało - wpisz "unknown".
     - Co dokładnie wydarzyło się według nagłówka?
     - Czy informacja jest potencjalnie pozytywna, negatywna czy neutralna dla tej spółki i jaki jest mechanizm wpływu na kurs?
     - Jeśli komunikat wskazuje na zdarzenie o dużym znaczeniu (kontrakt rządowy/obronny/medyczny, duży klient, przełom technologiczny, przejęcie) — wyraźnie to odnotuj.
@@ -161,7 +162,7 @@ tech_header_analysing_prompt = """
     Krok 3: ANALIZA SEKTORA - brudnopis (pole "sector_analysis"):
 
     Szukaj efektu drugiego rzędu (dostawcy, konkurenci, łańcuch dostaw, całe branże):
-    - Jaki sektor (lub sektory) może zareagować najsilniej w ciągu jednej sesji?
+    - Jaki sektor (lub sektory) może zareagować najsilniej w ciągu jednej sesji? Wpisz nazwę sektora w pole "sector".
     - Czy news działa w przeciwnych kierunkach (np. pozytywnie na spółkę/AI, ale negatywnie na tradycyjny SaaS lub konkurentów)?
     - Przykładowe wzorce powiązań sektorowych:
       * AI łamiące szyfrowanie / cyberataki -> cybersecurity, kryptografia kwantowa (często wzrost/silny wzrost), zagrożone systemy legacy (spadek).

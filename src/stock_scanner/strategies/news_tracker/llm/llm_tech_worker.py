@@ -42,8 +42,10 @@ class LLMTechWorker(BaseWorker):
                         logger.error(f"LLM Tech returned NONE as response for entry id:{entry['id']}")
                         continue
 
-                    self.entry_repo.update_tech_forecast(entry["id"], response)
+                    self.entry_repo.update_tech(entry["id"], response)
 
+                    entry["company"] = response["company"]
+                    entry["sector"] = response["sector"]
                     entry["company_forecast"] = response["company_forecast"]
                     entry["sector_forecast"] = response["sector_forecast"]
                     entry["justification"] = response["justification"]

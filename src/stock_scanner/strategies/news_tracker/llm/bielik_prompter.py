@@ -107,6 +107,8 @@ class BielikPrompter:
         justification = parsed["justification"]
 
         return {
+            "company": "unknown",
+            "sector": "unknown",
             "company_forecast": company_forecast,
             "sector_forecast": "Neutralny",
             "justification": justification,

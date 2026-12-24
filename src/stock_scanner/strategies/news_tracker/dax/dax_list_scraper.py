@@ -86,17 +86,16 @@ class DaxScraper(QObject):
         return {
             "id": 0,
             "source_type": "DAX",
-            "ticker": ticker,
+            "company": ticker,
+            "sector": "unknown",
             "title": title,
+            "title_pl": None,
+            "content": None,
             "link": abs_url,
             "published": published,
             "company_forecast": "pending",
             "sector_forecast": "pending",
             "justification": "-",
-            "content": None,
-            "summary": None,
-            "title_pl": None,
-            "content_pl": None,
         }
 
     def should_skip(self, item: Locator) -> bool:

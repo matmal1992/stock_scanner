@@ -17,13 +17,23 @@ client = OpenAI(api_key=Keys.deepseek_tech_api_key, base_url="https://api.deepse
 tech_response_schema: dict[str, Any] = {
     "type": "object",
     "properties": {
+        "company": {"type": "string"},
         "company_analysis": {"type": "string"},
         "company_forecast": {"type": "string", "enum": list(valid_forecasts_set)},
+        "sector": {"type": "string"},
         "sector_analysis": {"type": "string"},
         "sector_forecast": {"type": "string", "enum": list(valid_forecasts_set)},
         "justification": {"type": "string"},
     },
-    "required": ["company_analysis", "company_forecast", "sector_analysis", "sector_forecast", "justification"],
+    "required": [
+        "company",
+        "company_analysis",
+        "company_forecast",
+        "sector",
+        "sector_analysis",
+        "sector_forecast",
+        "justification",
+    ],
     "additionalProperties": False,
 }
 
@@ -42,19 +52,22 @@ def _parse_llm_tech_response(raw_text: str | None) -> LLMResponse | None:
 
     company_forecast = data.get("company_forecast")
     sector_forecast = data.get("sector_forecast")
-    justification = data.get("justification")
 
     if company_forecast not in valid_forecasts_set or sector_forecast not in valid_forecasts_set:
         logger.warning("LLM zwrócił niepoprawny forecast")
         return None
-    if not isinstance(justification, str) or not justification.strip():
-        return None
 
     return {
+        "company": _as_stripped_str(data.get("company")),
+        "sector": _as_stripped_str(data.get("sector")),
         "company_forecast": cast(Forecast, company_forecast),
         "sector_forecast": cast(Forecast, sector_forecast),
-        "justification": justification.strip(),
+        "justification": _as_stripped_str(data.get("justification")),
     }
+
+
+def _as_stripped_str(value: Any, default: str = "") -> str:
+    return value.strip() if isinstance(value, str) else default
 
 
 def send_tech_prompt(entry_content: str, system_prompt: str) -> LLMResponse | None:
@@ -76,7 +89,7 @@ def send_tech_prompt(entry_content: str, system_prompt: str) -> LLMResponse | No
     )
 
     raw_text = getattr(response, "output_text", None)
-    elapsed_ms = (time.perf_counter() - started_at) * 1000
-    llm_logger.info(f"Tech prompt processing time: {elapsed_ms}")
+    elapsed_s = time.perf_counter() - started_at
+    llm_logger.info(f"Tech prompt processing time: {elapsed_s: .2f} s")
 
     return _parse_llm_tech_response(raw_text)

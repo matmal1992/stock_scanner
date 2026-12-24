@@ -32,7 +32,7 @@ class DaxEntryWorker(BaseWorker):
 
                     entry = entries[0]
                     content = self._session.scrape_content(entry["link"])
-                    self.entry_repo.update_content(entry["id"], content, "no summary")
+                    self.entry_repo.update_content(entry["id"], content)
                     WorkerStatus.update("DAX", "Entry scraper - last scrape")
                 except Exception as exc:
                     self._handle_error("DAX entry scraper loop exception", str(exc))

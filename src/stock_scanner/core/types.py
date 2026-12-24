@@ -4,31 +4,32 @@ Forecast = Literal["Silny wzrost", "Wzrost", "Neutralny", "Spadek", "Silny spade
 valid_forecasts_set: set[str] = set(get_args(Forecast))
 
 FORECAST_ICONS: dict[str, str] = {
-    "Silny wzrost": "🟩",
+    "Silny wzrost": "🟩🟩🟩",
     "Wzrost": "🟩",
     "Neutralny": "⬜",
     "Spadek": "🟥",
-    "Silny spadek": "🟥",
+    "Silny spadek": "🟥🟥🟥",
 }
 
 
 class NewsEntry(TypedDict):
     id: int
     source_type: str
-    ticker: str | None
+    company: str | None
+    sector: str | None
     title: str
+    title_pl: str | None
+    content: str | None
     link: str
     published: str | None
     company_forecast: str
     sector_forecast: str
     justification: str
-    content: str | None
-    summary: str | None
-    title_pl: str | None
-    content_pl: str | None
 
 
 class LLMResponse(TypedDict):
+    company: str
+    sector: str
     company_forecast: Forecast
     sector_forecast: Forecast
     justification: str

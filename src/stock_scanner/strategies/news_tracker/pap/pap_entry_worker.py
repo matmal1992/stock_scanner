@@ -34,7 +34,7 @@ class PapEntryWorker(BaseWorker):
                     entry = entries[0]
                     content = self._session.scrape_content(entry["link"])
 
-                    self.entry_repo.update_content(entry["id"], content, None)
+                    self.entry_repo.update_content(entry["id"], content)
                     WorkerStatus.update("PAP", "Entry scraper - last scrape")
                     TelegramBot.send_alert(entry)
                 except Exception as exc:

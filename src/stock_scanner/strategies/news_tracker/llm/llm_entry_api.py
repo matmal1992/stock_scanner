@@ -51,6 +51,8 @@ def _parse_llm_response(raw_text: str | None) -> LLMResponse | None:
         return None
 
     return {
+        "company": "no data",
+        "sector": "no data",
         "company_forecast": cast(Forecast, company_forecast),
         "sector_forecast": "Neutralny",
         "justification": justification.strip(),
@@ -76,7 +78,7 @@ def send_prompt(entry_content: str, system_prompt: str) -> LLMResponse | None:
     )
 
     raw_text = getattr(response, "output_text", None)
-    elapsed_ms = (time.perf_counter() - started_at) * 1000
-    llm_logger.info(f"Stock prompt processing time: {elapsed_ms}")
+    elapsed_s = time.perf_counter() - started_at
+    llm_logger.info(f"Stock prompt processing time: {elapsed_s: .2f} s")
 
     return _parse_llm_response(raw_text)

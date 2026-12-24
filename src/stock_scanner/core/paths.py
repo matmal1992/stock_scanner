@@ -101,12 +101,17 @@ def configure_logging() -> None:
     llm_handler.setLevel(logging.INFO)
     llm_handler.setFormatter(formatter)
 
-    for logger_name in ("httpx2", "httpx"):
-        llm_logger = logging.getLogger(logger_name)
-        llm_logger.handlers.clear()
-        llm_logger.setLevel(logging.INFO)
-        llm_logger.addHandler(llm_handler)
-        llm_logger.propagate = False
+    llm_logger = logging.getLogger("llm.api")
+    llm_logger.handlers.clear()
+    llm_logger.setLevel(logging.INFO)
+    llm_logger.addHandler(llm_handler)
+    llm_logger.propagate = False
+
+    for http_logger_name in ("httpx2", "httpx", "httpcore"):
+        http_logger = logging.getLogger(http_logger_name)
+        http_logger.handlers.clear()
+        http_logger.setLevel(logging.WARNING)
+        http_logger.propagate = False
 
     logging.getLogger("httpcore").setLevel(logging.WARNING)
 

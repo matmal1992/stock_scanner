@@ -33,7 +33,7 @@ class EspiEntryWorker(BaseWorker):
                     entry = entries[0]
                     content = self._session.scrape_content(entry["link"])
 
-                    self.entry_repo.update_content(entry["id"], content, None)
+                    self.entry_repo.update_content(entry["id"], content)
                     WorkerStatus.update("ESPI", "Entry scraper - last scrape")
 
                 except Exception as exc:

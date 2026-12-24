@@ -87,17 +87,16 @@ class EspiListScraper(QObject):
         return {
             "id": 0,
             "source_type": "ESPI",
-            "ticker": self._extract_ticker(title),
+            "company": self._extract_ticker(title),
+            "sector": "unknown",
             "title": title,
+            "title_pl": title,
+            "content": None,
             "link": abs_url,
             "published": f"{date_str} {hour_str}",
             "company_forecast": "pending",
             "sector_forecast": "pending",
             "justification": "-",
-            "content": None,
-            "summary": None,
-            "title_pl": title,
-            "content_pl": None,
         }
 
     @staticmethod
