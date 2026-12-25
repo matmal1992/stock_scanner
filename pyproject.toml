@@ -32,7 +32,7 @@ exclude = [
     "src/stock_scanner/strategies/news_tracker/llm/testing_news.py",
     "src/stock_scanner/core/quick_tests.py",
     "src/stock_scanner/strategies/news_tracker/llm/prompts.py",
-    "src/NOT USED",
+    "src/NOT_USED",
     ]
 target-version = "py311"
 
@@ -46,7 +46,7 @@ quote-style = "double"
 python_version = 3.11
 ignore_missing_imports = true
 disallow_untyped_defs = true
-exclude = '^(build|dist|\.venv)/'
+exclude = '^(build|dist|\.venv|src/NOT_USED)/'
 
 [tool.setuptools.packages.find]
 include = ["stock_scanner*"]

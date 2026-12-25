@@ -1,18 +1,14 @@
 import logging
-from datetime import datetime
-from pathlib import Path
 
 from playwright.sync_api import Browser, BrowserContext, Page, Playwright, sync_playwright
 
-from src.stock_scanner.core.paths import application_dir, get_root_dir
+from src.stock_scanner.core.paths import get_paths
 
 logger = logging.getLogger(__name__)
 
 
-# Dodać osobny logger dla playwright i zrobić okno w gui tylko dla logów
 class PlaywrightSession:
-    PAGE_LOAD_TIMEOUT = 15_000
-    SCREENSHOTS_DIR = Path(application_dir() / "screens")
+    paths = get_paths()
 
     user_agent = (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -48,7 +44,7 @@ class PlaywrightSession:
 
             if context:
                 self._context = self._playwright.chromium.launch_persistent_context(
-                    user_data_dir=get_root_dir() / "browsers" / "browser_user_data",
+                    user_data_dir=self.paths.root_dir / "browsers" / "browser_user_data",
                     headless=headless,
                     user_agent=self.user_agent,
                     args=self.chrome_args,
@@ -59,7 +55,7 @@ class PlaywrightSession:
 
             self._page = self._context.new_page()
 
-            self._page.goto(url, timeout=self.PAGE_LOAD_TIMEOUT, wait_until="domcontentloaded")
+            self._page.goto(url, timeout=15_000, wait_until="domcontentloaded")
 
             self._page.wait_for_timeout(3_000)
 
@@ -101,31 +97,9 @@ class PlaywrightSession:
             return False
 
         try:
-            self._page.reload(timeout=self.PAGE_LOAD_TIMEOUT, wait_until="domcontentloaded")
+            self._page.reload(timeout=15_000, wait_until="domcontentloaded")
             return True
 
         except Exception as exc:
             logger.error("Refresh nie powiódł się: %s", exc)
             return False
-
-    def screenshot(self, name: str) -> Path | None:
-        if self._page is None:
-            logger.warning("Screenshot pominięty: strona Playwright nie istnieje.")
-            return None
-
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
-
-        self.SCREENSHOTS_DIR.mkdir(parents=True, exist_ok=True)
-
-        path = self.SCREENSHOTS_DIR / f"{timestamp}_{name}.png"
-
-        try:
-            self._page.screenshot(path=str(path), full_page=True)
-
-            logger.info("Screenshot zapisany: %s", path)
-
-            return path
-
-        except Exception:
-            logger.exception("Nie udało się wykonać screenshotu: %s", path)
-            return None

@@ -1,10 +1,12 @@
 from datetime import datetime
 from threading import Lock
 
-from src.stock_scanner.core.paths import get_assets_dir
+from src.stock_scanner.core.paths import get_paths
 
 
 class WorkerStatus:
+    paths = get_paths()
+
     FIELD_ORDER = {
         "LLM entry": [
             "Pending",
@@ -92,7 +94,7 @@ class WorkerStatus:
 
     @classmethod
     def load_init_icon(cls) -> bytes:
-        image_path = get_assets_dir() / "input_icon.png"
+        image_path = cls.paths.assets_dir / "input_icon.png"
 
         try:
             with open(image_path, "rb") as f:

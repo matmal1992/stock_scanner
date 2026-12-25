@@ -1,3 +1,5 @@
+from dataclasses import dataclass
+from pathlib import Path
 from typing import Literal, TypedDict, get_args
 
 Forecast = Literal["Silny wzrost", "Wzrost", "Neutralny", "Spadek", "Silny spadek"]
@@ -33,3 +35,15 @@ class LLMResponse(TypedDict):
     company_forecast: Forecast
     sector_forecast: Forecast
     justification: str
+
+
+@dataclass(frozen=True)
+class Paths:
+    root_dir: Path
+    app_dir: Path
+    internal_dir: Path
+    assets_dir: Path
+    browsers_dir: Path
+    log_dir: Path
+    app_log: Path
+    llm_api_log: Path

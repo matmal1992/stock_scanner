@@ -3,9 +3,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from src.stock_scanner.core.paths import get_root_dir
+from src.stock_scanner.core.paths import get_paths
 
-BASE_DIR = get_root_dir()
+paths = get_paths()
+BASE_DIR = paths.root_dir
 CONFIG_PATH = BASE_DIR / "config" / "config.json"
 
 # https://api.telegram.org/bot<chat_token>/getUpdates

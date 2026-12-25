@@ -15,10 +15,10 @@ class TitleTranslatorWorker(BaseWorker):
     def __init__(self, entry_repo: EntryRepository) -> None:
         self._session: GoogleTranslator = GoogleTranslator()
         self.entry_repo = entry_repo
-        super().__init__(self._session, "Title translator")
+        super().__init__(self._session, "Title tr")
 
     def run(self) -> None:
-        logger.info("Title translator worker started")
+        logger.info("Title tr worker started")
 
         try:
             self._session.start()
@@ -43,7 +43,7 @@ class TitleTranslatorWorker(BaseWorker):
                 self._session.refresh_page()
 
         except Exception as exc:
-            self._handle_error("Title translator worker exception:", str(exc))
+            self._handle_error("Title tr worker exception:", str(exc))
             self._session.refresh_page()
 
         finally:
