@@ -70,10 +70,10 @@
             "problemMatcher": []
         },
         {
-            "label": "Run quick testing",
+            "label": "Run sandbox",
             "type": "shell",
             "command": "python",
-            "args": ["-m", "uv", "run", "python", "-m", "src.stock_scanner.core.quick_tests"],
+            "args": ["-m", "uv", "run", "python", "-m", "src.sandbox"],
             "problemMatcher": []
         },
         {

@@ -22,7 +22,7 @@ class LLMEntryWorker(BaseWorker):
 
         try:
             while not self._stop_event.wait(self.INTERVAL_SECONDS):
-                number_of_pending = self.entry_repo.get_stock_pending_number
+                number_of_pending = self.entry_repo.get_stock_pending_number()
                 WorkerStatus.update("LLM entry", "Loop")
                 WorkerStatus.update("LLM entry", "Pending", str(number_of_pending))
 

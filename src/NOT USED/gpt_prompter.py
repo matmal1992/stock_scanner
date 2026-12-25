@@ -2,7 +2,7 @@ import logging
 
 from playwright.sync_api import BrowserContext, Page, Playwright, sync_playwright
 
-from src.stock_scanner.core.paths import get_browser_dir
+from src.stock_scanner.core.paths import get_root_dir
 
 logger = logging.getLogger(__name__)
 
@@ -28,7 +28,7 @@ class GPTPrompter:
         )
 
         self.context = self.playwright.chromium.launch_persistent_context(
-            user_data_dir=get_browser_dir() / "browser_user_data",
+            user_data_dir=get_root_dir() / "browsers" / "browser_user_data",
             headless=False,
             user_agent=user_agent,
             args=chrome_args,

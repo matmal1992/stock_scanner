@@ -14,14 +14,6 @@ def get_root_dir() -> Path:
         return Path(__file__).resolve().parent.parent.parent.parent
 
 
-def get_data_dir() -> Path:
-    return get_root_dir() / "data"
-
-
-def get_browser_dir() -> Path:
-    return get_root_dir() / "browsers"
-
-
 def get_assets_dir() -> Path:
     if getattr(sys, "frozen", False):
         return application_dir() / "_internal" / "assets"
@@ -52,22 +44,19 @@ def configure_environment() -> None:
     # Playwright
     os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(browsers_path)
 
-    logging.info(f"Playwright configured. Path: {browsers_path}")
-
-    print_paths()
-
-
-def get_log_file_dir() -> Path:
     if getattr(sys, "frozen", False):
-        base_dir = Path(sys.executable).parent
-    else:
-        base_dir = Path(sys.argv[0]).resolve().parent
-    return base_dir
+        configure_logging()
+
+        logging.info(f"Playwright configured. Path: {browsers_path}")
+        logging.info(f"get_root_dir: {get_root_dir()}")
+        logging.info(f"get_assets_dir: {get_assets_dir()}")
+        logging.info(f"application_dir: {application_dir()}")
+        logging.info(f"internal_dir: {internal_dir()}")
 
 
 def configure_logging() -> None:
-    log_file = get_log_file_dir() / "stock_scanner.log"
-    llm_log_file = get_log_file_dir() / "llm_api_logs.log"
+    log_file = application_dir() / "stock_scanner.log"
+    llm_log_file = application_dir() / "llm_api_logs.log"
     log_file.parent.mkdir(parents=True, exist_ok=True)
 
     log_format = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
@@ -102,23 +91,3 @@ def configure_logging() -> None:
 
     logging.info(f"Logging initialized. Log file: {log_file}")
     logging.info(f"LLM API log file: {llm_log_file}")
-
-
-def print_paths() -> None:
-    print(f"get_root_dir: {get_root_dir()}")
-    print(f"get_assets_dir: {get_assets_dir()}")
-    print(f"application_dir: {application_dir()}")
-    print(f"get_log_file_path: {get_log_file_dir()}")
-    print(f"internal_dir: {internal_dir()}")
-    print(f"get_data_dir: {get_data_dir()}")
-    print(f"get_browser_dir: {get_browser_dir()}")
-    # print(f"watchdog_dir: {internal_dir()}")
-
-    logger.info(f"get_root_dir: {get_root_dir()}")
-    logger.info(f"get_assets_dir: {get_assets_dir()}")
-    logger.info(f"application_dir: {application_dir()}")
-    logger.info(f"get_log_file_path: {get_log_file_dir()}")
-    logger.info(f"internal_dir: {internal_dir()}")
-    logger.info(f"get_data_dir: {get_data_dir()}")
-    logger.info(f"get_browser_dir: {get_browser_dir()}")
-    # logger.info(f"watchdog_dir: {internal_dir()}")

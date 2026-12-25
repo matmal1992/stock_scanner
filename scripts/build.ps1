@@ -72,7 +72,7 @@ python -m uv run pyinstaller `
     --paths "$projectRoot/src" `
     --distpath $buildPath/dist `
     --workpath $buildPath/work `
-    --specpath b$buildPath/spec `
+    --specpath $buildPath/spec `
     src/watchdog.py
 
 if ($LASTEXITCODE -ne 0) {

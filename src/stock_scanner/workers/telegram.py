@@ -8,7 +8,7 @@ from datetime import datetime
 from PySide6.QtCore import QThread
 
 from config.app_config import ConfigKeys
-from src.stock_scanner.core.paths import get_log_file_dir
+from src.stock_scanner.core.paths import application_dir
 from src.stock_scanner.core.types import FORECAST_ICONS
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository, NewsEntry
 from src.stock_scanner.strategies.news_tracker.espi.espi_config import has_exeptions
@@ -73,7 +73,7 @@ class TelegramCommandWorker(QThread):
         boundary = "----TelegramBoundaryLog"
         headers = {"Content-Type": f"multipart/form-data; boundary={boundary}"}
 
-        log_file_path = get_log_file_dir() / "stock_scanner.log"
+        log_file_path = application_dir() / "stock_scanner.log"
 
         with open(log_file_path, "rb") as log_file:
             file_bytes = log_file.read()

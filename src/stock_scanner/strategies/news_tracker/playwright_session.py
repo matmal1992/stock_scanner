@@ -4,7 +4,7 @@ from pathlib import Path
 
 from playwright.sync_api import Browser, BrowserContext, Page, Playwright, sync_playwright
 
-from src.stock_scanner.core.paths import application_dir, get_browser_dir
+from src.stock_scanner.core.paths import application_dir, get_root_dir
 
 logger = logging.getLogger(__name__)
 
@@ -48,7 +48,7 @@ class PlaywrightSession:
 
             if context:
                 self._context = self._playwright.chromium.launch_persistent_context(
-                    user_data_dir=get_browser_dir() / "browser_user_data",
+                    user_data_dir=get_root_dir() / "browsers" / "browser_user_data",
                     headless=headless,
                     user_agent=self.user_agent,
                     args=self.chrome_args,
