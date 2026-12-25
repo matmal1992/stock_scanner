@@ -117,6 +117,7 @@ class EspiConfig:
         "Silny wzrost",
     }
 
+
 def has_keywords(title: str, keywords: tuple[str, ...]) -> bool:
     title_lower = title.casefold()
 

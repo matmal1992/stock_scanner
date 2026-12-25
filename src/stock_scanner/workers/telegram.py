@@ -287,7 +287,7 @@ class TelegramBot:
             return
 
         is_alert = (
-            entry["company_forecast"] in {"Silny wzrost", "Wzrost"}
+            entry["company_forecast"] in {"Silny wzrost", "Silny spadek"}
             or entry["sector_forecast"] in {"Silny wzrost", "Silny spadek"}
             or has_exeptions(entry["title"])
         )
@@ -340,7 +340,7 @@ class TelegramBot:
         return (
             f"{source_type} | {published}\n{title_pl}\n"
             f"Company: {company} {company_forecast_icon} {company_forecast}\n"
-            f"{company_justification}"
+            f"{company_justification}\n"
             f"Sector: {sector} {sector_forecast_icon} {sector_forecast}\n"
             f"{sector_justification}"
         )

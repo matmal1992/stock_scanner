@@ -8,31 +8,14 @@ authors = [
 requires-python = ">=3.11,<3.14"
 
 dependencies = [
-    "pandas",
-    "numpy",
-    "yfinance",  
-    "tqdm",
-    "pyarrow",
-    "matplotlib",
     "pyinstaller",
     "PySide6",
-    "feedparser",
-    "google-genai",
-    "cloudscraper",
-    "beautifulsoup4",
-    "pyautogui",
-    "pyperclip",
-    "pytesseract",
-    "deptry",
-    "mss",
-    "opencv-python",
     "playwright",
     "mypy",
     "types-requests",
-    "minidump",
     "chromium",
-    "sumy",
     "openai",
+    "tzdata",
 ]
 
 [project.optional-dependencies]
@@ -46,14 +29,10 @@ dev = [
 [tool.ruff]
 line-length = 120
 exclude = [
-    "src/stock_scanner/strategies/news_tracker/espi/espi_config.py",
-    "src/stock_scanner/strategies/news_tracker/dax/dax_config.py",
     "src/stock_scanner/strategies/news_tracker/llm/testing_news.py",
-    "src/stock_scanner/strategies/news_tracker/tech/tech_config.py",
-    "src/stock_scanner/strategies/news_tracker/pap/pap_config.py",
-    "src/stock_scanner/core/summary_maker.py",
     "src/stock_scanner/core/quick_tests.py",
     "src/stock_scanner/strategies/news_tracker/llm/prompts.py",
+    "src/NOT USED",
     ]
 target-version = "py311"
 

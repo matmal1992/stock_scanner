@@ -1,10 +1,11 @@
+import logging
+
 from sumy.nlp.tokenizers import Tokenizer
 from sumy.parsers.plaintext import PlaintextParser
 from sumy.summarizers.lex_rank import LexRankSummarizer
 
-import logging
-
 logger = logging.getLogger(__name__)
+
 
 def create_summary(text: str, sentences: int = 2) -> str:
     try:
@@ -15,7 +16,7 @@ def create_summary(text: str, sentences: int = 2) -> str:
         if text == "invalid":
             logger.warning("Nie można utworzyć streszczenia: tekst jest invalid.")
             return "invalid"
-            
+
         if sentences <= 0:
             logger.warning("Liczba zdań: %s. Wartość musi być większa od zera.", sentences)
             return "invalid"
@@ -29,7 +30,7 @@ def create_summary(text: str, sentences: int = 2) -> str:
         summary = " ".join(str(sentence) for sentence in result)
 
         return summary
-    
+
     except LookupError:
         logger.exception("Nie znaleziono wymaganego zasobu NLTK podczas tworzenia streszczenia.")
         raise

@@ -2,23 +2,23 @@ import logging
 
 from PySide6.QtWidgets import QVBoxLayout, QWidget
 
+# from src.stock_scanner.strategies.news_tracker.tracked_ticker_repo import TrackedTickerRepository
+# from src.stock_scanner.strategies.news_tracker.tracked_tickers_list import TrackedTickersList
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
 from src.stock_scanner.strategies.news_tracker.feed_list import NewsFeedList
-from src.stock_scanner.strategies.news_tracker.tracked_ticker_repo import TrackedTickerRepository
-from src.stock_scanner.strategies.news_tracker.tracked_tickers_list import TrackedTickersList
 from src.stock_scanner.ui.gui_elements.Labels import StatusLabel
 
 logger = logging.getLogger(__name__)
 
 
 class NewsTrackerWindow(QWidget):
-    def __init__(self, entry_repo: EntryRepository, tracked_repo: TrackedTickerRepository) -> None:
+    def __init__(self, entry_repo: EntryRepository) -> None:
         super().__init__()
         self.entry_repo = entry_repo
 
         self.notifications = StatusLabel(text="No notifications")
-        self.tracked_tickers = TrackedTickersList(tracked_repo)
-        self.news_feed = NewsFeedList(entry_repo, tracked_repo)
+        # self.tracked_tickers = TrackedTickersList(tracked_repo)
+        self.news_feed = NewsFeedList(entry_repo)
 
         self.setup_window_layout()
 
@@ -26,6 +26,6 @@ class NewsTrackerWindow(QWidget):
         self.status_label = StatusLabel(text="Status: standby")
 
         self.content_layout = QVBoxLayout(self)
-        self.content_layout.addWidget(self.tracked_tickers)
+        # self.content_layout.addWidget(self.tracked_tickers)
         self.content_layout.addWidget(self.news_feed, stretch=1)
         self.content_layout.addWidget(self.notifications)

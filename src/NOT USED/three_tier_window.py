@@ -9,7 +9,6 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-
 from src.stock_scanner.strategies.three_tier_scanner.three_tier_worker import ThreeTierWorker
 
 

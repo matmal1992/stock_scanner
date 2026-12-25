@@ -11,7 +11,6 @@ from PySide6.QtWidgets import (
 )
 
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository, NewsEntry
-from src.stock_scanner.strategies.news_tracker.tracked_ticker_repo import TrackedTickerRepository
 
 logger = logging.getLogger(__name__)
 
@@ -24,7 +23,7 @@ class NewsFeedList(QWidget):
     selection_changed = Signal(int)
     notify = Signal(str, str)
 
-    def __init__(self, entry_repo: EntryRepository, tracked_repo: TrackedTickerRepository) -> None:
+    def __init__(self, entry_repo: EntryRepository) -> None:
         super().__init__()
         self.entry_repo = entry_repo
         self.entry_repo.changed.connect(self._update_list)

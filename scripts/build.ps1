@@ -16,7 +16,6 @@ $ErrorActionPreference = "Stop"
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $browserPath = Join-Path $projectRoot "browsers"
-$resourcesPath = Join-Path $projectRoot "resources"
 $assetsPath = Join-Path $projectRoot "assets"
 
 # Ustawienia zależne od trybu
@@ -52,7 +51,6 @@ python -m uv run pyinstaller `
     @debugArgs `
     --name stock_scanner `
     --add-data "$browserPath;browsers" `
-    --add-data "$resourcesPath;resources" `
     --add-data "$assetsPath;assets" `
     --distpath $buildPath/dist `
     --workpath $buildPath/work `

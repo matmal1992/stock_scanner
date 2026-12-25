@@ -7,7 +7,6 @@ from PySide6.QtCore import QObject
 
 from src.stock_scanner.strategies.news_tracker.entry_repo import NewsEntry
 from src.stock_scanner.strategies.news_tracker.playwright_session import PlaywrightSession
-from src.stock_scanner.strategies.news_tracker.tech.tech_config import skip_entry
 
 logger = logging.getLogger(__name__)
 
@@ -57,7 +56,7 @@ class TechMemeScraper(QObject):
             return None
 
         title = link_locator.inner_text().strip()
-        if not title or skip_entry(title):
+        if not title:
             return None
 
         time_text = item.locator("td").first.inner_text().strip()

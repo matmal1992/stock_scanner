@@ -10,27 +10,29 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+# from src.stock_scanner.strategies.news_tracker.tracked_ticker_repo import TrackedTickerRepository
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
-from src.stock_scanner.strategies.news_tracker.tracked_ticker_repo import TrackedTickerRepository
-from src.stock_scanner.ui.windows.chart_window import ChartWindow
+
+# from src.stock_scanner.ui.windows.chart_window import ChartWindow
 from src.stock_scanner.ui.windows.news_tracker_window import NewsTrackerWindow
-from src.stock_scanner.ui.windows.speculation_window import SpeculationWindow
-from src.stock_scanner.ui.windows.three_tier_window import ThreeTierWindow
-from src.stock_scanner.ui.windows.wall_strategy_window import WallStrategyWindow
+
+# from src.stock_scanner.ui.windows.speculation_window import SpeculationWindow
+# from src.stock_scanner.ui.windows.three_tier_window import ThreeTierWindow
+# from src.stock_scanner.ui.windows.wall_strategy_window import WallStrategyWindow
 
 
 class MainWindow(QMainWindow):
-    def __init__(self, entry_repo: EntryRepository, tracked_repo: TrackedTickerRepository) -> None:
+    def __init__(self, entry_repo: EntryRepository) -> None:
         super().__init__()
 
         self.setWindowTitle("Stock Scanner")
         self.resize(1200, 800)
 
-        self.chart_window = ChartWindow()
-        self.three_tier_window = ThreeTierWindow()
-        self.wall_window = WallStrategyWindow()
-        self.speculation_window = SpeculationWindow()
-        self.news_tracker_window = NewsTrackerWindow(entry_repo, tracked_repo)
+        # self.chart_window = ChartWindow()
+        # self.three_tier_window = ThreeTierWindow()
+        # self.wall_window = WallStrategyWindow()
+        # self.speculation_window = SpeculationWindow()
+        self.news_tracker_window = NewsTrackerWindow(entry_repo)
         self.current_window: Optional[QWidget] = None
 
         central = QWidget()
@@ -39,47 +41,47 @@ class MainWindow(QMainWindow):
         title = QLabel("Strategies")
         title.setStyleSheet("font-size: 16px; font-weight: bold;")
 
-        self.show_chart_btn = QPushButton("Show chart")
-        self.show_chart_btn.clicked.connect(lambda: self.switch_window(self.chart_window, self.show_chart_btn))
-        self.show_chart_btn.setCheckable(True)
+        # self.show_chart_btn = QPushButton("Show chart")
+        # self.show_chart_btn.clicked.connect(lambda: self.switch_window(self.chart_window, self.show_chart_btn))
+        # self.show_chart_btn.setCheckable(True)
 
-        self.the_wall = QPushButton("The wall strategy")
-        self.the_wall.clicked.connect(lambda: self.switch_window(self.wall_window, self.the_wall))
-        self.the_wall.setCheckable(True)
+        # self.the_wall = QPushButton("The wall strategy")
+        # self.the_wall.clicked.connect(lambda: self.switch_window(self.wall_window, self.the_wall))
+        # self.the_wall.setCheckable(True)
 
-        self.three_tier = QPushButton("Three-tier strategy")
-        self.three_tier.clicked.connect(lambda: self.switch_window(self.three_tier_window, self.three_tier))
-        self.three_tier.setCheckable(True)
+        # self.three_tier = QPushButton("Three-tier strategy")
+        # self.three_tier.clicked.connect(lambda: self.switch_window(self.three_tier_window, self.three_tier))
+        # self.three_tier.setCheckable(True)
 
-        self.speculation = QPushButton("Speculation bubble")
-        self.speculation.clicked.connect(lambda: self.switch_window(self.speculation_window, self.speculation))
-        self.speculation.setCheckable(True)
+        # self.speculation = QPushButton("Speculation bubble")
+        # self.speculation.clicked.connect(lambda: self.switch_window(self.speculation_window, self.speculation))
+        # self.speculation.setCheckable(True)
 
         self.news_tracker = QPushButton("News tracker")
         self.news_tracker.clicked.connect(lambda: self.switch_window(self.news_tracker_window, self.news_tracker))
         self.news_tracker.setCheckable(True)
 
-        self.settings_btn = QPushButton("Settings")
-        self.settings_btn.setCheckable(True)
+        # self.settings_btn = QPushButton("Settings")
+        # self.settings_btn.setCheckable(True)
 
         self.button_group = QButtonGroup(self)
         self.button_group.setExclusive(True)
-        self.button_group.addButton(self.show_chart_btn)
-        self.button_group.addButton(self.the_wall)
-        self.button_group.addButton(self.three_tier)
-        self.button_group.addButton(self.speculation)
+        # self.button_group.addButton(self.show_chart_btn)
+        # self.button_group.addButton(self.the_wall)
+        # self.button_group.addButton(self.three_tier)
+        # self.button_group.addButton(self.speculation)
         self.button_group.addButton(self.news_tracker)
-        self.button_group.addButton(self.settings_btn)
+        # self.button_group.addButton(self.settings_btn)
 
         sidebar = QVBoxLayout()
         sidebar.addWidget(title)
-        sidebar.addWidget(self.show_chart_btn)
-        sidebar.addWidget(self.the_wall)
-        sidebar.addWidget(self.three_tier)
-        sidebar.addWidget(self.speculation)
+        # sidebar.addWidget(self.show_chart_btn)
+        # sidebar.addWidget(self.the_wall)
+        # sidebar.addWidget(self.three_tier)
+        # sidebar.addWidget(self.speculation)
         sidebar.addWidget(self.news_tracker)
         sidebar.addStretch()
-        sidebar.addWidget(self.settings_btn)
+        # sidebar.addWidget(self.settings_btn)
 
         self.sidebar_widget = QWidget()
         self.sidebar_widget.setLayout(sidebar)

@@ -7,10 +7,10 @@ import mss
 import numpy as np
 import pyautogui
 import pyperclip
-
 from src.stock_scanner.core.debug_screen import take_screenshot
-from src.stock_scanner.core.paths import configure_environment, get_assets_dir
 from src.stock_scanner.core.utils import get_actual_time
+
+from src.stock_scanner.core.paths import configure_environment, get_assets_dir
 
 logger = logging.getLogger(__name__)
 

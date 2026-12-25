@@ -3,7 +3,6 @@ from contextlib import redirect_stderr, redirect_stdout
 from typing import TextIO, cast
 
 from PySide6.QtCore import QObject, Signal
-
 from src.stock_scanner.core.utils import EmittingStream
 from src.stock_scanner.strategies.three_tier_scanner.three_tier_scanner import run_3t_strategy
 
