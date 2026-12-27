@@ -61,7 +61,6 @@ class GoogleTranslator:
 
     def _handle_error(self, message: str, full_log: str) -> None:
         screenshot = self.session.page.screenshot(full_page=True)
-        WorkerStatus.update("TR", "Last error")
         WorkerStatus.update_error_status(message, full_log, screenshot)
         logger.error(message + "\n" + full_log)
         self.refresh_page()

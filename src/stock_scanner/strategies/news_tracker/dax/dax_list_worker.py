@@ -3,7 +3,7 @@ import logging
 from src.stock_scanner.strategies.news_tracker.dax.dax_list_scraper import DaxScraper
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
 from src.stock_scanner.workers.base_worker import BaseWorker
-from src.stock_scanner.workers.worker_status import WorkerStatus
+from src.stock_scanner.workers.worker_status import DaxFields, WorkerGroups, WorkerStatus
 
 logger = logging.getLogger(__name__)
 
@@ -25,7 +25,7 @@ class DAXListWorker(BaseWorker):
 
             while not self._stop_event.wait(self.INTERVAL_SECONDS):
                 try:
-                    WorkerStatus.update("DAX", "List scraper loop")
+                    WorkerStatus.update(WorkerGroups.dax, DaxFields.list_scraper)
                     self._scrape_and_save()
                     self._session.refresh_page()
                 except Exception as exc:
@@ -50,7 +50,6 @@ class DAXListWorker(BaseWorker):
 
     def _handle_error(self, message: str, full_log: str) -> None:
         screenshot = self._session.session.page.screenshot(full_page=True)
-        WorkerStatus.update("DAX", "List scraper - last error")
         WorkerStatus.update_error_status(message, full_log, screenshot)
         logger.error(message + "\n" + full_log)
         self._session.refresh_page()

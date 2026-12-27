@@ -1,34 +1,53 @@
+from dataclasses import dataclass
 from datetime import datetime
+from enum import StrEnum
 from threading import Lock
 
 from src.stock_scanner.core.paths import get_paths
 
 
+class StockFields(StrEnum):
+    llm_loop = "LLM loop"
+    pending = "Pending"
+    last_processed = "Last processed"
+
+
+class EspiFields(StrEnum):
+    list_scraper = "List scraper"
+    entry_scraper = "Entry scraper"
+    entry_last_scrape = "Last content scrape"
+
+
+class DaxFields(StrEnum):
+    list_scraper = "List scraper"
+    entry_scraper = "Entry scraper"
+    last_entry_scrape = "Last content scrape"
+
+
+class HeadlineFields(StrEnum):
+    tech_list_scraper = "Tech list scraper"
+    translator = "Title tr"
+    llm_loop = "LLM"
+    pending = "Pending"
+    last_processed = "Last processed"
+
+
+@dataclass(frozen=True)
+class WorkerGroups:
+    stock: str = "Stock"
+    espi: str = "ESPI"
+    dax: str = "DAX"
+    headlines: str = "Headlines"
+
+
 class WorkerStatus:
     paths = get_paths()
 
-    FIELD_ORDER = {
-        "LLM entry": [
-            "Pending",
-            "Loop",
-            "Last processed",
-        ],
-        "ESPI": [
-            "List scraper loop",
-            "Entry scraper loop",
-            "Entry scraper - last scrape",
-        ],
-        "DAX": [
-            "List scraper loop",
-            "Entry scraper loop",
-            "Entry scraper - last scrape",
-        ],
-        "Tech": [
-            "LLM Loop",
-            "List scraper loop",
-            "Pending",
-            "LLM last processed",
-        ],
+    FIELD_ORDER: dict[str, list[str]] = {
+        WorkerGroups.stock: list(StockFields),
+        WorkerGroups.espi: list(EspiFields),
+        WorkerGroups.dax: list(DaxFields),
+        WorkerGroups.headlines: list(HeadlineFields),
     }
 
     _statuses: dict[str, dict[str, str]] = {}
@@ -68,9 +87,9 @@ class WorkerStatus:
             return {group: fields.copy() for group, fields in cls._statuses.items()}
 
     @classmethod
-    def format_message(cls, last_update: str) -> str:
+    def format_message(cls) -> str:
         statuses = cls.snapshot()
-        sections = [f"Stock Scanner\nLast update: {last_update}"]
+        sections = []
 
         for group, field_order in cls.FIELD_ORDER.items():
             fields = statuses.get(group, {})

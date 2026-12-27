@@ -3,7 +3,6 @@ import logging
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime
 
 from PySide6.QtCore import QThread
 
@@ -230,8 +229,7 @@ class TelegramStateWorker(QThread):
     def run(self) -> None:
         while self._running:
             try:
-                last_update = datetime.now().strftime("%H:%M:%S")
-                app_status_text = WorkerStatus.format_message(last_update)
+                app_status_text = WorkerStatus.format_message()
                 error_text_title = WorkerStatus._error_title
                 error_screen = WorkerStatus._error_screen
                 full_error_log = WorkerStatus._full_error_log

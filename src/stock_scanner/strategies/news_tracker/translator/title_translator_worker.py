@@ -4,7 +4,7 @@ from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
 from src.stock_scanner.strategies.news_tracker.translator.google_translator import GoogleTranslator
 from src.stock_scanner.workers.base_worker import BaseWorker
 from src.stock_scanner.workers.telegram import TelegramBot
-from src.stock_scanner.workers.worker_status import WorkerStatus
+from src.stock_scanner.workers.worker_status import HeadlineFields, WorkerGroups, WorkerStatus
 
 logger = logging.getLogger(__name__)
 
@@ -24,7 +24,7 @@ class TitleTranslatorWorker(BaseWorker):
             self._session.start()
 
             while not self._stop_event.wait(self.INTERVAL_SECONDS):
-                WorkerStatus.update("Translator", "Title loop")
+                WorkerStatus.update(WorkerGroups.headlines, HeadlineFields.translator)
 
                 pending = self.entry_repo.get_titles_to_translate(limit=1)
 

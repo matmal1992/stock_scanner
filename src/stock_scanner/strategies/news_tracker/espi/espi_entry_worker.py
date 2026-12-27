@@ -3,7 +3,7 @@ import logging
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
 from src.stock_scanner.strategies.news_tracker.espi.espi_entry_scraper import EspiEntryScraper
 from src.stock_scanner.workers.base_worker import BaseWorker
-from src.stock_scanner.workers.worker_status import WorkerStatus
+from src.stock_scanner.workers.worker_status import EspiFields, WorkerGroups, WorkerStatus
 
 logger = logging.getLogger(__name__)
 
@@ -14,6 +14,7 @@ class EspiEntryWorker(BaseWorker):
     def __init__(self, entry_repo: EntryRepository) -> None:
         self._session: EspiEntryScraper = EspiEntryScraper()
         self.entry_repo = entry_repo
+
         super().__init__(self._session, "ESPI entry scraper")
 
     def run(self) -> None:
@@ -24,7 +25,7 @@ class EspiEntryWorker(BaseWorker):
 
             while not self._stop_event.wait(self.INTERVAL_SECONDS):
                 try:
-                    WorkerStatus.update("ESPI", "Entry scraper loop")
+                    WorkerStatus.update(WorkerGroups.espi, EspiFields.entry_scraper)
                     entries = self.entry_repo.get_entries_without_content("ESPI", limit=1)
 
                     if not entries:
@@ -34,7 +35,7 @@ class EspiEntryWorker(BaseWorker):
                     content = self._session.scrape_content(entry["link"])
 
                     self.entry_repo.update_content(entry["id"], content)
-                    WorkerStatus.update("ESPI", "Entry scraper - last scrape")
+                    WorkerStatus.update(WorkerGroups.espi, EspiFields.entry_last_scrape)
 
                 except Exception as exc:
                     self._handle_error("ESPI entry scraper loop exception", str(exc))
@@ -49,7 +50,6 @@ class EspiEntryWorker(BaseWorker):
     def _handle_error(self, message: str, full_log: str) -> None:
         try:
             screenshot = self._session.session.page.screenshot(full_page=True)
-            WorkerStatus.update("ESPI", "Entry scraper - last error")
             WorkerStatus.update_error_status(message, full_log, screenshot)
             logger.error(message + "\n" + full_log)
             self._session.refresh()

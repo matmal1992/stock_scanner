@@ -5,7 +5,7 @@ from src.stock_scanner.strategies.news_tracker.llm.llm_tech_api import send_tech
 from src.stock_scanner.strategies.news_tracker.llm.prompts import tech_header_analysing_prompt
 from src.stock_scanner.workers.base_worker import BaseWorker
 from src.stock_scanner.workers.telegram import TelegramBot
-from src.stock_scanner.workers.worker_status import WorkerStatus
+from src.stock_scanner.workers.worker_status import HeadlineFields, WorkerGroups, WorkerStatus
 
 logger = logging.getLogger(__name__)
 
@@ -23,8 +23,8 @@ class LLMTechWorker(BaseWorker):
         try:
             while not self._stop_event.wait(self.INTERVAL_SECONDS):
                 number_of_pending = self.entry_repo.get_tech_pending_number()
-                WorkerStatus.update("Tech", "LLM Loop")
-                WorkerStatus.update("Tech", "Pending", str(number_of_pending))
+                WorkerStatus.update(WorkerGroups.headlines, HeadlineFields.llm_loop)
+                WorkerStatus.update(WorkerGroups.headlines, HeadlineFields.pending, str(number_of_pending))
 
                 try:
                     pending = self.entry_repo.get_tech_pending(limit=1)
@@ -51,7 +51,7 @@ class LLMTechWorker(BaseWorker):
                     entry["justification"] = response["justification"]
 
                     TelegramBot.send_alert(entry)
-                    WorkerStatus.update("Tech", "LLM last processed")
+                    WorkerStatus.update(WorkerGroups.headlines, HeadlineFields.last_processed)
 
                 except Exception as exc:
                     logger.exception("LLM Tech prompter exception: %s", exc)

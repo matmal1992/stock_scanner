@@ -3,7 +3,7 @@ import logging
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
 from src.stock_scanner.strategies.news_tracker.tech.techmeme_scraper import TechMemeScraper
 from src.stock_scanner.workers.base_worker import BaseWorker
-from src.stock_scanner.workers.worker_status import WorkerStatus
+from src.stock_scanner.workers.worker_status import HeadlineFields, WorkerGroups, WorkerStatus
 
 logger = logging.getLogger(__name__)
 
@@ -14,7 +14,7 @@ class TechmemeListWorker(BaseWorker):
     def __init__(self, entry_repo: EntryRepository) -> None:
         self._session: TechMemeScraper = TechMemeScraper()
         self.entry_repo = entry_repo
-        super().__init__(self._session, "Tech")
+        super().__init__(self._session, "Tech list")
 
     def run(self) -> None:
         logger.info("Tech worker started")
@@ -25,7 +25,7 @@ class TechmemeListWorker(BaseWorker):
 
             while not self._stop_event.wait(self.INTERVAL_SECONDS):
                 try:
-                    WorkerStatus.update("Tech", "List scraper loop")
+                    WorkerStatus.update(WorkerGroups.headlines, HeadlineFields.tech_list_scraper)
                     self._scrape_and_save()
                     self._session.refresh_page()
                 except Exception as exc:
@@ -51,7 +51,6 @@ class TechmemeListWorker(BaseWorker):
 
     def _handle_error(self, message: str, full_log: str) -> None:
         screenshot = self._session.session.page.screenshot(full_page=True)
-        WorkerStatus.update("Tech", "List scraper - last error")
         WorkerStatus.update_error_status(message, full_log, screenshot)
         logger.error(message + "\n" + full_log)
         self._session.refresh_page()
