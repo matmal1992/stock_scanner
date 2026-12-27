@@ -26,7 +26,7 @@ class DaxFields(StrEnum):
 
 class HeadlineFields(StrEnum):
     tech_list_scraper = "Tech list scraper"
-    translator = "Title tr"
+    translator = "Translator"
     llm_loop = "LLM"
     pending = "Pending"
     last_processed = "Last processed"
