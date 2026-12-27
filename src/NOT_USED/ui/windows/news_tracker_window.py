@@ -4,9 +4,9 @@ from PySide6.QtWidgets import QVBoxLayout, QWidget
 
 # from src.stock_scanner.strategies.news_tracker.tracked_ticker_repo import TrackedTickerRepository
 # from src.stock_scanner.strategies.news_tracker.tracked_tickers_list import TrackedTickersList
-from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
-from src.stock_scanner.strategies.news_tracker.feed_list import NewsFeedList
-from src.stock_scanner.ui.gui_elements.Labels import StatusLabel
+from src.stock_scanner.news_tracker.entry_repo import EntryRepository
+from src.NOT_USED.feed_list import NewsFeedList
+from src.NOT_USED.ui.gui_elements.Labels import StatusLabel
 
 logger = logging.getLogger(__name__)
 

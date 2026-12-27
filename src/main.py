@@ -3,15 +3,13 @@ import traceback
 from types import TracebackType
 from typing import Type
 
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QAction, QIcon
-from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
+from PySide6.QtGui import QAction
+from PySide6.QtWidgets import QApplication, QMenu, QStyle, QSystemTrayIcon
 
 from src.stock_scanner.core.database import Database
-from src.stock_scanner.core.paths import configure_environment, get_paths
-from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
-from src.stock_scanner.ui.windows.main_window import MainWindow
-from src.stock_scanner.workers.telegram import TelegramBot
+from src.stock_scanner.core.paths import configure_environment
+from src.stock_scanner.news_tracker.entry_repo import EntryRepository
+from src.stock_scanner.news_tracker.telegram import TelegramBot
 from src.stock_scanner.workers.worker_manager import ServiceManager
 
 NORMAL_EXIT_CODE = 42
@@ -36,7 +34,6 @@ def handle_exception(
 
 def main() -> None:
     configure_environment()
-    paths = get_paths()
 
     app = QApplication(sys.argv)
     app.setQuitOnLastWindowClosed(False)
@@ -45,35 +42,18 @@ def main() -> None:
     db.init_db()
 
     entry_repo = EntryRepository(db)
-    # tracked_repo = TrackedTickerRepository(db)
 
     sys.excepthook = handle_exception
 
-    window = MainWindow(entry_repo)
-    window.setWindowFlag(Qt.WindowType.Tool, True)
-
     tray_icon = QSystemTrayIcon()
-    tray_icon.setIcon(QIcon(f"{paths.assets_dir}/icon.ico"))
+    icon = app.style().standardIcon(QStyle.StandardPixmap.SP_ComputerIcon)
+    tray_icon.setIcon(icon)
     tray_icon.setToolTip("Stock Scanner")
-    tray_menu = QMenu()
-    show_action = QAction("Pokaż", tray_menu)
-    hide_action = QAction("Ukryj", tray_menu)
-    quit_action = QAction("Zamknij", tray_menu)
 
-    tray_menu.addAction(show_action)
-    tray_menu.addAction(hide_action)
-    tray_menu.addSeparator()
+    tray_menu = QMenu()
+    quit_action = QAction("Zamknij", tray_menu)
     tray_menu.addAction(quit_action)
     tray_icon.setContextMenu(tray_menu)
-
-    def show_window() -> None:
-        window.show()
-        window.showNormal()
-        window.activateWindow()
-        window.raise_()
-
-    def hide_window() -> None:
-        window.hide()
 
     def quit_application() -> None:
         tray_icon.hide()
@@ -81,16 +61,8 @@ def main() -> None:
         ServiceManager.close_all()
         app.exit(NORMAL_EXIT_CODE)
 
-    show_action.triggered.connect(show_window)
-    hide_action.triggered.connect(hide_window)
     quit_action.triggered.connect(quit_application)
-
-    tray_icon.activated.connect(
-        lambda reason: show_window() if reason == QSystemTrayIcon.ActivationReason.DoubleClick else None
-    )
-
     tray_icon.show()
-    window.hide()
 
     ServiceManager.init_all(entry_repo)
     TelegramBot.send_message("Stock Scanner started")

@@ -3,10 +3,10 @@ import logging
 import time
 
 # from src.stock_scanner.strategies.news_tracker.dax.dax_config import DAXConfig
-from src.stock_scanner.strategies.news_tracker.entry_repo import LLMResponse, NewsEntry
-from src.stock_scanner.strategies.news_tracker.espi.espi_config import EspiConfig
-from src.stock_scanner.strategies.news_tracker.llm.prompts import stock_analysing_prompt
-from src.stock_scanner.strategies.news_tracker.playwright_session import PlaywrightSession
+from src.stock_scanner.news_tracker.entry_repo import LLMResponse, NewsEntry
+from src.stock_scanner.news_tracker.espi.espi_config import EspiConfig
+from src.stock_scanner.news_tracker.llm.prompts import stock_analysing_prompt
+from src.stock_scanner.news_tracker.playwright_session import PlaywrightSession
 from src.stock_scanner.workers.worker_status import WorkerStatus
 
 logger = logging.getLogger(__name__)

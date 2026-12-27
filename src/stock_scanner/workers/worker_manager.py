@@ -1,16 +1,16 @@
 import logging
 from typing import Callable
 
-from src.stock_scanner.strategies.news_tracker.dax.dax_entry_worker import DaxEntryWorker
-from src.stock_scanner.strategies.news_tracker.dax.dax_list_worker import DAXListWorker
-from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
-from src.stock_scanner.strategies.news_tracker.espi.espi_entry_worker import EspiEntryWorker
-from src.stock_scanner.strategies.news_tracker.espi.espi_list_worker import EspiListWorker
-from src.stock_scanner.strategies.news_tracker.llm.llm_entry_worker import LLMEntryWorker
-from src.stock_scanner.strategies.news_tracker.llm.llm_tech_worker import LLMTechWorker
-from src.stock_scanner.strategies.news_tracker.tech.techmeme_list_worker import TechmemeListWorker
-from src.stock_scanner.strategies.news_tracker.translator.title_translator_worker import TitleTranslatorWorker
-from src.stock_scanner.workers.telegram import TelegramBot
+from src.stock_scanner.news_tracker.dax.dax_entry_worker import DaxEntryWorker
+from src.stock_scanner.news_tracker.dax.dax_list_worker import DAXListWorker
+from src.stock_scanner.news_tracker.entry_repo import EntryRepository
+from src.stock_scanner.news_tracker.espi.espi_entry_worker import EspiEntryWorker
+from src.stock_scanner.news_tracker.espi.espi_list_worker import EspiListWorker
+from src.stock_scanner.news_tracker.llm.llm_entry_worker import LLMEntryWorker
+from src.stock_scanner.news_tracker.llm.llm_tech_worker import LLMTechWorker
+from src.stock_scanner.news_tracker.tech.techmeme_list_worker import TechmemeListWorker
+from src.stock_scanner.news_tracker.telegram import TelegramBot
+from src.stock_scanner.news_tracker.translator.title_translator_worker import TitleTranslatorWorker
 from src.stock_scanner.workers.worker_status import WorkerStatus
 
 logger = logging.getLogger(__name__)

@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository, NewsEntry
+from src.stock_scanner.news_tracker.entry_repo import EntryRepository, NewsEntry
 
 logger = logging.getLogger(__name__)
 

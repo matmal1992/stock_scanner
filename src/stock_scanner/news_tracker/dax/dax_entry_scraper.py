@@ -1,6 +1,6 @@
 import logging
 
-from src.stock_scanner.strategies.news_tracker.playwright_session import PlaywrightSession
+from src.stock_scanner.news_tracker.playwright_session import PlaywrightSession
 
 logger = logging.getLogger(__name__)
 

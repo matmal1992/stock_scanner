@@ -29,9 +29,9 @@ dev = [
 [tool.ruff]
 line-length = 120
 exclude = [
-    "src/stock_scanner/strategies/news_tracker/llm/testing_news.py",
+    "src/stock_scanner/news_tracker/llm/testing_news.py",
     "src/stock_scanner/core/quick_tests.py",
-    "src/stock_scanner/strategies/news_tracker/llm/prompts.py",
+    "src/stock_scanner/news_tracker/llm/prompts.py",
     "src/NOT_USED",
     ]
 target-version = "py311"
