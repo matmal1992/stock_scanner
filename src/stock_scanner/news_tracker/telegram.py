@@ -9,8 +9,8 @@ from PySide6.QtCore import QThread
 from config.app_config import ConfigKeys
 from src.stock_scanner.core.paths import get_paths
 from src.stock_scanner.core.types import FORECAST_ICONS
-from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository, NewsEntry
-from src.stock_scanner.strategies.news_tracker.espi.espi_config import has_exeptions
+from src.stock_scanner.news_tracker.entry_repo import EntryRepository, NewsEntry
+from src.stock_scanner.news_tracker.espi.espi_config import has_exeptions
 from src.stock_scanner.workers.worker_status import WorkerStatus
 
 logger = logging.getLogger(__name__)

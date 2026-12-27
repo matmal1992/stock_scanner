@@ -1,7 +1,7 @@
 import logging
 
-from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
-from src.stock_scanner.strategies.news_tracker.espi.espi_entry_scraper import EspiEntryScraper
+from src.stock_scanner.news_tracker.entry_repo import EntryRepository
+from src.stock_scanner.news_tracker.espi.espi_entry_scraper import EspiEntryScraper
 from src.stock_scanner.workers.base_worker import BaseWorker
 from src.stock_scanner.workers.worker_status import EspiFields, WorkerGroups, WorkerStatus
 

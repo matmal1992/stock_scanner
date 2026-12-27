@@ -5,9 +5,9 @@ from urllib.parse import urljoin
 from playwright.sync_api import Locator
 from PySide6.QtCore import QObject
 
-from src.stock_scanner.strategies.news_tracker.entry_repo import NewsEntry
+from src.stock_scanner.news_tracker.entry_repo import NewsEntry
 from src.stock_scanner.strategies.news_tracker.pap.pap_config import skip_entry
-from src.stock_scanner.strategies.news_tracker.playwright_session import PlaywrightSession
+from src.stock_scanner.news_tracker.playwright_session import PlaywrightSession
 
 logger = logging.getLogger(__name__)
 

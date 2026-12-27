@@ -1,7 +1,7 @@
 import logging
 
-from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
-from src.stock_scanner.strategies.news_tracker.tech.techmeme_scraper import TechMemeScraper
+from src.stock_scanner.news_tracker.entry_repo import EntryRepository
+from src.stock_scanner.news_tracker.tech.techmeme_scraper import TechMemeScraper
 from src.stock_scanner.workers.base_worker import BaseWorker
 from src.stock_scanner.workers.worker_status import HeadlineFields, WorkerGroups, WorkerStatus
 

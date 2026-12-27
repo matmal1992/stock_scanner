@@ -1,7 +1,7 @@
 import logging
 
 from src.stock_scanner.core.times_and_dates import gpw_hours
-from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
+from src.stock_scanner.news_tracker.entry_repo import EntryRepository
 from src.stock_scanner.strategies.news_tracker.pap.pap_list_scraper import PapListScraper
 from src.stock_scanner.workers.base_worker import BaseWorker
 from src.stock_scanner.workers.worker_status import WorkerStatus

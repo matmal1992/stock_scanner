@@ -1,11 +1,11 @@
 import logging
 
-from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
+from src.stock_scanner.news_tracker.entry_repo import EntryRepository
 
 # from src.stock_scanner.strategies.news_tracker.llm.gemini_prompter import GeminiPrompter
 from src.stock_scanner.strategies.news_tracker.llm.bielik_prompter import BielikPrompter
 from src.stock_scanner.workers.base_worker import BaseWorker
-from src.stock_scanner.workers.telegram import TelegramBot
+from src.stock_scanner.news_tracker.telegram import TelegramBot
 from src.stock_scanner.workers.worker_status import WorkerStatus
 
 logger = logging.getLogger(__name__)

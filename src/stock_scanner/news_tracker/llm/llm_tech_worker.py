@@ -1,10 +1,10 @@
 import logging
 
-from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
-from src.stock_scanner.strategies.news_tracker.llm.llm_tech_api import send_tech_prompt
-from src.stock_scanner.strategies.news_tracker.llm.prompts import tech_header_analysing_prompt
+from src.stock_scanner.news_tracker.entry_repo import EntryRepository
+from src.stock_scanner.news_tracker.llm.llm_tech_api import send_tech_prompt
+from src.stock_scanner.news_tracker.llm.prompts import tech_header_analysing_prompt
+from src.stock_scanner.news_tracker.telegram import TelegramBot
 from src.stock_scanner.workers.base_worker import BaseWorker
-from src.stock_scanner.workers.telegram import TelegramBot
 from src.stock_scanner.workers.worker_status import HeadlineFields, WorkerGroups, WorkerStatus
 
 logger = logging.getLogger(__name__)

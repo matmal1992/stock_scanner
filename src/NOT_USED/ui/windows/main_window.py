@@ -11,10 +11,10 @@ from PySide6.QtWidgets import (
 )
 
 # from src.stock_scanner.strategies.news_tracker.tracked_ticker_repo import TrackedTickerRepository
-from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
+from src.stock_scanner.news_tracker.entry_repo import EntryRepository
 
 # from src.stock_scanner.ui.windows.chart_window import ChartWindow
-from src.stock_scanner.ui.windows.news_tracker_window import NewsTrackerWindow
+from src.NOT_USED.ui.windows.news_tracker_window import NewsTrackerWindow
 
 # from src.stock_scanner.ui.windows.speculation_window import SpeculationWindow
 # from src.stock_scanner.ui.windows.three_tier_window import ThreeTierWindow

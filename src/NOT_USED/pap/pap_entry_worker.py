@@ -1,9 +1,9 @@
 import logging
 
-from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
+from src.stock_scanner.news_tracker.entry_repo import EntryRepository
 from src.stock_scanner.strategies.news_tracker.pap.pap_entry_scraper import PapEntryScraper
 from src.stock_scanner.workers.base_worker import BaseWorker
-from src.stock_scanner.workers.telegram import TelegramBot
+from src.stock_scanner.news_tracker.telegram import TelegramBot
 from src.stock_scanner.workers.worker_status import WorkerStatus
 
 logger = logging.getLogger(__name__)

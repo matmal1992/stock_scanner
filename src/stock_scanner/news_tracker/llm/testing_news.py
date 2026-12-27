@@ -1,5 +1,6 @@
 from src.stock_scanner.strategies.news_tracker.llm.gemini_prompter import GeminiPrompter
-from src.stock_scanner.strategies.news_tracker.llm.prompts import stock_classify_prompt
+
+from src.stock_scanner.news_tracker.llm.prompts import stock_classify_prompt
 
 report_1 = """
 Zarząd ENERGY S.A. z siedzibą w Warszawie ("Spółka", "Emitent") informuje, że w dniu 4 grudnia 2026 roku Spółka zawarła z Powiatem Myśliborskim ("Zamawiający") umowę ("Umowa"), której przedmiotem jest dobór, dostawa, montaż, konfiguracja i uruchomienie układu aktywnej kompensacji mocy biernej w budynku Starostwa Powiatowego w Myśliborzu. Zawarcie Umowy nastąpiło w wyniku wyboru oferty Spółki w postępowaniu prowadzonym w trybie zapytania ofertowego.
@@ -247,29 +248,29 @@ espi_testing_reports: list[str] = [
     report_13,
     report_14,
     report_15,
-    report_16
+    report_16,
 ]
+
 
 def test_reports() -> None:
     prompter = GeminiPrompter()
     prompter.start(headless=False)
     report_no = 1
-    
+
     for report in espi_testing_reports:
         full_prompt = f"{stock_classify_prompt} \nKomunikat do analizy: {report}"
-        
+
         prompter.send_prompt(full_prompt)
-        
+
         if not prompter._wait_for_stable_response():
             print("========== Response not stable, skipping to next report.==================")
-            
+
         response = prompter.session.page.locator("message-content .markdown").last.inner_text().strip()
         parsed_response = prompter._parse_response(response)
-        
+
         print(f"\n========== Report {report_no} Analysis ==========")
         print(parsed_response)
         print("========== End of Report Analysis ==========\n")
         report_no += 1
-        
+
         prompter.refresh()
-        
