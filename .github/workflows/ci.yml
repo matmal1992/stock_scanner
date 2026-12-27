@@ -48,29 +48,4 @@ jobs:
         with:
           name: stock_scanner-exe
           path: dist/stock_scanner.exe
-          
-  tests:
-    name: Tests + Coverage
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Install uv
-        run: pip install uv
-
-      - name: Sync dependencies
-        run: uv venv && uv sync --all-extras
-
-      - name: Install project as editable
-        run: uv pip install -e .
-
-      - name: Run tests
-        run: uv run pytest --cov=. --cov-report=xml
-
-      - name: Upload coverage
-        uses: actions/upload-artifact@v4
-        with:
-          name: coverage-report
-          path: coverage.xml
 

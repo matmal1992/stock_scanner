@@ -3,9 +3,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from src.stock_scanner.core.paths import get_root_dir
+from src.stock_scanner.core.paths import get_paths
 
-BASE_DIR = get_root_dir()
+paths = get_paths()
+BASE_DIR = paths.root_dir
 CONFIG_PATH = BASE_DIR / "config" / "config.json"
 
 # https://api.telegram.org/bot<chat_token>/getUpdates
@@ -57,13 +58,18 @@ def validate_json(value: Any, path: str = "") -> None:
 class ConfigKeys:
     """Klasa przechowująca konfigurację aplikacji (niemutowalna)."""
 
+    deepseek_entry_api_key: str
+    deepseek_tech_api_key: str
+
     alert_chat_token: str
     state_chat_token: str
     debug_chat_token: str
+    tech_chat_token: str
+    dax_chat_token: str
+    espi_chat_token: str
+    pap_chat_token: str
 
-    alert_chat_id: str
-    state_chat_id: str
-    debug_chat_id: str
+    chat_id: str
 
     state_chat_pinned_message_id: str
     llm_pinned_error_msg_id: str
@@ -76,12 +82,16 @@ class ConfigKeys:
         config = load_config()
 
         return cls(
+            deepseek_entry_api_key=str(config["deepseek_entry_api_key"]),
+            deepseek_tech_api_key=str(config["deepseek_tech_api_key"]),
             alert_chat_token=str(config["alert_chat_token"]),
             state_chat_token=str(config["state_chat_token"]),
             debug_chat_token=str(config["debug_chat_token"]),
-            alert_chat_id=str(config["alert_chat_id"]),
-            state_chat_id=str(config["state_chat_id"]),
-            debug_chat_id=str(config["debug_chat_id"]),
+            dax_chat_token=str(config["dax_chat_token"]),
+            espi_chat_token=str(config["espi_chat_token"]),
+            tech_chat_token=str(config["tech_chat_token"]),
+            pap_chat_token=str(config["pap_chat_token"]),
+            chat_id=str(config["chat_id"]),
             state_chat_pinned_message_id=str(config["state_chat_pinned_message_id"]),
             llm_pinned_error_msg_id=str(config["llm_pinned_error_msg_id"]),
             llm_pinned_error_screen_msg_id=str(config["llm_pinned_error_screen_msg_id"]),

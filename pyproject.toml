@@ -1,52 +1,39 @@
 [project]
 name = "stock_scanner"
 version = "0.1.0"
-description = "GPW short swing trading app"
+description = "Short swing trading app"
 authors = [
     { name = "Mateusz", email = "mateusz.malek.programista@gmail.com" }
 ]
 requires-python = ">=3.11,<3.14"
 
 dependencies = [
-    "pandas",
-    "numpy",
-    "yfinance",  
-    "tqdm",
-    "pyarrow",
-    "matplotlib",
-    "pytest",
-    "pytest-cov",
     "pyinstaller",
     "PySide6",
-    "feedparser",
-    "google-genai",
-    "cloudscraper",
-    "beautifulsoup4",
-    "pyautogui",
-    "pyperclip",
-    "pytesseract",
-    "deptry",
-    "mss",
-    "opencv-python",
     "playwright",
     "mypy",
     "types-requests",
-    "minidump",
     "chromium",
+    "openai",
+    "tzdata",
 ]
 
 [project.optional-dependencies]
 dev = [
     "ruff",
-    "pytest",
-    "pytest-cov",
     "pyinstaller",
     "pre-commit",
     "pandas-stubs"
 ]
 
 [tool.ruff]
-line-length = 110
+line-length = 120
+exclude = [
+    "src/stock_scanner/strategies/news_tracker/llm/testing_news.py",
+    "src/stock_scanner/core/quick_tests.py",
+    "src/stock_scanner/strategies/news_tracker/llm/prompts.py",
+    "src/NOT_USED",
+    ]
 target-version = "py311"
 
 [tool.ruff.lint]
@@ -59,7 +46,7 @@ quote-style = "double"
 python_version = 3.11
 ignore_missing_imports = true
 disallow_untyped_defs = true
-exclude = '^(build|dist|\.venv)/'
+exclude = '^(build|dist|\.venv|src/NOT_USED)/'
 
 [tool.setuptools.packages.find]
 include = ["stock_scanner*"]

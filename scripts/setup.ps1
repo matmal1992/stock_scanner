@@ -1,20 +1,27 @@
-Write-Host "Setup started"
+$ErrorActionPreference = "Stop"
+
+Write-Host "=== SETUP STARTED ===" -ForegroundColor Green
 
 $timer = [System.Diagnostics.Stopwatch]::StartNew()
 
+$projectRoot = Split-Path -Parent $PSScriptRoot
+Set-Location $projectRoot
+$browserPath = Join-Path $projectRoot "browsers"
 
-Write-Host ""
-
+# Python tooling
 python -m pip install --upgrade pip
-
 python -m pip install uv
 
+# Project dependencies
 python -m uv sync --all-extras
 
-$env:PLAYWRIGHT_BROWSERS_PATH = "./browsers"
+# Environment variables
+$env:PLAYWRIGHT_BROWSERS_PATH = $browserPath
 
+# Playwright
 python -m uv run playwright install chromium
 
+# Git hooks
 python -m uv run pre-commit install
 
 $timer.Stop()

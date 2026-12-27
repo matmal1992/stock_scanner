@@ -1,16 +1,16 @@
 import logging
 import sqlite3
 
-from src.stock_scanner.core.paths import get_data_dir
+from src.stock_scanner.core.paths import get_paths
 
 logger = logging.getLogger(__name__)
 
 
 class Database:
     def __init__(self) -> None:
-        self.db_path = get_data_dir() / "database.db"
+        paths = get_paths()
+        self.db_path = paths.root_dir / "data" / "database.db"
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        logger.info("Database path: %s", self.db_path)
 
     def connect(self) -> sqlite3.Connection:
         return sqlite3.connect(self.db_path, timeout=10)
@@ -23,14 +23,16 @@ class Database:
             CREATE TABLE IF NOT EXISTS entries (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 source_type TEXT,
-                ticker TEXT,
+                company TEXT,
+                sector TEXT,
                 title TEXT,
+                title_pl TEXT,
+                content TEXT,
                 link TEXT UNIQUE,
                 published TEXT,
-                llm TEXT DEFAULT 'pending',
-                justification TEXT DEFAULT '-',
-                skipped INTEGER NOT NULL DEFAULT 0 CHECK (skipped IN (0, 1)),
-                content TEXT
+                company_forecast TEXT DEFAULT 'pending',
+                sector_forecast TEXT DEFAULT 'pending',
+                justification TEXT DEFAULT '-'
             )
             """)
 

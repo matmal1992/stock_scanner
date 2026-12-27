@@ -11,7 +11,6 @@ from PySide6.QtWidgets import (
 )
 
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository, NewsEntry
-from src.stock_scanner.strategies.news_tracker.tracked_ticker_repo import TrackedTickerRepository
 
 logger = logging.getLogger(__name__)
 
@@ -24,7 +23,7 @@ class NewsFeedList(QWidget):
     selection_changed = Signal(int)
     notify = Signal(str, str)
 
-    def __init__(self, entry_repo: EntryRepository, tracked_repo: TrackedTickerRepository) -> None:
+    def __init__(self, entry_repo: EntryRepository) -> None:
         super().__init__()
         self.entry_repo = entry_repo
         self.entry_repo.changed.connect(self._update_list)
@@ -76,7 +75,7 @@ class NewsFeedList(QWidget):
             self.feed_list.setItem(row_idx, 0, QTableWidgetItem(data["published"]))
             self.feed_list.setItem(row_idx, 1, QTableWidgetItem(data["type"]))
             self.feed_list.setItem(row_idx, 2, QTableWidgetItem(data["title"][:100]))
-            self.feed_list.setItem(row_idx, 3, QTableWidgetItem(data["llm"]))
+            self.feed_list.setItem(row_idx, 3, QTableWidgetItem(data["company_forecast"]))
 
             self._ids.append(entry_id)
 
@@ -88,7 +87,7 @@ class NewsFeedList(QWidget):
                 "published": str(row["published"]),
                 "type": str(row["source_type"]),
                 "title": row["title"][:100],
-                "llm": str(row["llm"]),
+                "company_forecast": str(row["company_forecast"]),
             }
 
             result.append((formatted, row["id"]))

@@ -8,7 +8,7 @@ logger = logging.getLogger(__name__)
 
 
 class BaseWorker(QThread):
-    def __init__(self, session: Any, worker_name: str) -> None:
+    def __init__(self, session: Any | None, worker_name: str) -> None:
         super().__init__()
         self._session = session
         self._worker_name = worker_name

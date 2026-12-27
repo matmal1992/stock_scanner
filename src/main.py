@@ -8,9 +8,8 @@ from PySide6.QtGui import QAction, QIcon
 from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
 
 from src.stock_scanner.core.database import Database
-from src.stock_scanner.core.paths import configure_environment, configure_logging, get_assets_dir
+from src.stock_scanner.core.paths import configure_environment, get_paths
 from src.stock_scanner.strategies.news_tracker.entry_repo import EntryRepository
-from src.stock_scanner.strategies.news_tracker.tracked_ticker_repo import TrackedTickerRepository
 from src.stock_scanner.ui.windows.main_window import MainWindow
 from src.stock_scanner.workers.telegram import TelegramBot
 from src.stock_scanner.workers.worker_manager import ServiceManager
@@ -36,8 +35,8 @@ def handle_exception(
 
 
 def main() -> None:
-    configure_logging()
     configure_environment()
+    paths = get_paths()
 
     app = QApplication(sys.argv)
     app.setQuitOnLastWindowClosed(False)
@@ -46,15 +45,15 @@ def main() -> None:
     db.init_db()
 
     entry_repo = EntryRepository(db)
-    tracked_repo = TrackedTickerRepository(db)
+    # tracked_repo = TrackedTickerRepository(db)
 
     sys.excepthook = handle_exception
 
-    window = MainWindow(entry_repo, tracked_repo)
+    window = MainWindow(entry_repo)
     window.setWindowFlag(Qt.WindowType.Tool, True)
 
     tray_icon = QSystemTrayIcon()
-    tray_icon.setIcon(QIcon(f"{get_assets_dir()}/icon.ico"))
+    tray_icon.setIcon(QIcon(f"{paths.assets_dir}/icon.ico"))
     tray_icon.setToolTip("Stock Scanner")
     tray_menu = QMenu()
     show_action = QAction("Pokaż", tray_menu)
